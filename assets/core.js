@@ -267,7 +267,275 @@
     return out;
   }
 
-  /* ===================== 6. 기타 ===================== */
+  /* ===================== 6. 일반 계산기 ===================== */
+
+  function CalcError(message) {
+    this.name = 'CalcError';
+    this.message = message;
+  }
+  CalcError.prototype = Object.create(Error.prototype);
+  CalcError.prototype.constructor = CalcError;
+
+  var SUPERSCRIPT = {
+    '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+    '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': ''
+  };
+
+  function superscript(text) {
+    return String(text).split('').map(function (c) {
+      return SUPERSCRIPT[c] !== undefined ? SUPERSCRIPT[c] : c;
+    }).join('');
+  }
+
+  function groupThousands(digits) {
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function exponentialCalc(a, neg) {
+    var exp = a.toExponential(8).replace(/\.?0+e/, 'e');
+    var parts = exp.split('e');
+    return (neg ? '-' : '') + parts[0] + '×10' + superscript(parts[1]);
+  }
+
+  /** 계산기 결과 표시용 숫자 포맷: 천 단위 콤마 + 부동소수점 오차 정리 + 아주 큰 수는 지수 표기 */
+  function formatCalcNumber(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var a = Math.abs(n);
+    if (a === 0) return '0';
+    if (a >= 1e15 || a < 1e-9) return exponentialCalc(a, neg);
+    var s = String(Number(a.toPrecision(12)));
+    if (s.indexOf('e') >= 0) return exponentialCalc(a, neg);
+    var p = s.split('.');
+    return (neg ? '-' : '') + groupThousands(p[0]) + (p.length > 1 ? '.' + p[1] : '');
+  }
+
+  /** 입력 중인 수식을 보기 좋게: ×, ÷ 기호와 천 단위 콤마 */
+  function formatCalcExpression(src) {
+    var s = String(src == null ? '' : src);
+    var out = '';
+    var i = 0;
+    var lastWasValue = false;
+    while (i < s.length) {
+      var ch = s.charAt(i);
+      if ((ch >= '0' && ch <= '9') || ch === '.') {
+        var start = i;
+        while (i < s.length && ((s.charAt(i) >= '0' && s.charAt(i) <= '9') || s.charAt(i) === '.')) i++;
+        var parts = s.slice(start, i).split('.');
+        out += groupThousands(parts[0]) + (parts.length > 1 ? '.' + parts.slice(1).join('') : '');
+        lastWasValue = true;
+        continue;
+      }
+      if (ch === '(' || ch === ')') {
+        out += ch;
+        lastWasValue = ch === ')';
+        i++;
+        continue;
+      }
+      if (ch === '%') {
+        out += '%';
+        lastWasValue = true;
+        i++;
+        continue;
+      }
+      var symbol = ch === '*' ? '×' : ch === '/' ? '÷' : ch === '-' ? '−' : ch === '+' ? '+' : ch;
+      out += lastWasValue ? ' ' + symbol + ' ' : symbol;
+      lastWasValue = false;
+      i++;
+    }
+    return out.trim();
+  }
+
+  /** 닫히지 않은 괄호를 뒤에 붙여 줍니다. */
+  function balanceCalcParens(src) {
+    var s = String(src == null ? '' : src);
+    var open = 0;
+    for (var i = 0; i < s.length; i++) {
+      if (s.charAt(i) === '(') open++;
+      else if (s.charAt(i) === ')') open--;
+    }
+    if (open <= 0) return s;
+    var out = s;
+    for (var k = 0; k < open; k++) out += ')';
+    return out;
+  }
+
+  /** 수식을 토큰으로 나눕니다. (eval 없이 직접 계산하기 위한 1단계) */
+  function tokenizeCalc(src) {
+    var s = String(src == null ? '' : src)
+      .replace(/×/g, '*').replace(/÷/g, '/')
+      .replace(/[−–—]/g, '-').replace(/[,\s]/g, '');
+    var raw = [];
+    var i = 0;
+    while (i < s.length) {
+      var ch = s.charAt(i);
+      if ((ch >= '0' && ch <= '9') || ch === '.') {
+        var start = i;
+        var dots = 0;
+        while (i < s.length && ((s.charAt(i) >= '0' && s.charAt(i) <= '9') || s.charAt(i) === '.')) {
+          if (s.charAt(i) === '.') {
+            dots++;
+            if (dots > 1) throw new CalcError('소수점이 두 번 들어갔습니다.');
+          }
+          i++;
+        }
+        var text = s.slice(start, i);
+        if (text === '.') throw new CalcError('소수점 앞에 숫자가 없습니다.');
+        raw.push({ type: 'num', value: parseFloat(text) });
+        continue;
+      }
+      if ('+-*/%()'.indexOf(ch) >= 0) {
+        raw.push({ type: 'op', value: ch });
+        i++;
+        continue;
+      }
+      throw new CalcError('“' + ch + '”는 계산에 쓸 수 없는 문자입니다.');
+    }
+    // 2(3+4), (1+2)(3+4), (1+2)3 처럼 곱셈 기호를 생략한 경우 보정
+    var tokens = [];
+    for (var k = 0; k < raw.length; k++) {
+      var t = raw[k];
+      if (tokens.length) {
+        var prev = tokens[tokens.length - 1];
+        var prevValue = prev.type === 'num' || (prev.type === 'op' && prev.value === ')');
+        var curOpen = t.type === 'op' && t.value === '(';
+        var prevClose = prev.type === 'op' && prev.value === ')';
+        var curNum = t.type === 'num';
+        if ((prevValue && curOpen) || (prevClose && (curNum || curOpen))) {
+          tokens.push({ type: 'op', value: '*' });
+        }
+      }
+      tokens.push(t);
+    }
+    return tokens;
+  }
+
+  /** 4칙연산 + 괄호 + 퍼센트(%) 재귀 하강 파서. 잘못된 수식은 CalcError를 던집니다. */
+  function parseCalcTokens(tokens) {
+    var pos = 0;
+    function peek() { return tokens[pos]; }
+
+    function expression() {
+      var v = term();
+      while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        var op = tokens[pos++].value;
+        var r = term();
+        v = op === '+' ? v + r : v - r;
+      }
+      return v;
+    }
+
+    function term() {
+      var v = unary();
+      while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+        var op = tokens[pos++].value;
+        var r = unary();
+        if (op === '*') {
+          v = v * r;
+        } else {
+          if (r === 0) throw new CalcError('0으로 나눌 수 없습니다.');
+          v = v / r;
+        }
+      }
+      return v;
+    }
+
+    function unary() {
+      var t = peek();
+      if (t && t.type === 'op' && (t.value === '+' || t.value === '-')) {
+        pos++;
+        var v = unary();
+        return t.value === '-' ? -v : v;
+      }
+      return postfix();
+    }
+
+    function postfix() {
+      var v = primary();
+      while (peek() && peek().type === 'op' && peek().value === '%') {
+        pos++;
+        v = v / 100;
+      }
+      return v;
+    }
+
+    function primary() {
+      var t = peek();
+      if (!t) throw new CalcError('수식이 끝나지 않았습니다. 숫자를 더 입력해 주세요.');
+      if (t.type === 'num') { pos++; return t.value; }
+      if (t.value === '(') {
+        pos++;
+        var v = expression();
+        var close = peek();
+        if (!close || close.type !== 'op' || close.value !== ')') {
+          throw new CalcError('괄호가 닫히지 않았습니다.');
+        }
+        pos++;
+        return v;
+      }
+      throw new CalcError('“' + t.value + '” 앞에 숫자가 와야 합니다.');
+    }
+
+    var result = expression();
+    if (pos < tokens.length) throw new CalcError('수식을 끝까지 읽지 못했습니다. 연산자 위치를 확인해 주세요.');
+    return result;
+  }
+
+  /** 수식 문자열을 계산해 숫자를 돌려줍니다. 오류 시 CalcError. */
+  function evalCalculation(src) {
+    var text = String(src == null ? '' : src);
+    if (!text.trim()) throw new CalcError('수식을 입력해 주세요.');
+    var tokens = tokenizeCalc(text);
+    if (!tokens.length) throw new CalcError('수식을 입력해 주세요.');
+    var value = parseCalcTokens(tokens);
+    if (typeof value !== 'number' || isNaN(value)) throw new CalcError('계산할 수 없는 수식입니다.');
+    if (!isFinite(value)) throw new CalcError('계산 결과가 너무 큽니다.');
+    return value === 0 ? 0 : value;
+  }
+
+  /** 괄호가 닫히지 않았으면 채워서 계산 (입력 중 미리보기용) */
+  function evalCalculationLenient(src) {
+    try {
+      return evalCalculation(src);
+    } catch (e) {
+      var balanced = balanceCalcParens(src);
+      if (balanced !== String(src == null ? '' : src)) return evalCalculation(balanced);
+      throw e;
+    }
+  }
+
+  /* ===================== 7. 퍼센트 계산 ===================== */
+
+  /** A의 B% */
+  function percentOf(base, pct) {
+    var a = Number(base), b = Number(pct);
+    if (!isFinite(a) || !isFinite(b)) return null;
+    return a * b / 100;
+  }
+
+  /** A는 B의 몇 %인가 */
+  function percentRatio(part, whole) {
+    var a = Number(part), b = Number(whole);
+    if (!isFinite(a) || !isFinite(b) || b === 0) return null;
+    return a / b * 100;
+  }
+
+  /** A에서 B로 변했을 때 증감률(%) */
+  function percentChange(from, to) {
+    var a = Number(from), b = Number(to);
+    if (!isFinite(a) || !isFinite(b) || a === 0) return null;
+    return (b - a) / a * 100;
+  }
+
+  /** 정가에서 할인: 할인 금액과 판매가 */
+  function discountOf(price, pct) {
+    var p = Number(price), r = Number(pct);
+    if (!isFinite(p) || !isFinite(r)) return null;
+    var cut = p * r / 100;
+    return { discount: cut, final: p - cut };
+  }
+
+  /* ===================== 8. 기타 ===================== */
 
   function formatBytes(bytes) {
     var b = Number(bytes);
@@ -308,6 +576,17 @@
     pickWinners: pickWinners,
     parsePageRanges: parsePageRanges,
     formatBytes: formatBytes,
-    safeFilename: safeFilename
+    safeFilename: safeFilename,
+    CalcError: CalcError,
+    formatCalcNumber: formatCalcNumber,
+    formatCalcExpression: formatCalcExpression,
+    balanceCalcParens: balanceCalcParens,
+    tokenizeCalc: tokenizeCalc,
+    evalCalculation: evalCalculation,
+    evalCalculationLenient: evalCalculationLenient,
+    percentOf: percentOf,
+    percentRatio: percentRatio,
+    percentChange: percentChange,
+    discountOf: discountOf
   };
 });

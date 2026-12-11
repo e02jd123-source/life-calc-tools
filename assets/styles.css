@@ -413,6 +413,85 @@ table.simple tr:last-child td { border-bottom: 0; }
 }
 .related-grid a:hover { border-color: var(--brand); text-decoration: none; color: var(--brand); }
 
+/* 일반 계산기 */
+.calc-display {
+  padding: 16px 18px;
+  text-align: right;
+  background: linear-gradient(180deg, var(--brand-soft), transparent 140%);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line));
+  border-radius: var(--radius);
+}
+.calc-expr {
+  font-size: 15px; font-weight: 600; color: var(--muted);
+  min-height: 22px; overflow-wrap: anywhere;
+}
+.calc-result {
+  margin-top: 4px;
+  font-size: clamp(28px, 6.6vw, 42px); font-weight: 800; letter-spacing: -.03em;
+  line-height: 1.15; overflow-wrap: anywhere;
+}
+.calc-result.is-final { color: var(--brand); }
+.calc-result.is-preview { color: var(--muted); font-weight: 700; }
+.calc-result.is-muted { color: var(--muted); }
+.calc-result.is-error { color: var(--danger); font-size: clamp(18px, 4.2vw, 24px); }
+.calc-msg { min-height: 18px; margin-top: 6px; font-size: 12.5px; color: var(--muted); text-align: right; }
+
+.calc-keys {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-top: 16px;
+}
+.calc-key {
+  min-height: 56px; padding: 12px 0;
+  font: inherit;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI Symbol",
+    "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px;
+  cursor: pointer; transition: transform .05s, background .15s, border-color .15s;
+}
+.calc-key:hover { background: var(--surface-2); }
+.calc-key:active { transform: translateY(1px); }
+.calc-key.func { color: var(--ink-2); background: var(--surface-2); font-size: 18px; }
+.calc-key.op { color: var(--brand); background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 20%, var(--line)); }
+.calc-key.eq {
+  grid-column: 1 / -1; min-height: 60px;
+  background: var(--brand); color: #fff; border-color: transparent; font-size: 22px;
+  box-shadow: 0 4px 14px rgba(59, 91, 219, .28);
+}
+.calc-key.eq:hover { background: var(--brand-dark); }
+
+.calc-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.calc-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+.calc-history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.calc-history-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.calc-history-item button.load {
+  flex: 1 1 auto; min-width: 0; padding: 0;
+  font: inherit; text-align: left; color: var(--ink);
+  background: none; border: 0; cursor: pointer;
+}
+.calc-history-item button.load:hover { color: var(--brand); }
+.calc-history-item .h-expr {
+  display: block; font-size: 13px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.calc-history-item .h-result {
+  display: block; font-size: 16px; font-weight: 800; letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.calc-history-empty {
+  padding: 14px; text-align: center; font-size: 14px; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: var(--radius-sm);
+}
+
 /* 푸터 */
 .site-footer {
   margin-top: 56px; padding: 30px 0 40px;
@@ -475,6 +554,11 @@ table.simple tr:last-child td { border-bottom: 0; }
   .result-box { padding: 16px; }
   .stat-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
   table.simple th, table.simple td { padding: 9px 4px; font-size: 14px; }
+  .calc-key { min-height: 52px; font-size: 18px; padding: 10px 0; }
+  .calc-key.func { font-size: 16px; }
+  .calc-key.eq { min-height: 54px; }
+  .calc-display { padding: 14px; }
+  .calc-msg { font-size: 12px; }
 }
 
 @media print {

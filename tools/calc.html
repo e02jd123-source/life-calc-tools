@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일반 계산기 — 사칙연산·퍼센트·괄호 계산 무료 (기록·복사) | 생활계산기</title>
+<meta name="description" content="사칙연산은 물론 괄호와 퍼센트(할인율)까지 계산하는 무료 일반 계산기. 계산 기록 최근 10건, 결과 원클릭 복사, 키보드 입력을 지원하며 모든 계산은 브라우저 안에서만 이루어집니다.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="일반 계산기 — 사칙연산·퍼센트·괄호 계산기">
+<meta property="og:description" content="사칙연산·괄호·퍼센트 계산에 최근 10건 기록과 원클릭 복사까지. 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 계산기.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/tools/calc.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/tools/calc.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "일반 계산기 (사칙연산·퍼센트)",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "사칙연산, 괄호, 퍼센트 계산과 최근 10건 계산 기록·결과 복사를 지원하는 무료 웹 계산기. 모든 계산은 브라우저에서만 처리됩니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "계산기에 괄호와 퍼센트도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. ( ) 괄호와 % 퍼센트를 지원합니다. 예를 들어 30000×(1-20%)를 입력하면 20% 할인된 24000이 나옵니다. 괄호를 닫지 않고 = 를 눌러도 자동으로 닫아 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 기록은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서버에 저장하지 않습니다. 최근 10건의 기록은 현재 브라우저 화면(메모리)에만 남고, 새로고침하거나 탭을 닫으면 사라집니다. 기록 항목을 누르면 그 계산을 다시 불러오고, 복사 버튼으로 결과만 복사할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 100+10%가 110이 아니라 100.1인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기의 %는 앞의 숫자를 100으로 나누는 연산자이기 때문입니다. 10%는 0.1이므로 100+10%는 100+0.1=100.1입니다. 10% 늘어난 값을 구하려면 100×(1+10%)처럼 괄호로 묶어 입력하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "키보드로도 계산할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 숫자 0-9, + - * / . ( ) % 를 그대로 누르고 Enter로 계산합니다. Backspace는 한 글자 지우기, Esc는 전체 지우기입니다. 휴대폰에서는 화면 버튼을 누르면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세(10%) 포함 금액은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공급가에 1.1을 곱하면 부가세 포함 금액입니다. 예: 100000×1.1=110000. 반대로 부가세 포함 금액에서 공급가를 구하려면 1.1로 나눕니다. 예: 110000÷1.1=100000." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="calc.html" aria-current="page">계산기</a>
+      <a href="area.html">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html">글자수</a>
+      <a href="image.html">이미지</a>
+      <a href="pdf.html">PDF</a>
+      <a href="team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>일반 계산기</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">🧮 기본 계산</span>
+      <h1>일반 계산기 — 사칙연산 · 퍼센트 · 괄호</h1>
+      <p class="lead">더하기·빼기·곱하기·나누기부터 괄호와 퍼센트(할인율) 계산까지. 결과는 천 단위 쉼표로 보여 주고, 최근 10건의 계산 기록을 다시 불러오거나 복사할 수 있습니다.</p>
+    </div>
+
+    <section class="card" aria-labelledby="calc-title">
+      <h2 id="calc-title" class="visually-hidden">계산기 입력창과 버튼</h2>
+
+      <div class="calc-display">
+        <div class="calc-expr" id="calcExpr">0</div>
+        <div class="calc-result is-muted" id="calcResult" aria-live="polite">0</div>
+        <div class="calc-msg" id="calcMsg" role="status">버튼을 누르거나 키보드로 입력하세요.</div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px">
+        <button type="button" class="btn btn-primary" id="copyResult">결과 복사</button>
+        <button type="button" class="btn" data-key="DEL" id="keyBackspace2">⌫ 한 글자 지우기</button>
+        <button type="button" class="btn" data-key="AC" id="keyClear2">전체 지우기 (Esc)</button>
+      </div>
+
+      <div class="calc-keys" id="calcKeys" role="group" aria-label="계산기 키패드">
+        <button type="button" class="calc-key func" data-key="AC" aria-label="전체 지우기">C</button>
+        <button type="button" class="calc-key func" data-key="(">(</button>
+        <button type="button" class="calc-key func" data-key=")">)</button>
+        <button type="button" class="calc-key func" data-key="DEL" aria-label="한 글자 지우기">⌫</button>
+
+        <button type="button" class="calc-key" data-key="7">7</button>
+        <button type="button" class="calc-key" data-key="8">8</button>
+        <button type="button" class="calc-key" data-key="9">9</button>
+        <button type="button" class="calc-key op" data-key="/">÷</button>
+
+        <button type="button" class="calc-key" data-key="4">4</button>
+        <button type="button" class="calc-key" data-key="5">5</button>
+        <button type="button" class="calc-key" data-key="6">6</button>
+        <button type="button" class="calc-key op" data-key="*">×</button>
+
+        <button type="button" class="calc-key" data-key="1">1</button>
+        <button type="button" class="calc-key" data-key="2">2</button>
+        <button type="button" class="calc-key" data-key="3">3</button>
+        <button type="button" class="calc-key op" data-key="-">−</button>
+
+        <button type="button" class="calc-key" data-key="0">0</button>
+        <button type="button" class="calc-key" data-key=".">.</button>
+        <button type="button" class="calc-key op" data-key="%">%</button>
+        <button type="button" class="calc-key op" data-key="+">+</button>
+
+        <button type="button" class="calc-key eq" data-key="=" aria-label="계산하기">=</button>
+      </div>
+
+      <p class="hint" style="margin-top:14px">키보드: 숫자 · <code>+ - * /</code> · <code>(</code> <code>)</code> · <code>%</code> · <code>Enter</code>=계산 · <code>Backspace</code>=지우기 · <code>Esc</code>=전체 지우기<br>
+      계산은 브라우저에서만 이루어지며 입력한 값은 전송·저장되지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <div class="calc-head">
+        <h2 id="history-title" style="margin:0;font-size:19px">계산 기록 <span class="badge badge-safe">최근 10건</span></h2>
+        <button type="button" class="btn btn-sm" id="clearHistory">기록 지우기</button>
+      </div>
+      <p class="hint" style="margin:0 0 12px">수식을 누르면 그 계산을 다시 불러옵니다. <strong>복사</strong>를 누르면 결과 값만 복사됩니다. 기록은 탭을 닫으면 사라집니다.</p>
+      <ol class="calc-history-list" id="historyList">
+        <li class="calc-history-empty">아직 계산 기록이 없습니다. = 를 누르면 최근 10건이 여기에 쌓입니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="pct-title" style="margin-top:18px">
+      <h2 id="pct-title" style="margin:0 0 6px;font-size:19px">퍼센트 빠른 계산</h2>
+      <p class="hint" style="margin:0 0 14px">할인가·비율·증감률은 이쪽이 더 빠릅니다. 두 값만 넣으면 바로 계산됩니다.</p>
+
+      <div class="field">
+        <label for="pctMode">계산 종류</label>
+        <select id="pctMode">
+          <option value="of" selected>A의 B% 는 얼마</option>
+          <option value="ratio">A는 B의 몇 %인가</option>
+          <option value="discount">A원에서 B% 할인하면 (할인가)</option>
+          <option value="change">A에서 B로 변했을 때 증감률</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="pctA" id="pctALabel">A — 기준 값</label>
+          <input type="text" id="pctA" inputmode="decimal" value="50000" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="pctB" id="pctBLabel">B — 퍼센트(%)</label>
+          <input type="text" id="pctB" inputmode="decimal" value="15" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-main" id="pctResult">7,500</div>
+        <div class="result-sub" id="pctSub">50,000의 15% 는 7,500 입니다.</div>
+      </div>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <ol>
+        <li>화면의 숫자·연산 버튼을 누르거나, PC에서는 키보드로 수식을 그대로 입력합니다. 예: <code>12500*3-500</code></li>
+        <li>입력하는 동안 결과가 <strong>= 값</strong> 형태로 미리 표시됩니다. 확정하려면 <strong>=</strong> 또는 <strong>Enter</strong>를 누르세요.</li>
+        <li><strong>=</strong>를 누른 계산은 아래 <strong>계산 기록</strong>에 최근 10건까지 쌓입니다. 기록을 누르면 수식이 다시 입력되고, <strong>복사</strong> 버튼으로 결과만 가져갈 수 있습니다.</li>
+        <li>결과는 <strong>결과 복사</strong> 버튼으로 복사합니다. 쉼표 없이 숫자만 복사되어 엑셀·메모장에 그대로 붙여 넣을 수 있습니다.</li>
+      </ol>
+
+      <h2>계산기 버튼 설명</h2>
+      <table class="simple">
+        <thead>
+          <tr><th>버튼</th><th>하는 일</th><th>예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>+ − × ÷</td><td>사칙연산. 곱셈·나눗셈을 먼저 계산합니다.</td><td>2+3×4 = 14</td></tr>
+          <tr><td>( )</td><td>괄호 안을 먼저 계산합니다. 닫지 않아도 = 를 누르면 자동으로 닫힙니다.</td><td>(2+3)×4 = 20</td></tr>
+          <tr><td>%</td><td>앞의 숫자를 100으로 나눕니다.</td><td>200×10% = 20</td></tr>
+          <tr><td>⌫</td><td>마지막 한 글자를 지웁니다.</td><td>1234 → 123</td></tr>
+          <tr><td>C</td><td>입력한 수식을 모두 지웁니다(기록은 남습니다).</td><td>—</td></tr>
+          <tr><td>=</td><td>결과를 확정하고 계산 기록에 남깁니다.</td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <h2>퍼센트 계산, 실생활 예시</h2>
+      <p>계산기의 <strong>%</strong> 버튼은 “앞의 숫자를 100으로 나눈다”는 뜻입니다. 그래서 <strong>100+10%는 100.1</strong>이 됩니다. 10% 늘어난 값처럼 “기준 값의 몇 %”를 더하거나 빼려면 괄호로 묶어 입력하세요.</p>
+      <table class="simple">
+        <thead>
+          <tr><th>하고 싶은 계산</th><th>입력할 수식</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50,000원의 15%</td><td>50000×15%</td><td>7,500</td></tr>
+          <tr><td>30,000원에서 20% 할인한 판매가</td><td>30000×(1-20%)</td><td>24,000</td></tr>
+          <tr><td>부가세 10% 포함 금액 (공급가 100,000원)</td><td>100000×1.1</td><td>110,000</td></tr>
+          <tr><td>부가세 포함 110,000원의 공급가</td><td>110000÷1.1</td><td>100,000</td></tr>
+          <tr><td>12,000원은 80,000원의 몇 %인가</td><td>12000÷80000×100</td><td>15</td></tr>
+          <tr><td>80,000원에서 92,000원으로 올랐을 때 증감률</td><td>(92000-80000)÷80000×100</td><td>15</td></tr>
+        </tbody>
+      </table>
+      <p class="small">할인가·비율·증감률은 위쪽 <strong>퍼센트 빠른 계산</strong>에 값을 넣으면 수식 없이도 바로 나옵니다.</p>
+
+      <h2>이 계산기가 다른 계산기와 다른 점</h2>
+      <p>계산 기록을 서버로 보내지 않습니다. 브라우저 화면 안에서만 계산하고, 기록도 메모리에만 남기 때문에 새로고침하면 사라집니다. 회원가입도, 설치도, 사용 횟수 제한도 없습니다. 휴대폰에서는 숫자 버튼이 손가락에 닿기 좋은 크기로 배치되고, PC에서는 키보드만으로 계산할 수 있습니다.</p>
+      <p>또한 <code>eval()</code> 같은 위험한 함수를 쓰지 않고 직접 만든 수식 해석기로 계산합니다. 그래서 입력한 내용이 코드로 실행될 여지가 없습니다.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>계산기에 괄호와 퍼센트도 쓸 수 있나요?</summary>
+          <div class="faq-a"><p>네. <strong>( )</strong>와 <strong>%</strong>를 지원합니다. 예를 들어 <code>30000×(1-20%)</code>를 입력하면 20% 할인된 24,000이 나옵니다. 괄호를 닫지 않고 = 를 눌러도 자동으로 닫아 계산합니다.</p></div>
+        </details>
+        <details>
+          <summary>계산 기록은 어디에 저장되나요?</summary>
+          <div class="faq-a"><p>서버에 저장하지 않습니다. 최근 10건의 기록은 지금 보고 있는 화면(브라우저 메모리)에만 남고, 새로고침하거나 탭을 닫으면 사라집니다. 남겨 두고 싶은 값은 <strong>복사</strong> 버튼으로 직접 보관하세요.</p></div>
+        </details>
+        <details>
+          <summary>왜 100+10%가 110이 아니라 100.1인가요?</summary>
+          <div class="faq-a"><p>이 계산기의 %는 앞의 숫자를 100으로 나누는 연산자이기 때문입니다. 10%는 0.1이라 <strong>100+10% = 100.1</strong>이 됩니다. 10% 늘어난 값을 구하려면 <code>100×(1+10%)</code>처럼 괄호로 묶어 입력하세요.</p></div>
+        </details>
+        <details>
+          <summary>키보드로도 계산할 수 있나요?</summary>
+          <div class="faq-a"><p>됩니다. 숫자 0-9와 <code>+ - * /</code>, <code>.</code>, <code>(</code> <code>)</code>, <code>%</code>를 그대로 누르고 <strong>Enter</strong>로 계산합니다. <strong>Backspace</strong>는 한 글자 지우기, <strong>Esc</strong>는 전체 지우기입니다. 휴대폰에서는 화면 버튼을 누르면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>부가세(10%) 포함 금액은 어떻게 계산하나요?</summary>
+          <div class="faq-a"><p>공급가에 1.1을 곱하면 부가세 포함 금액입니다. 예: <code>100000×1.1 = 110000</code>. 반대로 포함 금액에서 공급가를 구하려면 1.1로 나눕니다. 예: <code>110000÷1.1 = 100000</code>.</p></div>
+        </details>
+        <details>
+          <summary>아주 큰 수나 소수도 계산되나요?</summary>
+          <div class="faq-a"><p>됩니다. 소수점 아래 값과 1조가 넘는 큰 수도 계산하며, 너무 커지면 <strong>1.23456789×10¹⁶</strong>처럼 지수 형태로 표시합니다. 0으로 나누면 오류 안내가 나옵니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="area.html">📐 평수 계산기</a>
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="text.html">🔤 글자수·바이트 세기</a>
+        <a href="image.html">🖼️ 이미지 변환·압축</a>
+        <a href="pdf.html">📄 PDF 합치기</a>
+        <a href="team.html">🎲 팀 나누기·추첨</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 7종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/tools/calc.js"></script>
+</body>
+</html>
