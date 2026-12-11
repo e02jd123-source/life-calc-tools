@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개서·블로그 글자수와 바이트(UTF-8·EUC-KR)·원고지 기준 정리 | 생활계산기</title>
+<meta name="description" content="자기소개서 500자·1,000자, 공백 포함·제외, UTF-8과 EUC-KR 바이트 차이, 200자 원고지 매수 계산법까지. 제출처마다 다른 글자수 기준을 헷갈리지 않게 정리한 가이드.">
+<meta name="theme-color" content="#3b5bdb">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="자기소개서·블로그 글자수·바이트·원고지 기준 정리">
+<meta property="og:description" content="공백 포함·제외, UTF-8 3바이트·EUC-KR 2바이트, 원고지 매수 계산. 제출 전에 확인할 기준을 표로 정리했습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/guides/text-count-guide.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/guides/text-count-guide.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "자기소개서·블로그 글자수·바이트(UTF-8/EUC-KR)·원고지 기준 정리",
+  "inLanguage": "ko-KR",
+  "description": "글자수를 세는 세 가지 기준(글자수·바이트·원고지)과 제출처별 차이, 자주 하는 실수를 정리한 활용 가이드.",
+  "author": { "@type": "Organization", "name": "생활계산기" },
+  "publisher": { "@type": "Organization", "name": "생활계산기" },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": "https://e02jd123-source.github.io/life-calc-tools/guides/text-count-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "자기소개서 글자수는 공백 포함인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대부분의 채용 시스템은 공백을 포함한 글자수로 자동 계산합니다. 다만 일부는 공백을 제외하고 세기 때문에, 제한에 가깝다면 공백 포함 기준으로 맞춰 두는 것이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "한글 1,000자는 몇 바이트인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "한글만 1,000자라면 UTF-8에서 3,000바이트, EUC-KR(CP949)에서 2,000바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1,000바이트 제한이면 한글 몇 자까지 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "EUC-KR 기준으로 한글은 1자에 2바이트이므로 공백 없이 약 500자입니다. 공백과 영문이 섞이면 조금 더 늘어납니다. UTF-8 기준이라면 한글 1자에 3바이트라 약 333자입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "200자 원고지 매수는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 450자라면 2.25매이므로 3매입니다. 제목과 이름도 한 칸씩 차지하므로 실제로는 한 매 더 필요할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "블로그 글은 몇 자 이상 써야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "검색엔진이 공개한 최소 글자수 기준은 없습니다. 다만 질문에 답하기에 충분한 분량이 필요하므로, 한 주제를 제대로 설명하는 글이라면 보통 1,500~2,500자 이상이 됩니다. 글자수를 채우기 위한 반복은 오히려 읽는 사람을 떠나게 합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="../tools/area.html">평수</a>
+      <a href="../tools/date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="../tools/text.html">글자수</a>
+      <a href="../tools/image.html">이미지</a>
+      <a href="../tools/pdf.html">PDF</a>
+      <a href="../tools/team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><a href="../index.html#guides">가이드</a><span aria-hidden="true">›</span><span>글자수·바이트</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">🔤 활용 가이드</span>
+      <h1>자기소개서·블로그 글자수, 바이트, 원고지 기준 정리</h1>
+      <p class="lead">같은 글인데 어떤 곳은 1,200자, 어떤 곳은 1,050자라고 합니다. 글자수를 세는 기준이 세 가지이기 때문입니다. 제출처별 기준과 계산법, 자주 하는 실수를 정리했습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="prose">
+        <p class="small">읽는 데 약 7분 · 2026년 12월 기준</p>
+
+        <h2>1. 글자수를 세는 기준은 세 가지</h2>
+        <p>“글자수”라고 하면 하나로 들리지만, 실제로는 서로 다른 세 가지를 뜻합니다.</p>
+        <ul>
+          <li><strong>글자수(character count)</strong> — 글자 하나를 1로 세는 방식입니다. 공백을 포함하느냐에 따라 값이 달라집니다.</li>
+          <li><strong>바이트(byte)</strong> — 저장 용량 기준입니다. 같은 글이라도 인코딩 방식(UTF-8, EUC-KR)에 따라 값이 달라집니다.</li>
+          <li><strong>원고지 매수</strong> — 200자 원고지를 몇 장 채우는지로 세는 방식입니다. 공백도 한 칸으로 셉니다.</li>
+        </ul>
+        <p>제출처가 어느 기준을 쓰는지 모르면, 세 가지를 모두 확인해 두는 것이 가장 안전합니다.</p>
+
+        <h2>2. 글자수 — 공백 포함과 공백 제외</h2>
+        <p>가장 흔한 혼동입니다. “안녕하세요 반갑습니다”는 공백을 포함하면 11자, 제외하면 10자입니다. 짧은 문장에서는 1자 차이지만, 1,000자짜리 자기소개서라면 80~120자 차이가 납니다.</p>
+        <h3>제출처별 경향</h3>
+        <table class="simple">
+          <thead>
+            <tr><th>제출처</th><th>주로 쓰는 기준</th><th>확인할 점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기업 채용 자기소개서</td><td>공백 포함</td><td>입력창에 실시간 카운터가 있는 경우가 많음</td></tr>
+            <tr><td>공공기관·학교 과제</td><td>공백 포함 또는 제외</td><td>공고문의 “띄어쓰기 포함/불포함” 표기</td></tr>
+            <tr><td>블로그·카페</td><td>공백 포함</td><td>제한이 없는 경우가 대부분</td></tr>
+            <tr><td>원고지 제출(공모전)</td><td>원고지 매수</td><td>200자 원고지 기준, 제목·이름 칸 포함</td></tr>
+          </tbody>
+        </table>
+        <p>자기소개서 시스템은 대부분 입력하는 동안 글자수를 자동으로 세어 보여 줍니다. 하지만 그 카운터가 줄바꿈을 세는지, 이모지를 몇 자로 세는지는 사이트마다 다릅니다. 제한에 딱 맞춰 썼는데 제출 버튼이 막히는 일이 생기는 이유입니다.</p>
+
+        <h3>자기소개서 분량 감각</h3>
+        <p>글자수 제한별로 대략 어느 정도 분량인지 감을 잡아 두면 작성이 수월합니다.</p>
+        <table class="simple">
+          <thead>
+            <tr><th>제한 글자수</th><th>A4 기준 대략 분량</th><th>문단 수</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>500자</td><td>1/3장</td><td>2~3문단</td></tr>
+            <tr><td>700자</td><td>1/2장</td><td>3문단</td></tr>
+            <tr><td>1,000자</td><td>2/3장</td><td>3~4문단</td></tr>
+            <tr><td>1,500자</td><td>1장</td><td>4~5문단</td></tr>
+            <tr><td>2,000자</td><td>1장 반</td><td>5문단 이상</td></tr>
+          </tbody>
+        </table>
+        <p class="small">서식·글꼴·줄간격에 따라 달라지는 어림값입니다. 실제 제출 화면에서 확인하는 것이 정확합니다.</p>
+
+        <h2>3. 바이트 — UTF-8과 EUC-KR의 차이</h2>
+        <p>바이트는 글자를 컴퓨터에 저장할 때 차지하는 용량입니다. 한글은 인코딩 방식에 따라 2바이트 또는 3바이트를 씁니다.</p>
+        <table class="simple">
+          <thead>
+            <tr><th>문자 종류</th><th>UTF-8</th><th>EUC-KR (CP949)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>영문·숫자·공백</td><td>1 byte</td><td>1 byte</td></tr>
+            <tr><td>한글</td><td>3 byte</td><td>2 byte</td></tr>
+            <tr><td>한자</td><td>3 byte</td><td>2 byte</td></tr>
+            <tr><td>전각 기호(！？ 등)</td><td>3 byte</td><td>2 byte</td></tr>
+            <tr><td>이모지</td><td>4 byte</td><td>표현 불가</td></tr>
+          </tbody>
+        </table>
+        <p>요즘 웹사이트와 프로그램은 UTF-8을 기본으로 씁니다. 그러나 관공서 서식, 오래된 채용 시스템, 일부 게시판은 여전히 EUC-KR(CP949) 기준으로 바이트 제한을 둡니다. 같은 한글 1,000자가 UTF-8에서는 3,000바이트, EUC-KR에서는 2,000바이트가 되는 이유입니다.</p>
+        <h3>예시로 계산해 보기</h3>
+        <ul>
+          <li>한글 500자 + 공백 80개 → EUC-KR: 500×2 + 80 = <strong>1,080바이트</strong>, UTF-8: 500×3 + 80 = <strong>1,580바이트</strong></li>
+          <li>“1,000바이트 이내” 제한 → EUC-KR 기준 한글 약 500자(공백 제외), UTF-8 기준 약 333자</li>
+          <li>영문 자기소개(단어 300개, 약 1,800자) → 약 2,100바이트(공백 포함, 두 방식 동일)</li>
+        </ul>
+        <p>제출 화면에 “byte”라고만 적혀 있으면 인코딩을 확인해야 합니다. 확실하지 않으면 <strong>더 큰 값인 UTF-8 기준</strong>으로 맞춰 두면 어느 쪽으로 계산해도 제한을 넘지 않습니다.</p>
+
+        <h2>4. 원고지 — 200자 기준 매수 계산</h2>
+        <p>공모전이나 문학 제출에서는 원고지 매수로 분량을 정합니다. 표준 원고지는 한 장에 200자(20자 × 10행)입니다.</p>
+        <p>계산법은 간단합니다. <strong>공백 포함 글자수 ÷ 200, 소수점은 올림</strong>입니다.</p>
+        <ul>
+          <li>450자 → 2.25매 → <strong>3매</strong></li>
+          <li>1,000자 → 5매 → <strong>5매</strong></li>
+          <li>1,050자 → 5.25매 → <strong>6매</strong></li>
+        </ul>
+        <p>다만 원고지에는 제목, 이름, 소속이 각각 한 줄씩 자리를 차지합니다. 200자 원고지 5매 제한이라면 실제 본문은 4매 반 정도로 잡는 것이 안전합니다. 줄바꿈과 문단 첫머리 들여쓰기도 한 칸씩 세므로, 원고지 기준으로는 계산기 값보다 조금 더 필요하다고 보면 됩니다.</p>
+
+        <h2>5. 블로그 글자수, 얼마가 적당할까</h2>
+        <p>블로그에는 제출처가 정한 글자수 제한이 없습니다. 대신 “몇 자 이상 써야 상위에 노출되나”라는 질문이 많습니다. 검색엔진은 공개적으로 최소 글자수를 밝히지 않았고, 글자수가 많다고 순위가 올라간다는 공식 기준도 없습니다.</p>
+        <p>실제로 중요한 것은 <strong>검색한 사람의 질문에 끝까지 답하는가</strong>입니다. 한 가지 주제를 제대로 설명하려면 보통 1,500~2,500자 이상이 되고, 사진과 표가 들어가면 더 길어집니다. 반대로 같은 말을 반복해 분량을 늘리면 읽는 사람이 중간에 나가고, 그 신호가 순위에 불리하게 작용할 수 있습니다.</p>
+        <h3>분량을 정하는 기준</h3>
+        <ul>
+          <li><strong>정보형 글</strong> — 절차·조건·예외까지 담아야 하므로 길어집니다. 목차를 두고 소제목으로 나누세요.</li>
+          <li><strong>후기·일상 글</strong> — 800~1,500자로도 충분합니다. 사진이 설명을 대신합니다.</li>
+          <li><strong>질문형 글</strong> — “~는 어떻게 하나요”에 대한 답을 첫 문단에 두고, 이유와 예시를 뒤에 붙입니다.</li>
+        </ul>
+
+        <h2>6. 자주 하는 실수</h2>
+        <ul>
+          <li><strong>공백 포함/제외 혼동</strong> — 같은 글이 1,200자와 1,050자로 갈립니다. 제출처 기준을 먼저 확인하세요.</li>
+          <li><strong>줄바꿈</strong> — 줄바꿈은 글자수에 포함되지만 공백 제외 계산에서는 빠지는 경우가 많습니다. 계산기마다 처리 방식이 다릅니다.</li>
+          <li><strong>이모지·특수문자</strong> — 사이트에 따라 2자로 세거나 아예 차단합니다. 제출용 원고에는 쓰지 않는 편이 안전합니다.</li>
+          <li><strong>표·각주</strong> — 복사·붙여넣기 과정에서 표가 깨지며 글자가 사라지는 일이 있습니다. 제출 후 미리보기로 확인하세요.</li>
+          <li><strong>자동 저장</strong> — 제출 사이트가 임시 저장한 글은 다음 접속 때 남아 있을 수 있습니다. 공용 PC에서는 직접 삭제하세요.</li>
+        </ul>
+
+        <div class="notice">
+          <span aria-hidden="true">🔤</span>
+          <div><strong>바로 세어 보세요.</strong> <a href="../tools/text.html">글자수·바이트 세기</a>에 글을 붙여 넣으면 공백 포함·제외, 단어 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수가 동시에 표시됩니다. 입력한 글은 서버로 전송되지 않습니다.</div>
+        </div>
+
+        <h2>7. 제출 전 체크리스트</h2>
+        <ul>
+          <li>제출처가 공백 포함인지, 제외인지 확인했는가</li>
+          <li>바이트 제한이면 인코딩(UTF-8/EUC-KR)을 확인했는가</li>
+          <li>원고지 제출이면 제목·이름 칸까지 계산했는가</li>
+          <li>줄바꿈과 특수문자가 제출 화면에서 그대로 보이는가</li>
+          <li>제한의 95% 이상 채웠다면, 붙여넣은 뒤 카운터가 줄지 않았는가</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>자기소개서 글자수는 공백 포함인가요?</summary>
+          <div class="faq-a"><p>대부분의 채용 시스템은 공백을 포함한 글자수로 자동 계산합니다. 다만 일부는 공백을 제외하고 세기 때문에, 제한에 가깝다면 공백 포함 기준으로 맞춰 두는 것이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>한글 1,000자는 몇 바이트인가요?</summary>
+          <div class="faq-a"><p>한글만 1,000자라면 UTF-8에서 3,000바이트, EUC-KR(CP949)에서 2,000바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다.</p></div>
+        </details>
+        <details>
+          <summary>1,000바이트 제한이면 한글 몇 자까지 쓸 수 있나요?</summary>
+          <div class="faq-a"><p>EUC-KR 기준으로 한글은 1자에 2바이트이므로 공백 없이 약 500자입니다. 공백과 영문이 섞이면 조금 늘어납니다. UTF-8 기준이라면 한글 1자에 3바이트라 약 333자입니다.</p></div>
+        </details>
+        <details>
+          <summary>200자 원고지 매수는 어떻게 계산하나요?</summary>
+          <div class="faq-a"><p>공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 450자라면 2.25매이므로 3매입니다. 제목과 이름도 한 칸씩 차지하므로 실제로는 한 매 더 필요할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>블로그 글은 몇 자 이상 써야 하나요?</summary>
+          <div class="faq-a"><p>검색엔진이 공개한 최소 글자수 기준은 없습니다. 다만 질문에 답하기에 충분한 분량이 필요하므로, 한 주제를 제대로 설명하는 글이라면 보통 1,500~2,500자 이상이 됩니다. 글자수를 채우기 위한 반복은 오히려 읽는 사람을 떠나게 합니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="관련 도구와 가이드">
+      <h2>함께 보면 좋은 것</h2>
+      <div class="related-grid">
+        <a href="../tools/text.html">🔤 글자수·바이트 세기</a>
+        <a href="../tools/pdf.html">📄 PDF 합치기</a>
+        <a href="area-pyeong-guide.html">📐 평수·공급면적 계산법</a>
+        <a href="image-compress-guide.html">🖼️ 이미지 압축·형식 비교</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/ui.js"></script>
+</body>
+</html>

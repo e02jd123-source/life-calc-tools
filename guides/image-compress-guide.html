@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 압축과 JPG·PNG·WebP 차이 — 블로그·쇼핑몰용 용량 줄이기 | 생활계산기</title>
+<meta name="description" content="JPG·PNG·WebP·GIF·SVG의 차이와 손실·무손실 압축 원리, 블로그·쇼핑몰·이메일 첨부에 맞는 목표 용량과 설정을 표로 정리했습니다. 서버 업로드 없이 브라우저에서 압축하는 방법.">
+<meta name="theme-color" content="#3b5bdb">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="이미지 압축과 JPG·PNG·WebP 차이 한눈에 보기">
+<meta property="og:description" content="사진은 JPG나 WebP, 로고와 도표는 PNG. 형식별 특징과 목표 용량별 압축 설정을 정리했습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/guides/image-compress-guide.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/guides/image-compress-guide.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "웹사이트·블로그용 이미지 압축과 JPG·PNG·WebP 차이 한눈에 보기",
+  "inLanguage": "ko-KR",
+  "description": "이미지 형식별 특징과 압축 원리, 용도별 목표 용량과 설정을 정리한 활용 가이드.",
+  "author": { "@type": "Organization", "name": "생활계산기" },
+  "publisher": { "@type": "Organization", "name": "생활계산기" },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": "https://e02jd123-source.github.io/life-calc-tools/guides/image-compress-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "블로그 사진은 JPG와 WebP 중 무엇이 좋나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "최신 브라우저만 대상으로 한다면 WebP가 같은 화질에서 JPEG보다 25~35% 작아 유리합니다. 다만 상대방이 파일을 내려받아 다른 프로그램에서 열어야 한다면 JPG가 호환성이 좋습니다. 블로그 본문용은 WebP, 제출·전달용은 JPG를 권합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "PNG를 JPG로 바꾸면 투명 배경이 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "JPG는 투명을 지원하지 않아 투명한 부분이 흰색으로 채워집니다. 투명 배경을 유지해야 한다면 PNG나 WebP를 선택하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "품질은 몇 %로 두는 게 좋나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사진은 75~85%면 육안 차이가 거의 없습니다. 인쇄·제출용은 90% 이상, 썸네일은 70~80%가 무난합니다. 70% 아래로 내리면 하늘 그라데이션이 뭉개지거나 글자 주변이 지저분해질 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "용량을 줄이는 가장 효과적인 방법은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "가로 크기를 줄이는 것이 가장 효과가 큽니다. 4,000px 사진을 1,200px로 줄이면 품질을 그대로 둬도 용량이 크게 줄어듭니다. 그다음이 형식 변환(WebP), 마지막이 품질 조절입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이미지 압축 사이트에 사진을 올려도 안전한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사이트마다 다릅니다. 파일을 서버에 올리는 방식이라면 신분증·계약서·가족사진처럼 민감한 이미지는 올리지 않는 것이 좋습니다. 브라우저 안에서만 처리하는 도구라면 파일이 네트워크로 나가지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="../tools/area.html">평수</a>
+      <a href="../tools/date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="../tools/text.html">글자수</a>
+      <a href="../tools/image.html">이미지</a>
+      <a href="../tools/pdf.html">PDF</a>
+      <a href="../tools/team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><a href="../index.html#guides">가이드</a><span aria-hidden="true">›</span><span>이미지 압축</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">🖼️ 활용 가이드</span>
+      <h1>웹사이트·블로그용 이미지 압축과 JPG·PNG·WebP 차이</h1>
+      <p class="lead">사진 한 장이 8MB라면, 글을 읽기 전에 기다리는 사람이 생깁니다. 형식별 차이와 압축 순서, 용도별 목표 용량을 정리했습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="prose">
+        <p class="small">읽는 데 약 7분 · 2026년 12월 기준</p>
+
+        <h2>1. 이미지 용량이 왜 문제인가</h2>
+        <p>블로그나 쇼핑몰에서 사진은 가장 무거운 자산입니다. 글자 몇천 자보다 사진 한 장이 더 큰 경우가 흔합니다. 용량이 크면 세 가지 손해가 생깁니다.</p>
+        <ul>
+          <li><strong>로딩이 느려집니다.</strong> 특히 휴대폰 데이터 환경에서는 몇 초 차이가 체감에 크게 작용합니다. 페이지의 대표 이미지는 화면이 처음 그려지는 시점(LCP)을 좌우하는 요소가 되기 쉽습니다.</li>
+          <li><strong>이탈이 늘어납니다.</strong> 화면이 비어 있는 시간이 길면 읽기 전에 나가는 사람이 생깁니다.</li>
+          <li><strong>저장 공간과 트래픽 비용이 늘어납니다.</strong> 쇼핑몰·홈페이지를 직접 운영한다면 그대로 비용입니다.</li>
+        </ul>
+        <p>해결 순서는 정해져 있습니다. <strong>가로 크기를 줄이고 → 형식을 바꾸고 → 품질을 조절합니다.</strong> 이 순서를 지키면 화질 손실을 거의 느끼지 않고 용량을 절반 이하로 줄일 수 있습니다.</p>
+
+        <h2>2. 형식별 차이 한눈에 보기</h2>
+        <table class="simple">
+          <thead>
+            <tr><th>형식</th><th>압축 방식</th><th>투명 배경</th><th>움직임</th><th>어울리는 것</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>JPG</strong> (JPEG)</td>
+              <td>손실</td>
+              <td>불가</td>
+              <td>불가</td>
+              <td>사진, 인물, 풍경</td>
+            </tr>
+            <tr>
+              <td><strong>PNG</strong></td>
+              <td>무손실</td>
+              <td>가능</td>
+              <td>불가</td>
+              <td>로고, 도표, 스크린샷, 투명 배경</td>
+            </tr>
+            <tr>
+              <td><strong>WebP</strong></td>
+              <td>손실 + 무손실</td>
+              <td>가능</td>
+              <td>가능</td>
+              <td>웹 전반, 사진·로고 모두</td>
+            </tr>
+            <tr>
+              <td><strong>GIF</strong></td>
+              <td>무손실(256색 제한)</td>
+              <td>가능(1비트)</td>
+              <td>가능</td>
+              <td>짧은 움직이는 이미지(용량 큼)</td>
+            </tr>
+            <tr>
+              <td><strong>SVG</strong></td>
+              <td>벡터</td>
+              <td>가능</td>
+              <td>가능(애니메이션)</td>
+              <td>아이콘, 로고, 도형</td>
+            </tr>
+            <tr>
+              <td><strong>AVIF</strong></td>
+              <td>손실 + 무손실</td>
+              <td>가능</td>
+              <td>가능</td>
+              <td>웹 전반(최신 브라우저)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>손실 압축과 무손실 압축</h3>
+        <p><strong>손실 압축</strong>은 사람 눈에 잘 띄지 않는 색 정보를 일부 버려 용량을 줄입니다. JPG와 WebP(손실 모드)가 여기에 해당합니다. 품질을 낮출수록 파일은 작아지지만, 하늘의 그라데이션이 층처럼 보이거나 글자 테두리가 지저분해지는 계단 현상이 생깁니다.</p>
+        <p><strong>무손실 압축</strong>은 원본 데이터를 그대로 보존합니다. PNG와 WebP(무손실 모드), GIF가 이 방식입니다. 화질 손실은 없지만 사진처럼 색이 복잡한 이미지에서는 용량이 크게 줄지 않습니다.</p>
+
+        <h2>3. 언제 무엇을 고르나</h2>
+        <ul>
+          <li><strong>사진 → JPG 또는 WebP.</strong> 인물·음식·풍경처럼 색이 연속적으로 변하는 이미지는 손실 압축이 효율적입니다. 웹에 올릴 목적이라면 WebP가 더 작습니다.</li>
+          <li><strong>로고·도표·스크린샷 → PNG.</strong> 글자와 선이 또렷한 이미지를 JPG로 저장하면 글자 주변에 지저분한 얼룩이 생깁니다. PNG는 그런 손실이 없습니다.</li>
+          <li><strong>투명 배경 → PNG 또는 WebP.</strong> JPG는 투명을 지원하지 않아 배경이 흰색으로 채워집니다.</li>
+          <li><strong>아이콘 → SVG.</strong> 확대해도 깨지지 않고 용량도 작습니다. 사진에는 쓰지 않습니다.</li>
+          <li><strong>짧은 움직이는 이미지 → WebP 또는 GIF.</strong> GIF는 256색으로 제한되어 실제 사진을 담으면 용량이 급격히 커집니다.</li>
+        </ul>
+        <p>블로그 본문용이라면 <strong>WebP</strong>를 1순위로, 상대방이 내려받아 다른 프로그램에서 열어야 한다면 <strong>JPG</strong>를 고르세요. 이 사이트의 <a href="../tools/image.html">이미지 변환·압축기</a>는 JPG·PNG·WebP 세 가지로 변환하면서 품질과 최대 너비를 함께 조절합니다.</p>
+
+        <h2>4. 목표 용량별 설정 가이드</h2>
+        <table class="simple">
+          <thead>
+            <tr><th>용도</th><th>목표 용량</th><th>권장 설정</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>블로그 본문 사진</td><td>200~400KB</td><td>WebP 또는 JPG, 품질 80~85%, 최대 너비 1,200px</td></tr>
+            <tr><td>목록·썸네일</td><td>50~120KB</td><td>JPG, 품질 75~80%, 최대 너비 400~600px</td></tr>
+            <tr><td>쇼핑몰 상세 이미지</td><td>300~600KB</td><td>JPG, 품질 85~90%, 최대 너비 1,000~1,500px</td></tr>
+            <tr><td>증명사진·서류 제출</td><td>안내 규격 우선</td><td>JPG, 품질 90%, 규격 너비·용량 확인</td></tr>
+            <tr><td>이메일 첨부</td><td>메일함 한도 이내</td><td>JPG, 품질 85%, 필요하면 ZIP으로 묶기</td></tr>
+            <tr><td>투명 배경 로고</td><td>20~100KB</td><td>PNG 또는 WebP, 원본 크기 유지</td></tr>
+          </tbody>
+        </table>
+        <p class="small">목표 용량은 절대 기준이 아니라 경험적인 가이드입니다. 같은 400KB라도 사진의 복잡도에 따라 화질이 다르게 보일 수 있으니, 압축 후 눈으로 확인하세요.</p>
+
+        <h2>5. 가장 효과 큰 것은 ‘가로 크기 줄이기’</h2>
+        <p>휴대폰으로 찍은 사진은 가로 4,000px을 넘는 경우가 많습니다. 블로그 본문에 들어갈 사진은 화면 폭이 1,000px 안팎이므로, 1,200~1,600px로 줄여도 표시되는 크기는 같습니다. 반대로 4,000px 원본을 그대로 올리면 품질을 100%로 둬도 용량이 수 MB가 됩니다.</p>
+        <p>고해상도 화면(레티나)을 고려해 2배까지 준비하는 경우가 있는데, 본문 사진에는 대개 1.5~2배면 충분합니다. 4,000px를 그대로 두는 것은 대부분 손해입니다.</p>
+        <h3>압축 후 확인할 것</h3>
+        <ul>
+          <li>글자·얼굴을 확대해 테두리가 뭉개지지 않았는지</li>
+          <li>하늘·벽처럼 넓은 단색 영역에 층이 생기지 않았는지</li>
+          <li>어두운 부분의 노이즈가 덩어리로 변하지 않았는지</li>
+          <li>투명 배경이 흰색으로 바뀌지 않았는지</li>
+        </ul>
+
+        <h2>6. 이미지와 개인정보</h2>
+        <p>“이미지 압축”을 검색하면 대부분 파일을 서버에 올리는 사이트가 나옵니다. 편하지만, 올린 파일이 어디에 얼마나 보관되는지는 사이트마다 다릅니다. 신분증 사본, 계약서, 가족사진, 사내 문서를 캡처한 이미지라면 서버 업로드 방식은 피하는 편이 안전합니다.</p>
+        <p>브라우저 안에서만 처리하는 도구는 파일이 네트워크로 나가지 않습니다. 이 사이트의 이미지 도구도 Canvas API로 기기 안에서만 변환하며, 페이지를 닫으면 메모리에서 사라집니다. 다만 공용 컴퓨터에서는 다운로드 폴더에 결과물이 남으므로, 민감한 파일을 다룬 뒤에는 직접 정리하세요.</p>
+
+        <h2>7. 파일 이름과 대체 텍스트도 함께</h2>
+        <p>용량만 줄이고 끝내면 아깝습니다. 이미지 파일 이름은 내용을 알 수 있게 짓고(예: <code>아파트-전용84-평면도.webp</code>), 본문에 넣을 때는 대체 텍스트(alt)를 적습니다. 화면 읽기 프로그램을 쓰는 사람에게 설명이 되고, 이미지가 로드되지 않을 때도 내용을 알 수 있습니다. 검색엔진도 이 텍스트를 참고합니다.</p>
+        <p>사진이 많은 글이라면 첫 화면 아래에 있는 이미지는 지연 로딩(lazy loading)을 쓰는 것이 좋습니다. 처음부터 모두 내려받지 않아 첫 화면이 빨라집니다.</p>
+
+        <div class="notice">
+          <span aria-hidden="true">🖼️</span>
+          <div><strong>바로 줄여 보세요.</strong> <a href="../tools/image.html">이미지 변환·압축기</a>에 사진을 끌어다 놓으면 JPG·PNG·WebP로 변환하면서 품질과 최대 너비를 조절할 수 있습니다. 파일은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>블로그 사진은 JPG와 WebP 중 무엇이 좋나요?</summary>
+          <div class="faq-a"><p>최신 브라우저만 대상으로 한다면 WebP가 같은 화질에서 JPEG보다 25~35% 작아 유리합니다. 다만 상대방이 파일을 내려받아 다른 프로그램에서 열어야 한다면 JPG가 호환성이 좋습니다. 블로그 본문용은 WebP, 제출·전달용은 JPG를 권합니다.</p></div>
+        </details>
+        <details>
+          <summary>PNG를 JPG로 바꾸면 투명 배경이 어떻게 되나요?</summary>
+          <div class="faq-a"><p>JPG는 투명을 지원하지 않아 투명한 부분이 흰색으로 채워집니다. 투명 배경을 유지해야 한다면 PNG나 WebP를 선택하세요.</p></div>
+        </details>
+        <details>
+          <summary>품질은 몇 %로 두는 게 좋나요?</summary>
+          <div class="faq-a"><p>사진은 75~85%면 육안 차이가 거의 없습니다. 인쇄·제출용은 90% 이상, 썸네일은 70~80%가 무난합니다. 70% 아래로 내리면 하늘 그라데이션이 뭉개지거나 글자 주변이 지저분해질 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>용량을 줄이는 가장 효과적인 방법은 무엇인가요?</summary>
+          <div class="faq-a"><p>가로 크기를 줄이는 것이 가장 효과가 큽니다. 4,000px 사진을 1,200px로 줄이면 품질을 그대로 둬도 용량이 크게 줄어듭니다. 그다음이 형식 변환(WebP), 마지막이 품질 조절입니다.</p></div>
+        </details>
+        <details>
+          <summary>이미지 압축 사이트에 사진을 올려도 안전한가요?</summary>
+          <div class="faq-a"><p>사이트마다 다릅니다. 파일을 서버에 올리는 방식이라면 신분증·계약서·가족사진처럼 민감한 이미지는 올리지 않는 것이 좋습니다. 브라우저 안에서만 처리하는 도구라면 파일이 네트워크로 나가지 않습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="관련 도구와 가이드">
+      <h2>함께 보면 좋은 것</h2>
+      <div class="related-grid">
+        <a href="../tools/image.html">🖼️ 이미지 변환·압축기</a>
+        <a href="../tools/pdf.html">📄 PDF 합치기</a>
+        <a href="area-pyeong-guide.html">📐 평수·공급면적 계산법</a>
+        <a href="text-count-guide.html">🔤 글자수·바이트 기준 정리</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/ui.js"></script>
+</body>
+</html>

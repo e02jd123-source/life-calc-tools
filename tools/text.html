@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 — 공백 포함·제외, 바이트(UTF-8·EUC-KR), 원고지 | 생활계산기</title>
+<meta name="description" content="자기소개서·블로그 원고의 글자수를 공백 포함/제외로 세고, UTF-8·EUC-KR 바이트와 단어 수, 200자 원고지 매수까지 한 번에 확인합니다.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="글자수 세기 — 공백 포함·제외, 바이트, 원고지">
+<meta property="og:description" content="입력하는 즉시 글자수·단어수·바이트·원고지 매수를 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/tools/text.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/tools/text.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "글자수 세기 · 바이트 계산기",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "공백 포함·제외 글자수, 단어 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수를 계산하는 무료 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "한글 한 글자는 몇 바이트인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "UTF-8에서는 한글 한 글자가 3바이트, EUC-KR(CP949)에서는 2바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "공백 포함과 공백 제외 중 무엇을 제출해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지원하는 곳의 안내를 따라야 합니다. 대부분의 자소서 시스템은 공백 포함 글자수를 기준으로 자동 계산하지만, 일부는 공백을 제외하고 세기도 합니다. 제출 전에 두 수치를 모두 확인해 두세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "이모지나 특수문자도 글자수에 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 이모지를 1글자로 셉니다. 다만 사이트마다 계산 방식이 달라 이모지는 2자로 세거나 아예 차단하는 곳도 있습니다. 제출용 원고에는 이모지를 쓰지 않는 편이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "200자 원고지 매수는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 예를 들어 450자는 3매(2.25매를 올림)입니다. 원고지에는 제목과 이름도 자리를 차지하므로 실제로는 조금 더 필요할 수 있습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="area.html">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html" aria-current="page">글자수</a>
+      <a href="image.html">이미지</a>
+      <a href="pdf.html">PDF</a>
+      <a href="team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>글자수 세기</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">🔤 글자수·바이트</span>
+      <h1>글자수 세기 — 공백 포함·제외 · 바이트 · 원고지</h1>
+      <p class="lead">자기소개서, 블로그 원고, 과제를 붙여 넣으면 글자수와 바이트가 즉시 계산됩니다. 제출 기준에 맞춰 공백 포함·제외를 함께 보여 줍니다.</p>
+    </div>
+
+    <section class="card">
+      <div class="field">
+        <label for="textInput">내용 입력</label>
+        <textarea id="textInput" placeholder="여기에 글을 입력하거나 붙여 넣으세요. 입력하는 동안 아래 수치가 실시간으로 바뀝니다." spellcheck="false"></textarea>
+        <p class="hint">입력한 글은 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다.</p>
+      </div>
+
+      <div class="stat-grid cols-4">
+        <div class="stat"><span class="k">공백 포함</span><span class="v" id="cWith">0</span><span class="u">자</span></div>
+        <div class="stat"><span class="k">공백 제외</span><span class="v" id="cNo">0</span><span class="u">자</span></div>
+        <div class="stat"><span class="k">단어 수</span><span class="v" id="cWords">0</span><span class="u">개</span></div>
+        <div class="stat"><span class="k">줄 수</span><span class="v" id="cLines">0</span><span class="u">줄</span></div>
+        <div class="stat"><span class="k">UTF-8</span><span class="v" id="bUtf8">0</span><span class="u">byte</span></div>
+        <div class="stat"><span class="k">EUC-KR (추정)</span><span class="v" id="bEuc">0</span><span class="u">byte</span></div>
+        <div class="stat"><span class="k">200자 원고지</span><span class="v" id="cSheets">0</span><span class="u">매</span></div>
+        <div class="stat"><span class="k" id="cLimitLabel">1,000자까지</span><span class="v" id="cRemain">1,000</span><span class="u">자</span></div>
+      </div>
+
+      <div class="field" style="margin-top:22px">
+        <span class="field-label">1,000자 기준 진행률</span>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-label="1,000자 기준 진행률">
+          <span id="progressBar"></span>
+        </div>
+        <p class="hint">자기소개서에서 흔히 쓰는 1,000자 기준입니다. 실제 제한 글자수는 지원하는 곳의 안내를 확인하세요.</p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="copyText">결과 복사</button>
+        <button type="button" class="btn" id="sampleText">예시 넣기</button>
+        <button type="button" class="btn" id="clearText">지우기</button>
+      </div>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <ol>
+        <li>글을 입력하거나 붙여 넣습니다. 붙여 넣기는 <kbd>Ctrl</kbd>+<kbd>V</kbd>(맥은 <kbd>⌘</kbd>+<kbd>V</kbd>)입니다.</li>
+        <li>공백 포함·제외 글자수, 단어 수, 줄 수가 실시간으로 표시됩니다.</li>
+        <li>제출 사이트가 바이트를 요구하면 UTF-8 또는 EUC-KR 값을 확인합니다.</li>
+        <li>결과 복사 버튼으로 수치를 한 번에 복사해 메모에 붙여 넣을 수 있습니다.</li>
+      </ol>
+
+      <h2>바이트 계산 기준</h2>
+      <p>같은 글이라도 문자 인코딩 방식에 따라 용량이 달라집니다. 국내 채용 사이트나 관공서 서식은 아직 EUC-KR(CP949) 기준으로 글자 수를 제한하는 경우가 있습니다.</p>
+      <table class="simple">
+        <thead><tr><th>문자 종류</th><th>UTF-8</th><th>EUC-KR</th></tr></thead>
+        <tbody>
+          <tr><td>영문·숫자·공백</td><td>1 byte</td><td>1 byte</td></tr>
+          <tr><td>한글</td><td>3 byte</td><td>2 byte</td></tr>
+          <tr><td>한자</td><td>3 byte</td><td>2 byte</td></tr>
+          <tr><td>전각 기호(！？ 등)</td><td>3 byte</td><td>2 byte</td></tr>
+          <tr><td>이모지</td><td>4 byte</td><td>표현 불가</td></tr>
+        </tbody>
+      </table>
+      <p>UTF-8 값은 브라우저의 인코더로 정확히 계산합니다. EUC-KR 값은 한글·한자·전각 기호를 2바이트로, 그 밖의 문자를 3바이트로 세는 <strong>추정치</strong>입니다. EUC-KR로 표현할 수 없는 이모지 등은 실제 저장 시 오류가 날 수 있으니 제출용 글에는 쓰지 않는 것이 안전합니다.</p>
+
+      <h2>글자수를 셀 때 자주 하는 실수</h2>
+      <ul>
+        <li><strong>공백 포함/제외 혼동</strong> — 같은 글이 1,200자와 1,050자로 갈립니다. 제출처 기준을 먼저 확인하세요.</li>
+        <li><strong>줄바꿈</strong> — 줄바꿈은 글자수에 포함되지만 공백 제외 계산에서는 빠집니다. 이 계산기는 줄바꿈을 공백으로 처리합니다.</li>
+        <li><strong>원고지 매수</strong> — 200자 원고지는 공백도 한 칸으로 세므로 공백 포함 글자수로 계산합니다.</li>
+        <li><strong>특수문자</strong> — 일부 사이트는 특수문자를 2자로 세거나 차단합니다. 제출 직전에 해당 사이트에서 최종 확인을 권합니다.</li>
+      </ul>
+      <p class="small">입력한 내용은 어디에도 저장되지 않습니다. 새로고침하면 사라지므로 필요한 글은 직접 보관하세요.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>한글 한 글자는 몇 바이트인가요?</summary>
+          <div class="faq-a"><p>UTF-8에서 한글은 3바이트, EUC-KR에서는 2바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 그래서 한글 500자짜리 글은 UTF-8로 약 1,500바이트, EUC-KR로 약 1,000바이트가 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>공백 포함과 제외 중 어떤 값을 제출해야 하나요?</summary>
+          <div class="faq-a"><p>지원하는 곳의 안내가 우선입니다. 대부분의 자소서 시스템은 공백 포함 글자수로 자동 계산하지만, 일부는 공백을 빼고 세기도 합니다. 안전하게 두 수치를 모두 확인하고, 제한에 가깝다면 공백 포함 기준으로 맞춰 두세요.</p></div>
+        </details>
+        <details>
+          <summary>이모지나 특수문자도 글자수에 포함되나요?</summary>
+          <div class="faq-a"><p>이 계산기는 이모지를 1글자로 셉니다. 하지만 사이트마다 이모지를 2자로 세거나 차단하는 경우가 있습니다. 제출용 원고에는 이모지를 쓰지 않는 편이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>200자 원고지 매수는 어떻게 계산하나요?</summary>
+          <div class="faq-a"><p>공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 450자라면 2.25매이므로 3매가 됩니다. 제목과 이름도 원고지 한 칸씩 차지하므로 실제로는 한 매 더 필요할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>입력한 글이 저장되거나 유출될 수 있나요?</summary>
+          <div class="faq-a"><p>저장되지 않습니다. 글은 브라우저 메모리에서만 계산되고 서버로 전송되지 않으며, 새로고침하거나 탭을 닫으면 즉시 사라집니다. 다만 공용 컴퓨터에서는 브라우저 자동완성이나 클립보드 기록이 남을 수 있으니 사용 후 직접 지워 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="area.html">📐 평수 ↔ ㎡ 변환기</a>
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="image.html">🖼️ 이미지 변환·압축</a>
+        <a href="pdf.html">📄 PDF 합치기</a>
+        <a href="team.html">🎲 팀 나누기·추첨</a>
+        <a href="../guides/text-count-guide.html">📖 글자수·바이트·원고지 기준 가이드</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/tools/text.js"></script>
+</body>
+</html>

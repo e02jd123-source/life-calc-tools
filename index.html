@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활계산기 — 평수·날짜·글자수·이미지·PDF·팀나누기 무료 도구</title>
+<meta name="description" content="평수(㎡) 변환, D-day·날짜 계산, 글자수·바이트 세기, 이미지 압축·변환, PDF 합치기, 팀 나누기까지. 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 6종.">
+<meta name="theme-color" content="#3b5bdb">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생활계산기 — 매일 쓰는 6가지 무료 계산·변환 도구">
+<meta property="og:description" content="평수 변환부터 PDF 합치기까지, 파일이 서버로 전송되지 않는 브라우저 도구 모음.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<!--
+  Google AdSense 준비: 사이트 승인 후 아래 주석을 해제하고 ca-pub-XXXXXXXXXXXXXXXX 를
+  실제 게시자 ID로 바꾸세요. 광고 슬롯은 각 페이지 본문 사이에 넣으면 됩니다.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "생활계산기",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "평수 변환, 날짜·디데이, 글자수·바이트, 이미지 변환·압축, PDF 합치기, 팀 나누기 6종 무료 웹 도구. 모든 처리는 브라우저에서 이루어집니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 무료인가요? 회원가입이 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "모든 도구는 무료이며 회원가입이나 로그인이 필요 없습니다. 광고가 붙어도 계산 기능은 그대로 무료입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "올린 사진이나 PDF 파일은 어디로 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이미지와 PDF는 서버로 전송되지 않습니다. 브라우저 안에서만 처리되고, 페이지를 닫으면 메모리에서 사라집니다. 서버 저장소나 데이터베이스를 두지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰에서도 사용할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 모바일 화면에 맞춰 반응형으로 제작되어 갤럭시·아이폰 브라우저에서 모두 사용할 수 있습니다. 다만 아주 큰 PDF는 휴대폰 메모리 사정에 따라 처리 시간이 걸릴 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 저장해 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 계산 결과는 현재 화면에만 표시되고 어디에도 저장되지 않습니다. 필요하면 결과 복사 버튼으로 직접 보관하세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="tools/area.html">평수</a>
+      <a href="tools/date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="tools/text.html">글자수</a>
+      <a href="tools/image.html">이미지</a>
+      <a href="tools/pdf.html">PDF</a>
+      <a href="tools/team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>복잡한 생활 계산,<br><em>3초</em>면 끝납니다.</h1>
+      <p>이사 갈 집 평수부터 자기소개서 글자수, 제출용 PDF 합치기까지. 설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 도구 6가지입니다.</p>
+      <div class="hero-badges">
+        <span class="badge badge-free">100% 무료</span>
+        <span class="badge badge-safe">파일 서버 전송 없음</span>
+        <span class="badge badge-safe">회원가입 없음</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="tools-title">
+    <h2 id="tools-title" class="visually-hidden">도구 목록</h2>
+    <div class="tool-grid">
+
+      <a class="tool-card" href="tools/area.html">
+        <span class="icon" aria-hidden="true">📐</span>
+        <div>
+          <h2>평수 ↔ ㎡ 변환기</h2>
+          <p>평, 제곱미터, 제곱피트를 서로 바꿉니다. 18평·24평·32평·84㎡ 같은 자주 쓰는 평형은 버튼 한 번으로 확인하세요.</p>
+          <span class="go">평수 계산하기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="tools/date.html">
+        <span class="icon" aria-hidden="true">📅</span>
+        <div>
+          <h2>날짜 · D-day 계산기</h2>
+          <p>두 날짜 사이 일수, 기준일에서 N일 뒤, 시험·기념일 D-day, 주말을 뺀 평일 수까지 한 화면에서 계산합니다.</p>
+          <span class="go">날짜 계산하기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="tools/text.html">
+        <span class="icon" aria-hidden="true">🔤</span>
+        <div>
+          <h2>글자수 · 바이트 세기</h2>
+          <p>공백 포함·제외 글자수, 단어 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수를 입력하는 즉시 보여 줍니다.</p>
+          <span class="go">글자수 세기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="tools/image.html">
+        <span class="icon" aria-hidden="true">🖼️</span>
+        <div>
+          <h2>이미지 변환 · 압축</h2>
+          <p>JPG·PNG·WebP로 바꾸고 품질과 크기를 조절해 용량을 줄입니다. 사진은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</p>
+          <span class="go">이미지 줄이기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="tools/pdf.html">
+        <span class="icon" aria-hidden="true">📄</span>
+        <div>
+          <h2>PDF 합치기 · 페이지 추출</h2>
+          <p>여러 PDF를 순서대로 하나로 합치거나, 필요한 페이지만 골라 새 PDF로 저장합니다. 업로드 없이 기기 안에서 처리됩니다.</p>
+          <span class="go">PDF 합치기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="tools/team.html">
+        <span class="icon" aria-hidden="true">🎲</span>
+        <div>
+          <h2>팀 나누기 · 랜덤 추첨</h2>
+          <p>이름 목록을 붙여 넣으면 N개 팀으로 공평하게 나누고, 발표자·당첨자를 무작위로 뽑습니다.</p>
+          <span class="go">팀 나누기 →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="how-title">
+    <div class="section-head">
+      <h2 id="how-title">이렇게 쓰면 됩니다</h2>
+      <p>설치 0초, 로그인 0회</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>도구 고르기</h3>
+        <p>필요한 계산기를 누르면 바로 사용 화면이 열립니다. 앱 설치나 프로그램 다운로드가 없습니다.</p>
+      </div>
+      <div class="step">
+        <h3>값 입력하기</h3>
+        <p>숫자나 날짜를 넣거나 파일을 끌어다 놓으면 결과가 즉시 갱신됩니다.</p>
+      </div>
+      <div class="step">
+        <h3>복사·저장하기</h3>
+        <p>결과는 복사 버튼으로, 이미지와 PDF는 다운로드 버튼으로 저장합니다. 서버에는 아무것도 남지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="guides" aria-labelledby="guides-title">
+    <div class="section-head">
+      <h2 id="guides-title">도구를 제대로 쓰는 법 — 활용 가이드</h2>
+      <p>계산 기준과 실무 요령을 정리했습니다</p>
+    </div>
+    <div class="tool-grid">
+
+      <a class="tool-card" href="guides/area-pyeong-guide.html">
+        <span class="icon" aria-hidden="true">📐</span>
+        <div>
+          <h2>아파트 평수·전용 84㎡·공급면적 계산법</h2>
+          <p>1평은 정확히 몇 ㎡인지, 전용 84㎡가 왜 34평형으로 불리는지, 전용·공급·계약면적의 차이를 표로 정리했습니다.</p>
+          <span class="go">가이드 읽기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="guides/text-count-guide.html">
+        <span class="icon" aria-hidden="true">🔤</span>
+        <div>
+          <h2>자기소개서·블로그 글자수와 바이트 기준</h2>
+          <p>공백 포함·제외, UTF-8과 EUC-KR 바이트 차이, 200자 원고지 매수 계산과 제출 전 체크리스트를 담았습니다.</p>
+          <span class="go">가이드 읽기 →</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="guides/image-compress-guide.html">
+        <span class="icon" aria-hidden="true">🖼️</span>
+        <div>
+          <h2>이미지 압축과 JPG·PNG·WebP 차이</h2>
+          <p>형식별 특징과 손실·무손실 압축 원리, 블로그·쇼핑몰·이메일 첨부에 맞는 목표 용량과 설정을 비교했습니다.</p>
+          <span class="go">가이드 읽기 →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="card">
+      <div class="prose">
+        <h2>왜 파일을 올리지 않는 도구를 만들었나</h2>
+        <p>이미지 압축이나 PDF 합치기를 하려고 검색하면, 대부분 파일을 서버에 올리는 사이트가 나옵니다. 편하지만 내 계약서, 신분증 사본, 가족사진이 남의 서버를 거쳐 가는 일은 생각보다 부담스럽습니다. 회원가입을 요구하거나, 무료라고 해 놓고 하루 사용 횟수를 제한하거나, 결과물에 워터마크를 넣는 곳도 많습니다.</p>
+        <p>생활계산기는 그 반대로 만들었습니다. 이미지와 PDF는 <strong>브라우저 안에서만</strong> 처리합니다. 파일이 네트워크로 나가지 않으므로 서버 비용이 들지 않고, 그래서 사용 횟수 제한도 워터마크도 없습니다. 평수·날짜·글자수 계산 역시 입력한 값이 전송되지 않고 화면에서 바로 계산됩니다.</p>
+        <h3>이런 분들께 맞습니다</h3>
+        <ul>
+          <li>이사·인테리어 상담 전에 평수와 ㎡를 빠르게 비교하고 싶은 분</li>
+          <li>자기소개서·블로그 원고의 글자수와 바이트를 제출 기준에 맞춰야 하는 분</li>
+          <li>카페·블로그에 올릴 사진 용량을 줄이거나 WebP로 바꾸고 싶은 분</li>
+          <li>스캔한 PDF 여러 개를 하나로 합쳐 제출해야 하는 분</li>
+          <li>모임·수업에서 팀을 공평하게 나누거나 발표자를 뽑아야 하는 분</li>
+        </ul>
+        <h3>알아 두실 점</h3>
+        <p>모든 계산은 사용자의 기기에서 이루어지므로, 브라우저 탭을 닫으면 결과도 사라집니다. 중요한 결과는 복사하거나 파일로 저장해 두세요. 날짜 계산의 평일 수는 주말만 제외하며, 설·추석 같은 공휴일은 반영하지 않습니다. 부동산 평수는 법정 계량 단위인 ㎡를 기준으로 하며, 1평은 정확히 400/121㎡(약 3.305785㎡)입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="faq prose">
+      <details open>
+        <summary>정말 무료인가요? 회원가입이 필요한가요?</summary>
+        <div class="faq-a"><p>모든 도구는 무료이고 회원가입·로그인이 필요 없습니다. 사이트 운영을 위해 광고가 표시될 수 있지만, 계산과 변환 기능은 계속 무료로 제공됩니다.</p></div>
+      </details>
+      <details>
+        <summary>올린 사진이나 PDF는 어디로 저장되나요?</summary>
+        <div class="faq-a"><p>어디에도 저장되지 않습니다. 파일은 브라우저 메모리 안에서만 처리되고 서버로 전송되지 않으며, 페이지를 닫으면 즉시 사라집니다. 서버 저장소나 데이터베이스를 운영하지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>휴대폰에서도 쓸 수 있나요?</summary>
+        <div class="faq-a"><p>네. 모바일 화면에 맞춘 반응형 디자인이라 갤럭시·아이폰 기본 브라우저에서 모두 동작합니다. 다만 수백 쪽짜리 PDF나 아주 큰 사진은 기기 메모리에 따라 처리 시간이 길어질 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과나 입력한 값이 저장되나요?</summary>
+        <div class="faq-a"><p>저장하지 않습니다. 새로고침하거나 탭을 닫으면 입력값과 결과가 모두 사라집니다. 결과 복사 버튼으로 필요한 값만 직접 보관하세요.</p></div>
+      </details>
+      <details>
+        <summary>광고 차단 프로그램을 켜 두어도 계산이 되나요?</summary>
+        <div class="faq-a"><p>됩니다. 계산·변환 기능은 광고와 무관하게 동작합니다. 광고는 사이트 운영비를 위한 것이며 기능을 막지 않습니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="index.html">홈</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

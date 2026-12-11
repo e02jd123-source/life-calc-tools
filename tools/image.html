@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 변환·압축 — JPG PNG WebP, 용량 줄이기 (서버 전송 없음) | 생활계산기</title>
+<meta name="description" content="사진을 JPG·PNG·WebP로 변환하고 품질·최대 너비를 조절해 용량을 줄입니다. 파일이 서버로 전송되지 않고 브라우저에서만 처리되는 무료 이미지 압축기.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이미지 변환·압축 — JPG PNG WebP">
+<meta property="og:description" content="품질 슬라이더와 리사이즈로 사진 용량을 줄이세요. 업로드 없이 기기 안에서 처리됩니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/tools/image.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/tools/image.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 변환·압축기",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "JPG·PNG·WebP 변환, 품질 조절, 최대 너비 리사이즈를 브라우저에서 처리하는 무료 이미지 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 올라가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이미지는 브라우저의 Canvas 기능으로 기기 안에서만 변환됩니다. 네트워크로 전송되지 않으며 페이지를 닫으면 메모리에서 사라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "품질 80%는 얼마나 줄어드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사진 내용에 따라 다르지만 보통 원본 JPEG보다 40~80% 작아집니다. 인쇄용이 아니라면 75~85% 품질이 눈으로 구분하기 어려운 수준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "WebP는 어디에 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "같은 화질에서 JPEG보다 25~35% 작아 웹사이트·블로그 속도를 높이는 데 유리합니다. 최신 브라우저는 모두 지원하지만, 일부 구형 프로그램은 열지 못할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "PNG를 JPG로 바꾸면 투명 배경이 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "JPG는 투명을 지원하지 않아 투명한 부분이 흰색으로 채워집니다. 투명 배경을 유지해야 한다면 PNG나 WebP를 선택하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "HEIC 사진도 변환되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아이폰 HEIC는 브라우저에 따라 열리지 않을 수 있습니다. 변환되지 않으면 아이폰 설정에서 '호환성 우선'으로 촬영하거나, 사진 앱에서 JPG로 내보낸 뒤 사용하세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="area.html">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html">글자수</a>
+      <a href="image.html" aria-current="page">이미지</a>
+      <a href="pdf.html">PDF</a>
+      <a href="team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>이미지 변환·압축</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">🖼️ 이미지 도구</span>
+      <h1>이미지 변환 · 용량 압축기</h1>
+      <p class="lead">JPG·PNG·WebP로 바꾸고, 품질과 최대 너비를 조절해 사진 용량을 줄입니다. 파일은 서버로 전송되지 않고 이 기기 안에서만 처리됩니다.</p>
+    </div>
+
+    <section class="card">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="이미지 파일 선택 또는 끌어다 놓기">
+        <div class="dz-icon" aria-hidden="true">🖼️</div>
+        <div class="dz-title">이미지를 끌어다 놓거나 눌러서 선택</div>
+        <div class="dz-sub">JPG · PNG · WebP · GIF(첫 장면) · 파일당 최대 25MB</div>
+        <input type="file" id="fileInput" accept="image/*" multiple>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px">
+        <div class="field">
+          <label for="formatSelect">출력 형식</label>
+          <select id="formatSelect">
+            <option value="image/jpeg" selected>JPG (사진에 적합)</option>
+            <option value="image/png">PNG (투명 배경 유지)</option>
+            <option value="image/webp">WebP (가장 작음)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qualityRange">품질 <span id="qualityValue">85%</span></label>
+          <input type="range" id="qualityRange" min="30" max="100" step="5" value="85">
+          <p class="hint" id="qualityHint">JPG·WebP에 적용됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="maxWidth">최대 너비 (px)</label>
+          <input type="number" id="maxWidth" inputmode="numeric" min="0" step="10" placeholder="원본 유지">
+          <p class="hint">비워 두면 원본 크기를 유지합니다.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <span aria-hidden="true">🔒</span>
+        <div><strong>서버로 전송되지 않습니다.</strong> 사진은 브라우저 메모리에서만 변환되며, 페이지를 닫으면 즉시 사라집니다. 회원가입도 없습니다.</div>
+      </div>
+
+      <ul class="file-list" id="fileList" aria-live="polite"></ul>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="convertAll">설정으로 다시 변환</button>
+        <button type="button" class="btn" id="clearAll">목록 비우기</button>
+      </div>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <ol>
+        <li>사진을 끌어다 놓거나 <strong>눌러서 선택</strong>합니다. 여러 장을 한 번에 올릴 수 있습니다.</li>
+        <li>출력 형식(JPG·PNG·WebP), 품질, 최대 너비를 고릅니다. 파일을 올리면 현재 설정으로 자동 변환됩니다.</li>
+        <li>결과 목록에서 원본 대비 줄어든 용량을 확인하고 <strong>다운로드</strong>를 누릅니다.</li>
+        <li>설정을 바꾼 뒤에는 <strong>설정으로 다시 변환</strong>을 눌러 모든 파일을 다시 처리합니다.</li>
+      </ol>
+
+      <h2>어떤 설정을 골라야 하나요</h2>
+      <table class="simple">
+        <thead><tr><th>목적</th><th>추천 설정</th></tr></thead>
+        <tbody>
+          <tr><td>블로그·카페 사진</td><td>WebP 또는 JPG, 품질 80~85%, 최대 너비 1,200px</td></tr>
+          <tr><td>증명사진·서류 제출</td><td>JPG, 품질 90%, 최대 너비 600~1,000px (안내 규격 우선)</td></tr>
+          <tr><td>쇼핑몰 상품 이미지</td><td>JPG, 품질 90%, 최대 너비 1,000~1,500px</td></tr>
+          <tr><td>투명 배경 로고</td><td>PNG 또는 WebP (JPG는 투명이 흰색으로 채워짐)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>용량이 줄어드는 원리</h2>
+      <p>JPG와 WebP는 손실 압축 방식이라, 사람 눈에 잘 띄지 않는 색 정보를 일부 버려 용량을 줄입니다. 품질 값을 낮출수록 파일은 작아지지만 글자 테두리나 세밀한 무늬에서 계단 현상이 생길 수 있습니다. 사진은 품질 80% 전후에서도 육안 차이가 거의 없고, 로고·도표처럼 경계가 또렷한 이미지는 PNG가 더 깨끗합니다.</p>
+      <p>가장 효과가 큰 것은 <strong>가로 크기 줄이기</strong>입니다. 4,000px 사진을 1,200px로 줄이면 품질을 그대로 둬도 용량이 크게 줄어듭니다. 블로그 본문에 들어갈 사진이라면 화면 폭을 생각해 1,200px 정도면 충분합니다.</p>
+
+      <h2>안전하게 쓰는 방법</h2>
+      <p>이 도구는 파일을 서버에 올리지 않지만, 공용 컴퓨터에서는 다운로드 폴더에 결과물이 남습니다. 민감한 사진(신분증·계약서 등)을 다룬 뒤에는 다운로드 파일과 브라우저 기록을 직접 정리하세요. 원본 파일은 이 도구가 수정하지 않으므로 안심해도 됩니다.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>사진이 서버로 올라가나요?</summary>
+          <div class="faq-a"><p>아니요. 이미지는 브라우저의 Canvas API로 기기 안에서만 변환됩니다. 네트워크로 전송되지 않으며, 페이지를 닫으면 메모리에서 사라집니다. 서버 저장소가 없으므로 나중에 다시 내려받을 수도 없고, 그럴 필요도 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>품질을 얼마로 두는 게 좋나요?</summary>
+          <div class="faq-a"><p>블로그·SNS용은 80~85%, 인쇄나 제출용은 90% 이상을 권합니다. 70% 아래로 내리면 하늘의 그라데이션이 뭉개지거나 글자 주변이 지저분해질 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>PNG를 JPG로 바꾸면 투명 배경은 어떻게 되나요?</summary>
+          <div class="faq-a"><p>JPG는 투명을 지원하지 않아 투명한 부분이 흰색으로 채워집니다. 투명 배경이 필요하면 PNG나 WebP를 선택하세요.</p></div>
+        </details>
+        <details>
+          <summary>여러 장을 한 번에 변환할 수 있나요?</summary>
+          <div class="faq-a"><p>네. 파일을 여러 개 선택하면 목록에 추가되고 같은 설정으로 차례로 변환됩니다. 다운로드는 파일별로 눌러 저장합니다.</p></div>
+        </details>
+        <details>
+          <summary>아이폰 HEIC 사진이 안 열립니다.</summary>
+          <div class="faq-a"><p>HEIC는 브라우저·운영체제에 따라 디코딩이 지원되지 않습니다. 아이폰 설정 → 카메라 → 포맷에서 ‘호환성 우선’을 선택하거나, 사진 앱에서 JPG로 내보낸 뒤 사용해 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="area.html">📐 평수 ↔ ㎡ 변환기</a>
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="text.html">🔤 글자수·바이트 세기</a>
+        <a href="pdf.html">📄 PDF 합치기</a>
+        <a href="team.html">🎲 팀 나누기·추첨</a>
+        <a href="../guides/image-compress-guide.html">📖 JPG·PNG·WebP 차이와 압축 가이드</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/tools/image.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 — 생활계산기</title>
+<meta name="description" content="생활계산기를 만든 이유와 운영 원칙. 서버 저장 없는 브라우저 도구 6종을 무료로 제공합니다.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="소개 — 생활계산기">
+<meta property="og:description" content="계산과 변환은 기기 안에서. 서버 저장 없는 무료 생활 도구.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/about.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/about.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="tools/area.html">평수</a>
+      <a href="tools/date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="tools/text.html">글자수</a>
+      <a href="tools/image.html">이미지</a>
+      <a href="tools/pdf.html">PDF</a>
+      <a href="tools/team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="about.html" aria-current="page" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span><span>소개</span>
+    </nav>
+    <div class="page-head">
+      <span class="eyebrow">소개</span>
+      <h1>생활계산기에 대하여</h1>
+      <p class="lead">매일 쓰지만 매번 검색하기 번거로운 계산과 변환을 한곳에 모았습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="prose">
+        <h2 style="margin-top:0">왜 만들었나</h2>
+        <p>이사 상담을 받을 때는 평수와 ㎡가 뒤섞이고, 자기소개서를 쓸 때는 글자수 제한이 걸리고, 서류를 낼 때는 PDF 여러 개를 하나로 합쳐야 합니다. 그때마다 검색해서 들어간 사이트는 회원가입을 요구하거나, 파일을 서버에 올리고, 무료 사용 횟수를 제한하거나, 결과물에 워터마크를 넣곤 했습니다.</p>
+        <p>생활계산기는 그런 불편을 줄이려고 만들었습니다. 계산은 입력 즉시 끝나고, 이미지와 PDF는 <strong>내 기기 안에서만</strong> 처리됩니다. 계정도, 설치도, 사용 횟수 제한도 없습니다.</p>
+
+        <h2>운영 원칙</h2>
+        <ul>
+          <li><strong>무료</strong> — 모든 도구를 로그인 없이 사용할 수 있습니다. 사이트 운영을 위한 광고가 표시될 수 있지만 기능은 무료입니다.</li>
+          <li><strong>파일을 서버로 보내지 않음</strong> — 이미지·PDF 변환은 브라우저의 Canvas·JavaScript 기능으로 처리합니다. 파일이 네트워크로 전송되지 않습니다.</li>
+          <li><strong>입력값을 저장하지 않음</strong> — 회원가입, 데이터베이스, 뉴스레터를 운영하지 않습니다. 새로고침하면 입력한 내용은 사라집니다.</li>
+          <li><strong>워터마크 없음</strong> — 결과 파일에 로고나 광고 문구를 넣지 않습니다.</li>
+          <li><strong>정확한 기준</strong> — 평수는 1평 = 400/121㎡, 날짜는 실제 달력, 바이트는 UTF-8 인코더를 기준으로 계산합니다. 계산 기준과 한계는 각 도구 페이지에 적어 두었습니다.</li>
+        </ul>
+
+        <h2>제공하는 도구</h2>
+        <ul>
+          <li><a href="tools/area.html">평수 ↔ ㎡ 변환기</a> — 평·제곱미터·제곱피트 상호 변환과 대표 평형 표</li>
+          <li><a href="tools/date.html">날짜 · D-day 계산기</a> — 두 날짜 차이, N일 후, D-day, 주말 제외 평일 수</li>
+          <li><a href="tools/text.html">글자수 · 바이트 세기</a> — 공백 포함·제외, 단어 수, UTF-8·EUC-KR, 원고지 매수</li>
+          <li><a href="tools/image.html">이미지 변환 · 압축</a> — JPG·PNG·WebP 변환, 품질·크기 조절</li>
+          <li><a href="tools/pdf.html">PDF 합치기 · 페이지 추출</a> — 여러 PDF 합치기, 페이지 범위 추출</li>
+          <li><a href="tools/team.html">팀 나누기 · 랜덤 추첨</a> — N팀 균등 분배, 당첨자 추첨</li>
+        </ul>
+
+        <h2>사용한 오픈소스</h2>
+        <p>PDF 합치기·페이지 추출에는 <strong>pdf-lib</strong>(MIT License, Copyright © 2019 Andrew Dillon)를 사이트에 직접 내장해 사용합니다. 이미지 변환은 브라우저의 Canvas API만 사용하며 별도 라이브러리가 없습니다. 외부 CDN·폰트·분석 도구를 불러오지 않아, 페이지를 여는 것만으로 외부로 요청이 나가지 않습니다.</p>
+
+        <h2>한계와 주의</h2>
+        <p>이 사이트는 편의를 위한 계산 도구입니다. 부동산 계약, 세무, 법률, 의료 같은 전문 판단을 대신하지 않습니다. 날짜 계산의 평일 수는 공휴일을 반영하지 않고, 이미지·PDF 결과물은 원본을 보관한 뒤 사용하시길 권합니다. 중요한 결정은 관련 전문가나 공식 안내를 함께 확인해 주세요.</p>
+
+        <h2>문의</h2>
+        <p>오류 제보나 개선 제안은 운영자 이메일로 보내 주시면 확인 후 반영하겠습니다. <span class="small">(이메일 주소는 사이트 공개 시 함께 안내됩니다.)</span></p>
+      </div>
+    </div>
+
+    <nav class="related" aria-label="도구 목록">
+      <h2>바로 사용해 보기</h2>
+      <div class="related-grid">
+        <a href="tools/area.html">📐 평수 계산기</a>
+        <a href="tools/date.html">📅 날짜·D-day</a>
+        <a href="tools/text.html">🔤 글자수 세기</a>
+        <a href="tools/image.html">🖼️ 이미지 압축</a>
+        <a href="tools/pdf.html">📄 PDF 합치기</a>
+        <a href="tools/team.html">🎲 팀 나누기</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="index.html">홈</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

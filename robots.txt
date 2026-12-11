@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tests/
+
+# 검색엔진 수집 허용. 테스트 페이지는 색인에서 제외합니다.
+Sitemap: https://e02jd123-source.github.io/life-calc-tools/sitemap.xml

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팀 나누기 · 랜덤 추첨기 — 이름 목록으로 공평하게 | 생활계산기</title>
+<meta name="description" content="이름 목록을 붙여 넣으면 N개 팀으로 균등하게 나누고, 발표자·당첨자를 무작위로 뽑습니다. 무작위 난수로 공평하게, 결과 복사까지 한 번에.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="팀 나누기 · 랜덤 추첨기">
+<meta property="og:description" content="이름 목록으로 팀을 공평하게 나누고 당첨자를 뽑으세요. 결과는 복사해서 바로 공유할 수 있습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/tools/team.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/tools/team.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "팀 나누기·랜덤 추첨기",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "이름 목록을 N개 팀으로 균등 분배하거나 당첨자를 무작위로 추첨하는 무료 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "팀 나누기는 정말 무작위인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "브라우저의 암호학적 난수(crypto.getRandomValues)로 목록을 섞은 뒤 순서대로 배분합니다. 사람이 순서를 외워서 조작할 수 없고, 같은 이름을 다시 넣지 않는 한 매번 결과가 달라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "인원이 딱 나누어떨어지지 않으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "팀 간 인원 차이가 최대 1명이 되도록 배분합니다. 예를 들어 10명을 3팀으로 나누면 4명·3명·3명이 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이름이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전송되지 않습니다. 이름 목록은 브라우저 메모리에서만 처리되며 저장되지 않습니다. 페이지를 닫으면 사라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 사람이 두 번 뽑히지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "당첨자 추첨은 중복 없이 뽑습니다. 이름을 두 번 적으면 두 명으로 처리되므로, 한 번만 적어 주세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="area.html">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html">글자수</a>
+      <a href="image.html">이미지</a>
+      <a href="pdf.html">PDF</a>
+      <a href="team.html" aria-current="page">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>팀 나누기·추첨</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">🎲 팀·추첨</span>
+      <h1>팀 나누기 · 랜덤 추첨기</h1>
+      <p class="lead">이름을 줄바꿈이나 쉼표로 구분해 붙여 넣으면 N개 팀으로 공평하게 나누고, 발표자·당첨자를 무작위로 뽑습니다.</p>
+    </div>
+
+    <section class="card">
+      <div class="field">
+        <label for="namesInput">이름 목록 <span id="participantCount" class="hint" style="display:inline;margin:0">(0명)</span></label>
+        <textarea id="namesInput" placeholder="김민수&#10;이서연&#10;박준호&#10;최지우&#10;정하늘" spellcheck="false" style="min-height:170px"></textarea>
+        <p class="hint">한 줄에 한 명씩, 또는 쉼표로 구분해 입력하세요. 빈 줄은 무시됩니다.</p>
+      </div>
+
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn btn-sm" id="sampleNames">예시 넣기</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="clearNames">지우기</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="팀 나누기 또는 추첨" style="margin-top:22px">
+        <button class="tab" role="tab" id="tab-teams" aria-controls="panel-teams" aria-selected="true">팀 나누기</button>
+        <button class="tab" role="tab" id="tab-pick" aria-controls="panel-pick" aria-selected="false">당첨자 추첨</button>
+      </div>
+
+      <!-- 팀 나누기 -->
+      <div class="tab-panel" id="panel-teams" role="tabpanel" aria-labelledby="tab-teams">
+        <div class="field">
+          <label for="teamCount">팀 수</label>
+          <input type="number" id="teamCount" inputmode="numeric" min="2" max="20" step="1" value="2" style="max-width:220px">
+          <p class="hint">인원이 나누어떨어지지 않으면 팀 간 차이가 최대 1명이 되도록 배분합니다.</p>
+        </div>
+
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="btn btn-primary" id="makeTeams">팀 나누기</button>
+          <button type="button" class="btn" id="reshuffleTeams">다시 섞기</button>
+          <button type="button" class="btn" id="copyTeams">결과 복사</button>
+        </div>
+
+        <div id="teamResult" aria-live="polite">
+          <div class="team-grid" id="teamGrid"></div>
+        </div>
+      </div>
+
+      <!-- 추첨 -->
+      <div class="tab-panel" id="panel-pick" role="tabpanel" aria-labelledby="tab-pick" hidden>
+        <div class="field">
+          <label for="winnersCount">뽑을 인원</label>
+          <input type="number" id="winnersCount" inputmode="numeric" min="1" step="1" value="1" style="max-width:220px">
+          <p class="hint">중복 없이 뽑습니다. 결과는 뽑힌 순서대로 표시됩니다.</p>
+        </div>
+
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="btn btn-primary" id="pickWinners">당첨자 뽑기</button>
+          <button type="button" class="btn" id="copyWinners">결과 복사</button>
+        </div>
+
+        <ul class="winner-list" id="winnerList" aria-live="polite"></ul>
+      </div>
+
+      <p class="hint" style="margin-top:16px">이름은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <ol>
+        <li>참가자 이름을 한 줄에 한 명씩 입력하거나, 엑셀에서 복사한 목록을 그대로 붙여 넣습니다. 쉼표로 구분해도 됩니다.</li>
+        <li><strong>팀 나누기</strong> 탭에서 팀 수를 정하고 버튼을 누릅니다. 결과는 팀별 카드로 표시됩니다.</li>
+        <li><strong>당첨자 추첨</strong> 탭에서는 뽑을 인원을 정하고 버튼을 누릅니다.</li>
+        <li>결과 복사 버튼으로 단체 채팅방에 바로 붙여 넣을 수 있습니다.</li>
+      </ol>
+
+      <h2>공평하게 나누는 원리</h2>
+      <p>이름 목록을 그대로 순서대로 나누면 앞 번호 사람들이 한 팀에 몰립니다. 그래서 먼저 목록 전체를 무작위로 섞은 뒤(피셔–예이츠 알고리즘), 섞인 순서대로 팀에 한 명씩 배분합니다. 난수는 브라우저의 <code>crypto.getRandomValues</code>를 사용하므로 사람이 예측하거나 조작하기 어렵습니다.</p>
+      <p>인원이 딱 나누어떨어지지 않을 때는 팀 간 인원 차이가 1명을 넘지 않도록 합니다. 10명을 3팀으로 나누면 4·3·3명이 되고, 11명을 4팀으로 나누면 3·3·3·2명이 됩니다. 팀이 정해진 뒤에도 <strong>다시 섞기</strong>를 누르면 매번 새로 나눕니다.</p>
+
+      <h2>이럴 때 씁니다</h2>
+      <ul>
+        <li>수업·동아리에서 조별 활동 팀을 정할 때</li>
+        <li>회식 자리 순서, 발표자, 청소 당번을 정할 때</li>
+        <li>경품 추첨, 사다리 대신 간단한 당첨자 뽑기</li>
+        <li>스터디 그룹을 인원 균형에 맞춰 나눌 때</li>
+      </ul>
+      <p class="small">이름 목록은 저장되지 않습니다. 필요하면 결과를 복사해 두세요.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>팀 나누기는 정말 무작위인가요?</summary>
+          <div class="faq-a"><p>네. 브라우저의 암호학적 난수로 목록을 섞은 뒤 순서대로 배분합니다. 같은 순서로 다시 넣어도 결과가 매번 달라지며, <strong>다시 섞기</strong>로 즉시 재추첨할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>인원이 딱 나누어떨어지지 않으면 어떻게 되나요?</summary>
+          <div class="faq-a"><p>팀 간 인원 차이가 최대 1명이 되도록 배분합니다. 10명을 3팀으로 나누면 4명·3명·3명이 됩니다. 어느 팀이 4명이 될지는 무작위로 정해집니다.</p></div>
+        </details>
+        <details>
+          <summary>이름이 서버로 전송되나요?</summary>
+          <div class="faq-a"><p>전송되지 않습니다. 이름 목록은 브라우저 메모리에서만 처리되고 저장되지 않으며, 페이지를 닫으면 사라집니다.</p></div>
+        </details>
+        <details>
+          <summary>같은 사람이 두 번 뽑히지 않나요?</summary>
+          <div class="faq-a"><p>당첨자 추첨은 중복 없이 뽑습니다. 다만 이름을 두 번 적으면 두 명으로 처리되므로, 한 사람은 한 번만 적어 주세요.</p></div>
+        </details>
+        <details>
+          <summary>팀 수를 인원보다 많게 정하면 어떻게 되나요?</summary>
+          <div class="faq-a"><p>팀 수는 참가자 수를 넘을 수 없습니다. 3명에게 5팀을 만들면 빈 팀이 생기므로, 자동으로 3팀까지만 나눕니다. 팀 수를 다시 확인해 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="area.html">📐 평수 ↔ ㎡ 변환기</a>
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="text.html">🔤 글자수·바이트 세기</a>
+        <a href="image.html">🖼️ 이미지 변환·압축</a>
+        <a href="pdf.html">📄 PDF 합치기</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/tools/team.js"></script>
+</body>
+</html>

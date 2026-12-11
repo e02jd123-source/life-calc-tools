@@ -1,0 +1,139 @@
+# 생활계산기 — 0원 생활 계산기·변환기 웹도구 6종
+
+서버비 0원, API 요금 0원, 회원가입·개인정보 수집 없이 동작하는 **정적 웹사이트**입니다.
+모든 계산과 파일 변환은 브라우저(클라이언트) 안에서만 처리되며, 파일은 서버로 전송되지 않습니다.
+
+- 제작일: 2026-12-11
+- 상태: **GitHub Pages 공개 배포 완료** — https://e02jd123-source.github.io/life-calc-tools/
+
+## 1. 구성
+
+| 도구 | 페이지 | 처리 방식 |
+|---|---|---|
+| 평수 ↔ ㎡ ↔ ft² 변환기 | `tools/area.html` | 순수 JS |
+| 날짜 · D-day · 일수 계산기 | `tools/date.html` | 순수 JS (윤년 자동) |
+| 글자수 · 바이트 · 원고지 | `tools/text.html` | 순수 JS (UTF-8 정확, EUC-KR 추정) |
+| 이미지 변환 · 압축 | `tools/image.html` | Canvas API (JPG/PNG/WebP, 품질·리사이즈) |
+| PDF 합치기 · 페이지 추출 | `tools/pdf.html` | pdf-lib 1.17.1 로컬 내장 |
+| 팀 나누기 · 랜덤 추첨 | `tools/team.html` | crypto.getRandomValues + 피셔–예이츠 |
+
+부가 페이지: `index.html`(허브), `guides/`(활용 가이드 3편), `about.html`(소개), `privacy.html`(개인정보처리방침),
+`404.html`, `robots.txt`, `sitemap.xml`.
+
+### 활용 가이드 3편
+
+| 가이드 | 페이지 | 연결 도구 |
+|---|---|---|
+| 아파트 평수·전용 84㎡·공급면적 계산법 | `guides/area-pyeong-guide.html` | 평수 변환기 |
+| 자기소개서·블로그 글자수·바이트·원고지 기준 | `guides/text-count-guide.html` | 글자수 세기 |
+| 이미지 압축과 JPG·PNG·WebP 차이 | `guides/image-compress-guide.html` | 이미지 변환·압축 |
+
+```
+utility_tools_hub/
+├── index.html                 # 허브(홈) + 가이드 섹션
+├── about.html                 # 소개
+├── privacy.html               # 개인정보처리방침 (AdSense 쿠키 안내 포함)
+├── 404.html
+├── robots.txt                 # Sitemap 주소 포함
+├── sitemap.xml                # 공개 12페이지
+├── guides/                    # 활용 가이드 3편 (평수·글자수·이미지)
+├── tools/                     # 도구 6종 페이지
+├── assets/
+│   ├── styles.css             # 공통 디자인(다크 모드 대응, 반응형)
+│   ├── core.js                # 순수 계산 로직 (브라우저 + 테스트 공용)
+│   ├── ui.js                  # 토스트·복사·다운로드·탭
+│   ├── favicon.svg
+│   └── tools/                 # 도구별 UI 스크립트
+├── vendor/
+│   ├── pdf-lib.min.js         # MIT, 로컬 내장 (CDN 의존 없음)
+│   └── pdf-lib.LICENSE.md
+├── tests/
+│   ├── test.html              # 계산 로직 단위 테스트 42개
+│   ├── pdf-test.html          # PDF 합치기·추출 실제 동작 테스트 5개
+│   ├── check_site.py          # HTTP 200·SEO·링크 점검
+│   └── ui_check.py            # Playwright 실제 브라우저 기능·모바일 검증(46개)
+└── screenshots/               # 데스크톱·모바일 화면 캡처
+```
+
+## 2. 로컬에서 보기
+
+```bash
+cd work/utility_tools_hub
+python3 -m http.server 8080
+# 브라우저에서 http://localhost:8080/
+```
+
+`index.html`을 파일로 직접 열어도 대부분 동작하지만, PDF·클립보드 등 일부 기능은
+`http://`로 열 때 가장 안정적입니다.
+
+## 3. 검증 결과 (2026-12-11)
+
+```bash
+python3 tests/check_site.py     # 15페이지 · 12자산 200 OK, 깨진 링크 0, SEO 태그 통과
+python3 tests/ui_check.py       # 64/64 통과 (Chromium)
+```
+
+- 단위 테스트: **42/42 통과** — 평수 환산, 윤년·평일 수, D-day, 글자수·바이트, 팀 분배, PDF 범위 파싱
+- PDF 테스트: **5/5 통과** — 2쪽+3쪽 합치기=5쪽, `1-3,5` 추출=4쪽, 역순 추출, PDF 헤더
+- UI 테스트: **64/64 통과** — 6종 입력→결과, 이미지 JPG/WebP 변환·480px 리사이즈·다운로드,
+  PDF 합치기·추출 다운로드 후 페이지 수 재검증, 가이드 3편 h1·본문 분량·도구 이동,
+  모바일(390px) 가로 스크롤 0, 콘솔 오류 0, 외부 네트워크 요청 0
+- 반응형 추가 점검: 320px·360px·768px에서 9개 페이지 모두 가로 스크롤 0
+- 스크린샷: 로컬 `screenshots/`에 보관 (데스크톱 9장·가이드 2장·모바일 4장+가이드 1장, 공개 저장소에서는 제외)
+
+`ui_check.py`는 Playwright + Chromium이 필요합니다. 일반 PC에서는
+`pip install playwright && playwright install chromium` 후 바로 실행됩니다.
+
+이 작업 환경(라이브러리가 최소 설치된 컨테이너)에서는 Chromium을 `.cache/ms-playwright`에
+설치하고, 필요한 libnss/libatk 등을 `.cache/pw-libs`에 추출해 아래처럼 실행했습니다.
+
+```bash
+LD_LIBRARY_PATH=/workspace/.cache/pw-libs TMPDIR=/tmp python3 tests/ui_check.py
+```
+
+## 4. 배포 (완료)
+
+GitHub Pages(무료, HTTPS)로 공개되어 있습니다.
+
+- 저장소: https://github.com/e02jd123-source/life-calc-tools (Public)
+- 공개 URL: **https://e02jd123-source.github.io/life-calc-tools/**
+- 배포 방식: `main` 브랜치 / 루트(`/`) — Settings → Pages
+- 404 페이지: GitHub Pages가 `404.html`을 자동 사용
+- `tests/`·`screenshots/`는 `.gitignore`로 공개 저장소에서 제외 (내부 검증용)
+- 도메인을 붙이면 `robots.txt`·`sitemap.xml`·각 페이지 canonical/og:url을 새 주소로 바꿔야 함
+
+티스토리/블로그에 붙이는 방법은 iframe 임베드보다 **별도 정적 사이트 + 링크**가
+애드센스 승인·색인에 유리합니다(티스토리 스킨에 넣으면 중복 콘텐츠 위험).
+
+## 5. 애드센스 신청 전 체크리스트
+
+- [ ] **운영자 이메일 주소** — 현재 about/privacy에 "사이트 공개 시 안내"로 표시. 실제 주소로 교체 필요 (대표님 지정 대기)
+- [x] **도메인 확정** — GitHub Pages 주소로 canonical/og:url/sitemap 생성 완료
+- [x] **sitemap.xml·robots.txt** — 공개 12페이지 등록, tests/ 색인 제외
+- [ ] **ads.txt** — 승인 후 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+- [ ] **AdSense 코드 삽입** — `index.html` head의 주석 참고, 6개 도구 페이지에도 동일 삽입
+- [ ] **사이트 소유 확인** — Search Console + AdSense
+- [x] **콘텐츠 보강** — 도구 6종 설명+FAQ, 활용 가이드 3편(각 3,000자 이상) 추가
+- [ ] **정책 페이지** — 개인정보처리방침(있음), 소개(있음), 문의처(이메일 확정 후)
+- [ ] **만 14세 미만·YMYL 없음** 확인 — 금융·의료·세무 계산기 없음
+
+## 6. 설계 원칙
+
+- **개인정보 최소화**: 회원가입·DB·분석 스크립트 없음. 파일은 `FileReader`/Canvas/pdf-lib로
+  메모리에서만 처리. 페이지 종료 시 소멸.
+- **외부 의존 0**: 폰트·CDN·분석 도구 요청 없음. pdf-lib만 로컬 파일로 포함.
+- **계산 기준 명시**: 1평=400/121㎡, 평일은 토·일만 제외(공휴일 미반영), EUC-KR 바이트는 추정치.
+  각 페이지 FAQ에 한계를 적어 신뢰를 확보.
+- **접근성**: 시맨틱 태그, skip link, aria-live 결과, 라벨 연결, 키보드 탭 조작.
+
+## 7. 라이선스
+
+- 사이트 코드: 이 프로젝트에서 새로 작성 (자유 사용)
+- pdf-lib: MIT License, Copyright © 2019 Andrew Dillon — `vendor/pdf-lib.LICENSE.md`
+- 이모지 아이콘: OS 기본 이모지 폰트 사용(별도 이미지 자산 없음)
+
+## 8. 남은 일
+
+1. 운영자 이메일 확정 → about/privacy 반영
+2. AdSense 계정(본인 인증)·사이트 소유 확인 → 광고 코드 삽입·심사 신청
+3. 승인 후 Search Console 사이트맵 제출, 도구별 사용 사례 글 추가

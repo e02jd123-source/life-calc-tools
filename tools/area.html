@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평수 계산기 — 평 ↔ ㎡ ↔ ft² 변환 (1평 3.3058㎡) | 생활계산기</title>
+<meta name="description" content="평을 제곱미터로, 제곱미터를 평으로 바로 변환합니다. 18평·24평·32평·84㎡ 등 자주 쓰는 평형 버튼과 변환표, 전용면적·공급면적 차이 설명까지.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="평수 계산기 — 평 ↔ ㎡ ↔ ft² 변환">
+<meta property="og:description" content="1평 = 3.3058㎡. 평수와 제곱미터를 즉시 상호 변환하고 대표 평형을 한눈에 비교하세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/tools/area.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/tools/area.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "평수 계산기 (평 ↔ ㎡ 변환)",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "평, 제곱미터, 제곱피트를 상호 변환하는 무료 계산기. 1평은 400/121㎡(약 3.305785㎡)입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1평은 몇 제곱미터인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1평은 정확히 400/121㎡로, 약 3.305785㎡입니다. 반대로 1㎡는 약 0.3025평입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "84㎡는 몇 평인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "84㎡는 약 25.41평입니다. 흔히 말하는 국민평형 34평은 공급면적 기준이고, 전용면적 84㎡와는 다릅니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전용면적과 공급면적은 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용면적은 현관문 안쪽 실제 사용 면적이고, 공급면적은 전용면적에 주거공용면적(복도·계단·엘리베이터 등)을 더한 면적입니다. 같은 집이라도 공급면적으로 표시하면 평수가 더 커 보입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "제곱피트(ft²)는 언제 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "해외 부동산이나 미국·영국 브랜드의 시공 면적을 볼 때 씁니다. 1㎡는 약 10.7639ft²이고, 1ft²는 약 0.0929㎡입니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="area.html" aria-current="page">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html">글자수</a>
+      <a href="image.html">이미지</a>
+      <a href="pdf.html">PDF</a>
+      <a href="team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>평수 계산기</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">📐 면적 변환</span>
+      <h1>평수 계산기 — 평 ↔ ㎡ ↔ ft²</h1>
+      <p class="lead">부동산에서 말하는 평수를 제곱미터로, 제곱미터를 평으로 바로 바꿔 줍니다. 1평은 약 3.3058㎡입니다.</p>
+    </div>
+
+    <section class="card" aria-labelledby="calc-title">
+      <h2 id="calc-title" class="visually-hidden">평수 변환 계산</h2>
+
+      <div class="field">
+        <label for="areaValue">면적 입력</label>
+        <div class="input-row">
+          <input class="grow" type="number" id="areaValue" inputmode="decimal" min="0" step="any" value="24" placeholder="예: 24">
+          <select class="unit" id="areaUnit" aria-label="입력 단위">
+            <option value="pyeong" selected>평</option>
+            <option value="m2">㎡ (제곱미터)</option>
+            <option value="ft2">ft² (제곱피트)</option>
+          </select>
+        </div>
+        <p class="hint">숫자를 바꾸면 결과가 바로 갱신됩니다. 소수점도 입력할 수 있습니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">자주 쓰는 평형</span>
+        <div class="chip-row" role="group" aria-label="자주 쓰는 평형 선택">
+          <button type="button" class="chip" data-quick="18" data-unit="pyeong">18평</button>
+          <button type="button" class="chip" data-quick="24" data-unit="pyeong">24평</button>
+          <button type="button" class="chip" data-quick="32" data-unit="pyeong">32평</button>
+          <button type="button" class="chip" data-quick="34" data-unit="pyeong">34평</button>
+          <button type="button" class="chip" data-quick="40" data-unit="pyeong">40평</button>
+          <button type="button" class="chip" data-quick="59" data-unit="m2">59㎡</button>
+          <button type="button" class="chip" data-quick="84" data-unit="m2">84㎡</button>
+          <button type="button" class="chip" data-quick="101" data-unit="m2">101㎡</button>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-main"><span id="mainValue">79.34</span> <span id="mainUnit">㎡</span></div>
+        <div class="result-sub" id="subLine">24평을 제곱미터로 바꾼 값입니다.</div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="k">평</span>
+            <span class="v" id="outPyeong">24</span><span class="u">평</span>
+          </div>
+          <div class="stat">
+            <span class="k">제곱미터</span>
+            <span class="v" id="outM2">79.34</span><span class="u">㎡</span>
+          </div>
+          <div class="stat">
+            <span class="k">제곱피트</span>
+            <span class="v" id="outFt2">853.98</span><span class="u">ft²</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="copyArea">결과 복사</button>
+        <button type="button" class="btn" id="resetArea">24평으로 초기화</button>
+      </div>
+
+      <p class="hint" style="margin-top:14px">계산은 브라우저에서만 이루어지며 입력한 값은 전송·저장되지 않습니다.</p>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <ol>
+        <li>바꾸고 싶은 면적을 입력합니다. 예를 들어 아파트 전용면적이 84㎡라면 <strong>84</strong>를 넣고 단위를 <strong>㎡</strong>로 고릅니다.</li>
+        <li>평·제곱미터·제곱피트 세 가지 결과가 동시에 표시됩니다.</li>
+        <li>자주 보는 평형은 <strong>18평·24평·32평·84㎡</strong> 같은 버튼을 눌러 바로 불러올 수 있습니다.</li>
+        <li>상담이나 메모에 붙여 넣을 때는 <strong>결과 복사</strong> 버튼을 사용하세요.</li>
+      </ol>
+
+      <h2>평수 계산 원리</h2>
+      <p>우리나라에서 쓰는 평은 척관법의 넓이 단위이고, 법정 계량 단위는 제곱미터(㎡)입니다. 환산 기준은 다음과 같습니다.</p>
+      <table class="simple">
+        <thead>
+          <tr><th>구분</th><th>값</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1평</td><td>400/121㎡ ≈ 3.305785㎡</td><td>한 변이 약 1.818m인 정사각형</td></tr>
+          <tr><td>1㎡</td><td>0.3025평</td><td>3.305785로 나누면 됩니다</td></tr>
+          <tr><td>1㎡</td><td>10.7639ft²</td><td>1ft = 0.3048m 기준</td></tr>
+          <tr><td>1ft²</td><td>0.092903㎡</td><td>제곱피트에서 제곱미터로</td></tr>
+        </tbody>
+      </table>
+      <p>계산식은 간단합니다. 평을 ㎡로 바꿀 때는 <strong>평 × 3.3058</strong>, ㎡를 평으로 바꿀 때는 <strong>㎡ ÷ 3.3058</strong>(또는 × 0.3025)을 하면 됩니다. 이 계산기는 반올림 오차를 줄이기 위해 정확한 분수 400/121을 사용합니다.</p>
+
+      <h2>전용면적·공급면적, 어느 쪽 평수인가요?</h2>
+      <p>같은 집인데도 부동산마다 평수가 다르게 들리는 이유는 면적 기준이 다르기 때문입니다.</p>
+      <ul>
+        <li><strong>전용면적</strong> — 현관문 안쪽, 실제로 우리 가족만 쓰는 면적입니다. 84㎡ 아파트의 전용면적이 84㎡입니다.</li>
+        <li><strong>주거공용면적</strong> — 복도, 계단, 엘리베이터, 경비실처럼 이웃과 함께 쓰는 공간의 내 몫입니다.</li>
+        <li><strong>공급면적</strong> — 전용면적 + 주거공용면적. 흔히 말하는 “34평 아파트”는 보통 이 공급면적 기준입니다.</li>
+        <li><strong>계약면적</strong> — 공급면적에 지하주차장 등 기타 공용면적까지 더한 값으로, 분양 계약서에 쓰입니다.</li>
+      </ul>
+      <p>그래서 전용 84㎡(약 25.4평)는 공급면적으로 보면 33~34평형이 됩니다. 이 계산기에서 84㎡를 평으로 바꾸면 25.41평이 나오는데, 이는 <strong>전용면적 기준</strong>이라는 점을 기억해 주세요.</p>
+    </div>
+
+    <section class="section">
+      <div class="card">
+        <div class="prose">
+          <h2 style="margin-top:0">자주 쓰는 평형 변환표</h2>
+          <table class="simple">
+            <thead>
+              <tr><th>평</th><th>제곱미터(㎡)</th><th>제곱피트(ft²)</th><th>흔한 표현</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>18평</td><td>59.50</td><td>640.51</td><td>원룸·소형 오피스텔</td></tr>
+              <tr><td>24평</td><td>79.34</td><td>853.98</td><td>투룸·소형 아파트</td></tr>
+              <tr><td>25평</td><td>82.64</td><td>889.55</td><td>전용 59㎡형</td></tr>
+              <tr><td>32평</td><td>105.79</td><td>1138.64</td><td>전용 74~76㎡형</td></tr>
+              <tr><td>34평</td><td>112.40</td><td>1209.79</td><td>국민평형, 전용 84㎡</td></tr>
+              <tr><td>40평</td><td>132.23</td><td>1423.31</td><td>전용 99~101㎡형</td></tr>
+              <tr><td>50평</td><td>165.29</td><td>1779.14</td><td>대형 아파트·상가</td></tr>
+            </tbody>
+          </table>
+          <p class="small">표의 값은 소수 셋째 자리에서 반올림한 값입니다. 정확한 값은 위 계산기에 숫자를 넣어 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>1평은 정확히 몇 ㎡인가요?</summary>
+          <div class="faq-a"><p>1평 = 400/121㎡로, 소수로는 약 3.305785㎡입니다. 흔히 “3.3㎡”라고 말하지만 정확한 값은 3.3058에 가깝습니다. 100㎡를 3.3으로 나누면 30.3평이지만 정확히는 30.25평이 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>84㎡는 몇 평인가요?</summary>
+          <div class="faq-a"><p>84 ÷ 3.305785 = 약 <strong>25.41평</strong>입니다. 부동산에서 말하는 “34평형”은 공급면적 기준이고, 계약서의 전용면적 84㎡와는 같은 집을 다르게 부른 것입니다.</p></div>
+        </details>
+        <details>
+          <summary>평수를 ㎡로 빨리 계산하는 방법이 있나요?</summary>
+          <div class="faq-a"><p>평 × 3.3058을 하면 됩니다. 간단히 암산할 때는 평 × 3.3에 0.2% 정도를 빼면 비슷한 값이 나옵니다. 반대로 ㎡를 평으로 바꿀 때는 ㎡ × 0.3025를 쓰면 빠릅니다.</p></div>
+        </details>
+        <details>
+          <summary>상가나 토지에도 같은 기준을 쓰나요?</summary>
+          <div class="faq-a"><p>네. 상가·토지·건물의 면적을 평으로 환산할 때도 1평 = 3.305785㎡를 그대로 씁니다. 다만 토지 거래에서는 ㎡ 단위로 표시하는 것이 원칙이므로 계약서에는 ㎡로 적혀 있는 경우가 많습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="text.html">🔤 글자수·바이트 세기</a>
+        <a href="image.html">🖼️ 이미지 변환·압축</a>
+        <a href="pdf.html">📄 PDF 합치기</a>
+        <a href="team.html">🎲 팀 나누기·추첨</a>
+        <a href="../guides/area-pyeong-guide.html">📖 전용 84㎡·공급면적 계산법 가이드</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/tools/area.js"></script>
+</body>
+</html>

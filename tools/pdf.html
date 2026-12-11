@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 합치기 · 페이지 추출 — 설치 없이 브라우저에서 (서버 전송 없음) | 생활계산기</title>
+<meta name="description" content="여러 PDF를 순서대로 하나로 합치거나 필요한 페이지만 골라 새 PDF로 저장합니다. 파일이 서버로 전송되지 않고 브라우저에서만 처리되는 무료 PDF 도구.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF 합치기 · 페이지 추출">
+<meta property="og:description" content="PDF 여러 개 합치기, 페이지 범위 추출을 설치 없이. 업로드 없이 기기 안에서 처리됩니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://e02jd123-source.github.io/life-calc-tools/tools/pdf.html">
+<link rel="canonical" href="https://e02jd123-source.github.io/life-calc-tools/tools/pdf.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF 합치기·페이지 추출",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "PDF 여러 개를 합치거나 페이지 범위를 추출해 새 PDF로 저장하는 무료 브라우저 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "PDF가 서버로 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. PDF는 브라우저 안에서 pdf-lib 라이브러리로 처리되며 네트워크로 전송되지 않습니다. 페이지를 닫으면 메모리에서 사라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "암호가 걸린 PDF도 합칠 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "암호로 보호된 PDF는 열리지 않습니다. PDF를 연 뒤 인쇄 또는 다른 이름으로 저장하여 암호를 해제한 사본을 만들어 사용해 주세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "스캔한 PDF도 합쳐지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 스캔 이미지로 이루어진 PDF도 페이지 단위로 합쳐집니다. 다만 스캔본의 글자는 이미지라서 검색이나 복사는 되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "페이지 순서를 바꿀 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "합치기 목록에서 위·아래 화살표로 파일 순서를 바꾸면 그 순서대로 합쳐집니다. 한 파일 안의 페이지 순서를 바꾸려면 페이지 추출로 원하는 순서대로 여러 번 나눈 뒤 합치면 됩니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="area.html">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html">글자수</a>
+      <a href="image.html">이미지</a>
+      <a href="pdf.html" aria-current="page">PDF</a>
+      <a href="team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>PDF 도구</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">📄 PDF 도구</span>
+      <h1>PDF 합치기 · 페이지 추출</h1>
+      <p class="lead">여러 PDF를 원하는 순서로 하나로 합치거나, 필요한 페이지만 골라 새 PDF로 저장합니다. 설치 없이, 파일 전송 없이 브라우저에서 처리됩니다.</p>
+    </div>
+
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="PDF 작업 종류">
+        <button class="tab" role="tab" id="tab-merge" aria-controls="panel-merge" aria-selected="true">PDF 합치기</button>
+        <button class="tab" role="tab" id="tab-extract" aria-controls="panel-extract" aria-selected="false">페이지 추출</button>
+      </div>
+
+      <!-- 합치기 -->
+      <div class="tab-panel" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge">
+        <div class="dropzone" id="mergeDrop" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 끌어다 놓기">
+          <div class="dz-icon" aria-hidden="true">📎</div>
+          <div class="dz-title">PDF를 끌어다 놓거나 눌러서 선택</div>
+          <div class="dz-sub">여러 개 선택 가능 · 파일당 최대 50MB</div>
+          <input type="file" id="mergeInput" accept="application/pdf,.pdf" multiple>
+        </div>
+
+        <ul class="file-list" id="mergeList" aria-live="polite"></ul>
+
+        <div class="notice">
+          <span aria-hidden="true">🔒</span>
+          <div><strong>서버로 전송되지 않습니다.</strong> PDF는 브라우저 메모리에서만 합쳐지고, 페이지를 닫으면 즉시 사라집니다.</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="mergeBtn">PDF 합치기</button>
+          <button type="button" class="btn" id="mergeClear">목록 비우기</button>
+        </div>
+        <p class="hint" id="mergeStatus" aria-live="polite"></p>
+      </div>
+
+      <!-- 추출 -->
+      <div class="tab-panel" id="panel-extract" role="tabpanel" aria-labelledby="tab-extract" hidden>
+        <div class="dropzone" id="extractDrop" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 끌어다 놓기">
+          <div class="dz-icon" aria-hidden="true">🔖</div>
+          <div class="dz-title">페이지를 뽑아낼 PDF 하나를 선택</div>
+          <div class="dz-sub">파일당 최대 50MB · 암호 걸린 PDF는 열리지 않습니다</div>
+          <input type="file" id="extractInput" accept="application/pdf,.pdf">
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <label for="pageRange">추출할 페이지</label>
+          <input type="text" id="pageRange" placeholder="예: 1-3, 5, 8-10" inputmode="text">
+          <p class="hint" id="extractInfo">파일을 선택하면 전체 페이지 수가 표시됩니다. 페이지 번호는 1부터 시작합니다.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="extractBtn">새 PDF로 저장</button>
+        </div>
+        <p class="hint" id="extractStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <h3>PDF 합치기</h3>
+      <ol>
+        <li>합칠 PDF를 여러 개 선택합니다. 목록에 추가된 순서대로 합쳐집니다.</li>
+        <li>위·아래 화살표로 순서를 조정합니다. 예를 들어 표지 → 본문 → 별첨 순으로 놓습니다.</li>
+        <li><strong>PDF 합치기</strong>를 누르면 합본 파일이 자동으로 내려받아집니다.</li>
+      </ol>
+      <h3>페이지 추출</h3>
+      <ol>
+        <li>PDF 하나를 선택하면 전체 페이지 수가 표시됩니다.</li>
+        <li>뽑을 페이지를 <strong>1-3, 5, 8-10</strong>처럼 입력합니다.</li>
+        <li><strong>새 PDF로 저장</strong>을 누르면 해당 페이지만 담긴 파일이 만들어집니다.</li>
+      </ol>
+
+      <h2>이 도구의 특징</h2>
+      <ul>
+        <li><strong>업로드 없음</strong> — PDF가 서버로 가지 않습니다. 계약서·이력서·증빙서류처럼 민감한 문서도 기기 안에서만 처리됩니다.</li>
+        <li><strong>워터마크 없음</strong> — 결과물에 로고나 광고 문구를 넣지 않습니다.</li>
+        <li><strong>횟수 제한 없음</strong> — 하루 몇 번까지 무료 같은 제한이 없습니다.</li>
+        <li><strong>설치 없음</strong> — 프로그램을 내려받지 않아도 됩니다.</li>
+        <li><strong>검증된 오픈소스</strong> — PDF 처리에는 pdf-lib(MIT License)를 사이트에 직접 내장해 사용합니다. 외부 CDN이나 서버에 의존하지 않습니다.</li>
+      </ul>
+
+      <h2>알아 두실 점</h2>
+      <p>합치기와 추출은 페이지를 그대로 복사하는 방식이라 화질 저하가 없습니다. 다만 암호로 보호된 PDF는 열 수 없고, 아주 큰 파일(수백 MB)은 기기 메모리에 따라 처리 시간이 길어지거나 실패할 수 있습니다. 브라우저 탭을 닫으면 결과가 사라지므로 다운로드 후 보관하세요.</p>
+      <p>PDF의 텍스트를 편집하거나 스캔본을 검색 가능한 PDF로 바꾸는 기능은 제공하지 않습니다. 이 도구는 합치기와 페이지 추출에 집중합니다.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>PDF가 서버로 업로드되나요?</summary>
+          <div class="faq-a"><p>업로드되지 않습니다. 브라우저 안에서 pdf-lib라는 오픈소스 라이브러리로 처리하며, 파일은 네트워크로 나가지 않습니다. 페이지를 닫으면 메모리에서 사라집니다.</p></div>
+        </details>
+        <details>
+          <summary>암호가 걸린 PDF도 합칠 수 있나요?</summary>
+          <div class="faq-a"><p>암호로 보호된 PDF는 열리지 않습니다. PDF 뷰어에서 암호를 입력해 연 뒤 ‘다른 이름으로 저장’으로 암호 없는 사본을 만들어 사용해 주세요.</p></div>
+        </details>
+        <details>
+          <summary>스캔한 PDF도 합쳐지나요?</summary>
+          <div class="faq-a"><p>네. 스캔 이미지로 이루어진 PDF도 페이지 단위로 합쳐집니다. 다만 스캔본의 글자는 이미지라서 검색·복사는 되지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>합친 PDF에 워터마크가 생기나요?</summary>
+          <div class="faq-a"><p>생기지 않습니다. 결과 파일은 입력한 PDF의 페이지를 그대로 이어 붙인 것이며, 로고나 광고 문구를 추가하지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>파일 순서나 페이지 순서를 바꿀 수 있나요?</summary>
+          <div class="faq-a"><p>합치기 목록에서는 파일 순서를 위·아래 버튼으로 바꿀 수 있습니다. 한 파일 안의 페이지 순서를 바꾸려면 페이지 추출로 원하는 페이지만 뽑은 뒤 합치기를 이용하세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="area.html">📐 평수 ↔ ㎡ 변환기</a>
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="text.html">🔤 글자수·바이트 세기</a>
+        <a href="image.html">🖼️ 이미지 변환·압축</a>
+        <a href="team.html">🎲 팀 나누기·추첨</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 6종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/tools/pdf.js"></script>
+</body>
+</html>
