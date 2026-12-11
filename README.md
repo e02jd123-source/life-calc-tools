@@ -101,10 +101,12 @@ GitHub Pages(무료, HTTPS)로 공개되어 있습니다.
 
 - 저장소: https://github.com/e02jd123-source/life-calc-tools (Public)
 - 공개 URL: **https://ojsubtitle.com/**
+- 커스텀 도메인: `ojsubtitle.com` (가비아 등록, 2027-09-27 만료). 루트 `CNAME` 파일 + Settings→Pages Custom domain, Enforce HTTPS 켜짐
+- DNS(가비아): A `@` 4개(185.199.108~111.153) + CNAME `www` → `e02jd123-source.github.io.`
 - 배포 방식: `main` 브랜치 / 루트(`/`) — Settings → Pages
 - 404 페이지: GitHub Pages가 `404.html`을 자동 사용
 - `tests/`·`screenshots/`는 `.gitignore`로 공개 저장소에서 제외 (내부 검증용)
-- 도메인을 붙이면 `robots.txt`·`sitemap.xml`·각 페이지 canonical/og:url을 새 주소로 바꿔야 함
+- 주소를 바꿀 때는 `robots.txt`·`sitemap.xml`·각 페이지 canonical/og:url과 `tests/check_site.py`의 canonical 기대값을 함께 수정할 것
 
 티스토리/블로그에 붙이는 방법은 iframe 임베드보다 **별도 정적 사이트 + 링크**가
 애드센스 승인·색인에 유리합니다(티스토리 스킨에 넣으면 중복 콘텐츠 위험).
@@ -114,9 +116,10 @@ GitHub Pages(무료, HTTPS)로 공개되어 있습니다.
 - [x] **운영자 이메일 주소** — about/privacy/개인정보처리방침에 `e02jd123@gmail.com` 공개 + mailto 링크 (2026-12-11)
 - [x] **도메인 확정** — GitHub Pages 주소로 canonical/og:url/sitemap 생성 완료
 - [x] **sitemap.xml·robots.txt** — 공개 13페이지 등록, tests/ 색인 제외
-- [ ] **ads.txt** — 승인 후 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
-- [ ] **AdSense 코드 삽입** — `index.html` head의 주석 참고, 7개 도구 페이지에도 동일 삽입
-- [ ] **사이트 소유 확인** — Search Console + AdSense
+- [x] **ads.txt** — 루트 `ads.txt`에 `google.com, pub-9444557992116255, DIRECT, f08c47fec0942fa0` 게시 (2026-12-11)
+- [x] **AdSense 코드 삽입** — 전 페이지 head에 `ca-pub-9444557992116255` 스크립트 + `google-adsense-account` 메타 (2026-12-11)
+- [x] **사이트 소유 확인** — AdSense에서 `ojsubtitle.com` 소유권 확인 완료, 검토 요청 제출(2026-12-11 23:31 KST)
+- [ ] **Search Console** — `google82a4cc9f965d60d8.html` 토큰으로 소유 확인 후 새 도메인 사이트맵 제출
 - [x] **콘텐츠 보강** — 도구 7종 설명+FAQ, 활용 가이드 3편(각 3,000자 이상) 추가
 - [ ] **정책 페이지** — 개인정보처리방침(있음), 소개(있음), 문의처(이메일 확정 후)
 - [ ] **만 14세 미만·YMYL 없음** 확인 — 금융·의료·세무 계산기 없음
@@ -138,5 +141,5 @@ GitHub Pages(무료, HTTPS)로 공개되어 있습니다.
 
 ## 8. 남은 일
 
-1. AdSense 계정(본인 인증)·사이트 소유 확인 → 광고 코드 삽입·심사 신청
-2. 승인 후 Search Console 사이트맵 제출, 도구별 사용 사례 글 추가
+1. AdSense 사이트 심사 결과 대기(제출 완료, 보통 수일~2주). 승인되면 광고 단위 배치
+2. Search Console에 `https://ojsubtitle.com/` 등록 + `sitemap.xml` 제출, 도구별 사용 사례 글 추가
