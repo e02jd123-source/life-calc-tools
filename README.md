@@ -4,7 +4,7 @@
 모든 계산과 파일 변환은 브라우저(클라이언트) 안에서만 처리되며, 파일은 서버로 전송되지 않습니다.
 
 - 제작일: 2026-12-11
-- 상태: **GitHub Pages 공개 배포 완료** — https://e02jd123-source.github.io/life-calc-tools/
+- 상태: **GitHub Pages 공개 배포 완료** — https://ojsubtitle.com/
 
 ## 1. 구성
 
@@ -100,7 +100,7 @@ LD_LIBRARY_PATH=/workspace/.cache/pw-libs TMPDIR=/tmp python3 tests/ui_check.py
 GitHub Pages(무료, HTTPS)로 공개되어 있습니다.
 
 - 저장소: https://github.com/e02jd123-source/life-calc-tools (Public)
-- 공개 URL: **https://e02jd123-source.github.io/life-calc-tools/**
+- 공개 URL: **https://ojsubtitle.com/**
 - 배포 방식: `main` 브랜치 / 루트(`/`) — Settings → Pages
 - 404 페이지: GitHub Pages가 `404.html`을 자동 사용
 - `tests/`·`screenshots/`는 `.gitignore`로 공개 저장소에서 제외 (내부 검증용)
