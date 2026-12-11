@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연봉 실수령액 계산기 — 2026년 4대보험·소득세 반영 월급 실수령액 | 생활계산기</title>
+<meta name="description" content="2026년 4대보험 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 근로소득세를 반영한 연봉 실수령액 계산기. 연봉·월급·부양가족·비과세 식대를 넣으면 월 실수령액과 항목별 공제액, 연봉 구간별 표를 바로 보여 줍니다.">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연봉 실수령액 계산기 — 2026년 4대보험·소득세 반영">
+<meta property="og:description" content="연봉 5,000만원이면 월 실수령액은 얼마일까? 2026년 요율로 4대보험·소득세·지방소득세를 항목별로 계산하고, 연봉 구간별 실수령액 표까지 한눈에 확인하세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://ojsubtitle.com/tools/salary.html">
+<link rel="canonical" href="https://ojsubtitle.com/tools/salary.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  /* 연봉 계산기 전용 — 표 가로 스크롤·행 선택 */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 6px; }
+  .table-scroll table.simple { min-width: 620px; }
+  .salary-row { cursor: pointer; }
+  .salary-row:hover th, .salary-row:hover td { background: var(--brand-soft); }
+  .salary-row.is-current th, .salary-row.is-current td { background: var(--brand-soft); font-weight: 700; }
+  .salary-row td.net { font-weight: 700; color: var(--brand); }
+  table.simple td.num, table.simple th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bd-table td:last-child, .bd-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .bd-table tr.total th, .bd-table tr.total td { border-top: 2px solid var(--line); font-weight: 800; }
+  .bd-table tr.final th, .bd-table tr.final td { color: var(--brand); font-weight: 800; }
+  @media (max-width: 720px) {
+    /* 모바일에서는 핵심 열(연봉·월급·실수령·공제율)만 남겨 가로 스크롤 없이 보여 줍니다 */
+    .table-scroll table.band-table { min-width: 0; }
+    .band-table th:nth-child(3), .band-table td:nth-child(3),
+    .band-table th:nth-child(4), .band-table td:nth-child(4) { display: none; }
+    .band-table th, .band-table td { padding: 8px 3px; font-size: 12.5px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "연봉 실수령액 계산기 (2026년)",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "2026년 4대보험 요율과 근로소득세를 반영해 연봉·월급에서 월 실수령액과 항목별 공제액을 계산하는 무료 웹 계산기. 모든 계산은 브라우저에서만 처리됩니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 기준 요율이 맞나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 기준으로 국민연금은 총 9.5% 중 근로자 4.75%, 건강보험은 총 7.19% 중 근로자 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험(실업급여)은 근로자 0.9%를 적용합니다. 국민연금 기준소득월액은 2026년 7월부터 41만원에서 659만원까지입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 급여명세서와 왜 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 국세청 근로소득 간이세액표의 계산 구조를 따라 추정합니다. 실제 원천징수액은 회사가 적용하는 간이세액표, 소득·세액공제 신고 내용(자녀·부양가족·연금계좌 등), 원천징수 비율(80·100·120%), 상여·수당 지급 시점에 따라 달라져 보통 월 1~5만원 안팎 차이가 날 수 있습니다. 정확한 금액은 급여명세서와 홈택스 원천징수영수증으로 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "비과세 식대 20만원은 어떻게 반영되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "현물 식사를 제공받지 않는 근로자가 받는 월 20만원 이하의 식사대는 소득세와 4대보험 계산에서 빠집니다. 계산기의 연봉은 식대를 포함한 세전 총액으로 보고, 비과세 식대 칸에 월 식대(기본 20만원)를 넣으면 그 금액을 뺀 나머지로 보험료와 세금을 계산합니다. 20만원을 넘는 식대는 과세됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부양가족 수는 어떻게 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "본인도 1명으로 셉니다. 본인만 있으면 1명, 배우자가 있으면 2명, 자녀가 한 명 있으면 3명입니다. 부양가족 1명당 연 150만원의 기본공제가 적용되어 가족 수가 늘수록 소득세가 줄어듭니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "8~20세 자녀 공제는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "간이세액표는 8세 이상 20세 이하 자녀가 있으면 세액에서 자녀 수별 금액(1명 20,830원, 2명 45,830원, 3명 이상은 45,830원에 2명 초과 1명당 33,330원 추가)을 뺍니다. 7세 이하 자녀는 부양가족 수에는 들어가지만 이 차감은 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "80%·120% 원천징수는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "근로자는 간이세액표 금액의 80% 또는 120%를 원천징수해 달라고 신청할 수 있습니다. 80%를 고르면 매달 실수령액이 늘지만 연말정산에서 환급이 줄거나 더 낼 수 있고, 120%는 반대입니다. 1년 동안 내는 세금 총액은 같고 떼는 시점만 달라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연봉에 식대나 상여금이 포함된 금액인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연봉 칸에는 식대·상여를 포함한 세전 총액을 넣는 것을 기준으로 합니다. 식대는 비과세 식대 칸에서 따로 빼고, 상여금은 1년 총액을 12로 나눈 평균값으로 계산합니다. 상여가 특정 달에 몰려 있으면 그 달의 실제 공제액은 달라집니다." }
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-9444557992116255">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9444557992116255" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">계</span>생활계산기 <small>무료 웹도구</small></a>
+    <nav class="main-nav" aria-label="주요 도구">
+      <a href="calc.html">계산기</a>
+      <a href="salary.html" aria-current="page">연봉<span class="nav-extra"> 실수령</span></a>
+      <a href="area.html">평수</a>
+      <a href="date.html">날짜<span class="nav-extra">·D-day</span></a>
+      <a href="text.html">글자수</a>
+      <a href="image.html">이미지</a>
+      <a href="pdf.html">PDF</a>
+      <a href="team.html">팀<span class="nav-extra"> 나누기</span></a>
+      <a href="../about.html" class="nav-info">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><span>연봉 실수령액 계산기</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">💼 급여·세금</span>
+      <h1>연봉 실수령액 계산기 — 2026년 4대보험·소득세 반영</h1>
+      <p class="lead">연봉이나 월급(세전)을 넣으면 2026년 요율로 4대보험과 소득세·지방소득세를 계산해 <strong>월 실수령액</strong>을 보여 줍니다. 비과세 식대 20만원, 부양가족 수, 8~20세 자녀 수, 원천징수 비율(80·100·120%)까지 반영하고 연봉 구간별 실수령액 표도 함께 확인하세요.</p>
+    </div>
+
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title" style="margin:0 0 14px;font-size:19px">급여 조건 입력</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="salaryAnnual">연봉 (세전, 만원)</label>
+          <input type="text" id="salaryAnnual" inputmode="numeric" value="5000" autocomplete="off" aria-describedby="annualHint">
+          <p class="hint" id="annualHint">식대·상여를 포함한 1년 세전 총액</p>
+        </div>
+        <div class="field">
+          <label for="salaryMonthly">월 급여 (세전, 원)</label>
+          <input type="text" id="salaryMonthly" inputmode="numeric" value="4,166,667" autocomplete="off" aria-describedby="monthlyHint">
+          <p class="hint" id="monthlyHint">연봉을 12로 나눈 값 · 어느 쪽을 고쳐도 서로 바뀝니다</p>
+        </div>
+      </div>
+
+      <div class="chip-row" id="salaryChips" role="group" aria-label="연봉 빠른 선택">
+        <button type="button" class="chip" data-salary="2400">2,400만</button>
+        <button type="button" class="chip" data-salary="3000">3,000만</button>
+        <button type="button" class="chip" data-salary="4000">4,000만</button>
+        <button type="button" class="chip" data-salary="5000">5,000만</button>
+        <button type="button" class="chip" data-salary="6000">6,000만</button>
+        <button type="button" class="chip" data-salary="8000">8,000만</button>
+        <button type="button" class="chip" data-salary="10000">1억</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="field">
+          <label for="mealAllowance">비과세 식대 (월, 원)</label>
+          <select id="mealAllowance">
+            <option value="200000" selected>20만원 (한도, 기본)</option>
+            <option value="150000">15만원</option>
+            <option value="100000">10만원</option>
+            <option value="0">없음 (전액 과세)</option>
+          </select>
+          <p class="hint">현물 식사를 받지 않을 때 월 20만원까지 비과세</p>
+        </div>
+        <div class="field">
+          <label for="dependents">부양가족 수 (본인 포함)</label>
+          <select id="dependents">
+            <option value="1" selected>1명 (본인만)</option>
+            <option value="2">2명 (본인 + 배우자)</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+            <option value="7">7명</option>
+            <option value="8">8명</option>
+            <option value="9">9명</option>
+            <option value="10">10명</option>
+            <option value="11">11명</option>
+          </select>
+          <p class="hint">1명당 연 150만원 기본공제 · 본인도 1명</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="children">8~20세 자녀 수</label>
+          <select id="children">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+          </select>
+          <p class="hint">자녀 1명 20,830원 · 2명 45,830원 세액 차감</p>
+        </div>
+        <div class="field">
+          <label for="withholdingRate">원천징수 비율</label>
+          <select id="withholdingRate">
+            <option value="80">80% (덜 떼기)</option>
+            <option value="100" selected>100% (기본)</option>
+            <option value="120">120% (더 떼기)</option>
+          </select>
+          <p class="hint">연말정산에서 차액이 정산됩니다</p>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-main" id="netMonthly">3,573,707원</div>
+        <div class="result-sub" id="netSub">연봉 5,000만원 · 월 급여(세전) 4,166,667원 · 공제 592,960원 (14.2%)</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="copyNet">월 실수령액 복사</button>
+        </div>
+        <p class="hint" id="calcNote" style="margin-top:10px">2026년 요율·간이세액표 방식으로 계산한 추정치입니다.</p>
+      </div>
+
+      <div class="stat-grid cols-4" style="margin-top:16px">
+        <div class="stat"><span class="k">연간 실수령액</span><span class="v" id="netAnnual">42,884,484원</span></div>
+        <div class="stat"><span class="k">연간 총공제</span><span class="v" id="annualDeduction">7,115,520원</span></div>
+        <div class="stat"><span class="k">연간 과세급여</span><span class="v" id="annualGrossOut">47,600,004원</span></div>
+        <div class="stat"><span class="k">월 세전 급여</span><span class="v" id="monthlyGrossOut">4,166,667원</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title" style="margin:0 0 6px;font-size:19px">월 공제 내역 <span class="badge badge-safe">2026년 요율</span></h2>
+      <p class="hint" style="margin:0 0 10px">급여명세서와 같은 순서로 항목별 금액을 보여 줍니다. 4대보험료는 10원 미만, 소득세는 간이세액표 방식으로 10원 단위 절사합니다.</p>
+      <div class="table-scroll">
+        <table class="simple bd-table">
+          <caption class="visually-hidden">월 급여에서 공제되는 항목별 금액</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">산정 기준</th><th scope="col">금액 (원)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">세전 월 급여</th><td>연봉 ÷ 12</td><td id="bdGross">4,166,667</td></tr>
+            <tr><th scope="row">비과세 식대</th><td>월 20만원 한도</td><td id="bdMeal">−200,000</td></tr>
+            <tr><th scope="row">과세 대상 월 급여</th><td>세전 급여 − 비과세</td><td id="bdTaxable">3,966,667</td></tr>
+            <tr><th scope="row">국민연금</th><td>기준소득월액 × 4.75%</td><td id="bdPension">188,380</td></tr>
+            <tr><th scope="row">건강보험</th><td>과세 급여 × 3.595%</td><td id="bdHealth">142,600</td></tr>
+            <tr><th scope="row">장기요양보험</th><td>건강보험료 × 13.14%</td><td id="bdCare">18,730</td></tr>
+            <tr><th scope="row">고용보험</th><td>과세 급여 × 0.9%</td><td id="bdEmployment">35,700</td></tr>
+            <tr><th scope="row">소득세</th><td>간이세액표 방식 (부양가족·자녀 반영)</td><td id="bdIncomeTax">188,690</td></tr>
+            <tr><th scope="row">지방소득세</th><td>소득세 × 10%</td><td id="bdLocalTax">18,860</td></tr>
+            <tr class="total"><th scope="row">공제 합계</th><td>4대보험 + 세금</td><td id="bdTotal">592,960</td></tr>
+            <tr class="final"><th scope="row">월 실수령액</th><td>세전 급여 − 공제 합계</td><td id="bdNet">3,573,707</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">과세 대상 월 급여: <strong id="taxableOut">3,966,667원</strong> · 실제 급여명세서와는 회사의 공제신고서 내용에 따라 차이가 날 수 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="band-title">
+      <h2 id="band-title" style="margin:0 0 6px;font-size:19px">연봉 구간별 실수령액 표</h2>
+      <p class="hint" style="margin:0 0 10px">위에서 고른 조건(식대·부양가족·자녀·원천징수 비율)을 그대로 적용한 표입니다. <strong>행을 누르면 그 연봉으로 계산</strong>됩니다. 단위: 원.</p>
+      <div class="table-scroll">
+        <table class="simple band-table">
+          <caption class="visually-hidden">연봉 2,400만원부터 1억 5,000만원까지 구간별 월 실수령액</caption>
+          <thead>
+            <tr>
+              <th scope="col">연봉</th>
+              <th scope="col" class="num">월 급여(세전)</th>
+              <th scope="col" class="num">4대보험</th>
+              <th scope="col" class="num">소득·지방세</th>
+              <th scope="col" class="num">월 실수령액</th>
+              <th scope="col" class="num">공제율</th>
+            </tr>
+          </thead>
+          <tbody id="salaryTableBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">공제율 = (4대보험 + 소득세 + 지방소득세) ÷ 세전 월 급여. 부양가족이 많거나 식대가 비과세면 공제율이 낮아집니다.</p>
+    </section>
+
+    <div class="prose" style="margin-top:34px">
+      <h2>사용법</h2>
+      <ol>
+        <li><strong>연봉</strong>을 만원 단위로 넣거나, 알고 있는 <strong>월 급여(세전)</strong>를 원 단위로 넣습니다. 한쪽을 고치면 다른 쪽이 자동으로 바뀝니다.</li>
+        <li>급여에 포함된 <strong>비과세 식대</strong>를 고릅니다. 대부분의 회사가 월 20만원을 비과세로 지급하므로 기본값이 20만원입니다. 식대가 없으면 ‘없음’을 선택하세요.</li>
+        <li><strong>부양가족 수</strong>에 본인을 포함해 세고, 8~20세 자녀가 있으면 자녀 수도 넣습니다. 배우자와 자녀를 등록하면 소득세가 줄어 실수령액이 늘어납니다.</li>
+        <li>결과의 <strong>월 실수령액</strong>과 항목별 공제 내역을 확인하고, 아래 <strong>연봉 구간별 표</strong>에서 다른 연봉과 비교해 보세요. 표의 행을 누르면 그 연봉으로 다시 계산됩니다.</li>
+      </ol>
+
+      <h2>2026년 4대보험 요율</h2>
+      <p>2026년에는 국민연금과 건강보험 요율이 함께 올랐습니다. 국민연금은 28년 만에 9.0%에서 9.5%로, 건강보험은 7.09%에서 7.19%로 인상되었고 장기요양보험료율도 건강보험료 대비 12.95%에서 13.14%로 조정되었습니다.</p>
+      <table class="simple">
+        <thead>
+          <tr><th>보험</th><th>근로자</th><th>사업주</th><th>합계</th><th>산정 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>국민연금</td><td>4.75%</td><td>4.75%</td><td>9.5%</td><td>기준소득월액 41만~659만원</td></tr>
+          <tr><td>건강보험</td><td>3.595%</td><td>3.595%</td><td>7.19%</td><td>보수월액(비과세 제외)</td></tr>
+          <tr><td>장기요양보험</td><td>건강보험료 × 13.14%</td><td>같음</td><td>—</td><td>소득 대비 0.9448%</td></tr>
+          <tr><td>고용보험(실업급여)</td><td>0.9%</td><td>0.9% + 고용안정·직능 0.25~0.85%</td><td>1.8%</td><td>보수월액(비과세 제외)</td></tr>
+        </tbody>
+      </table>
+      <p class="small">국민연금 기준소득월액 상·하한은 매년 7월에 바뀝니다(2026.7.1~2027.6.30: 하한 41만원·상한 659만원). 건강보험료는 근로자 부담분에 월 상한(4,591,740원)이 있고, 산재보험은 전액 사업주가 부담하므로 근로자 공제에서 빠집니다.</p>
+
+      <h2>소득세는 어떻게 계산하나</h2>
+      <p>회사는 매달 급여를 줄 때 국세청 <strong>근로소득 간이세액표</strong>에 따라 소득세를 미리 떼고, 다음 해 2월 연말정산에서 실제 세금과 차액을 정산합니다. 이 계산기는 간이세액표와 같은 구조로 연간 세액을 구한 뒤 12로 나눕니다.</p>
+      <ol>
+        <li><strong>근로소득공제</strong>: 총급여에서 구간별로 공제합니다(500만원 이하 70%, 1,500만원까지 40%, 4,500만원까지 15%, 1억원까지 5%, 초과 2%). 한도는 연 2,000만원입니다.</li>
+        <li><strong>기본공제</strong>: 부양가족 1명당 연 150만원(본인 포함).</li>
+        <li><strong>연금보험료공제</strong>: 근로자가 낸 국민연금 보험료 전액.</li>
+        <li><strong>특별소득공제·특별세액공제 일부</strong>: 간이세액표가 총급여와 가족 수에 따라 정한 금액(예: 1명·총급여 3,000만원 이하 = 310만원 + 총급여의 4%).</li>
+        <li><strong>세율</strong>: 과세표준 1,400만원 이하 6%, 5,000만원 이하 15%, 8,800만원 이하 24%, 1억 5,000만원 이하 35%, 그 위는 38~45%의 기본세율과 누진공제를 적용합니다.</li>
+        <li><strong>근로소득세액공제</strong>: 산출세액의 55%(130만원 초과분은 30%)를 빼되, 총급여에 따라 74만원에서 20만원까지 한도를 둡니다.</li>
+        <li><strong>지방소득세</strong>: 소득세의 10%를 함께 뗍니다.</li>
+      </ol>
+
+      <h2>실수령액을 조금이라도 늘리려면</h2>
+      <ul>
+        <li><strong>부양가족·자녀를 빠짐없이 등록하세요.</strong> 회사에 소득·세액공제신고서를 낼 때 배우자, 20세 이하 자녀, 부모님(소득 요건 충족 시)을 등록하면 매달 떼는 소득세가 줄어듭니다. 연말정산에서 돌려받을 돈을 미리 당겨 받는 효과입니다.</li>
+        <li><strong>비과세 식대를 활용하세요.</strong> 급여 규정에 식대 항목이 있고 현물 식사를 받지 않는다면 월 20만원까지 세금과 4대보험료가 붙지 않습니다.</li>
+        <li><strong>원천징수 비율을 조정하세요.</strong> 매달 부담이 크면 80%로 낮춰 실수령액을 늘릴 수 있지만, 연말정산에서 더 낼 수 있다는 점을 감안해야 합니다.</li>
+        <li><strong>연금계좌·보험료·의료비 공제를 챙기세요.</strong> 연말정산에서 세액공제를 받는 항목은 매달 원천징수에는 반영되지 않아 다음 해 2월에 환급으로 돌아옵니다.</li>
+      </ul>
+
+      <h2>계산하지 않는 것</h2>
+      <p>이 계산기는 근로자 본인이 부담하는 4대보험과 소득세·지방소득세만 계산합니다. 산재보험(사업주 전액), 고용안정·직업능력개발 부담금(사업주), 회사가 정한 각종 수당·상여의 지급 시점, 식대 외 비과세 항목(자가운전보조금, 보육수당 등), 세액감면과 연말정산 공제(신용카드·의료비·교육비·연금계좌 등)는 반영하지 않습니다. 또한 두 곳 이상에서 급여를 받거나 보수 외 소득이 연 2,000만원을 넘으면 건강보험료가 추가로 부과될 수 있습니다.</p>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="faq prose">
+        <details open>
+          <summary>2026년 기준 요율이 맞나요?</summary>
+          <div class="faq-a"><p>네. 국민연금 총 9.5% 중 근로자 4.75%, 건강보험 총 7.19% 중 근로자 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험(실업급여)은 근로자 0.9%를 적용했습니다. 국민연금 기준소득월액은 2026년 7월부터 하한 41만원·상한 659만원입니다. 요율은 보건복지부 고시와 2026년 법령 기준이며, 제도가 바뀌면 계산기도 함께 갱신합니다.</p></div>
+        </details>
+        <details>
+          <summary>계산 결과가 실제 급여명세서와 왜 다른가요?</summary>
+          <div class="faq-a"><p>이 계산기는 국세청 근로소득 간이세액표의 계산 구조를 따라 추정합니다. 실제 원천징수액은 회사가 적용하는 간이세액표, 소득·세액공제 신고 내용(자녀·부양가족·연금계좌 등), 원천징수 비율(80·100·120%), 상여·수당 지급 시점에 따라 달라져 보통 월 1~5만원 안팎 차이가 날 수 있습니다. 정확한 금액은 급여명세서와 홈택스 원천징수영수증으로 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>비과세 식대 20만원은 어떻게 반영되나요?</summary>
+          <div class="faq-a"><p>현물 식사를 제공받지 않는 근로자가 받는 월 20만원 이하의 식사대는 소득세와 4대보험 계산에서 빠집니다. 계산기의 연봉은 식대를 포함한 세전 총액으로 보고, 비과세 식대 칸에 월 식대를 넣으면 그 금액을 뺀 나머지로 보험료와 세금을 계산합니다. 20만원을 넘는 식대는 과세됩니다.</p></div>
+        </details>
+        <details>
+          <summary>부양가족 수는 어떻게 세나요?</summary>
+          <div class="faq-a"><p>본인도 1명으로 셉니다. 본인만 있으면 1명, 배우자가 있으면 2명, 자녀가 한 명 있으면 3명입니다. 부양가족 1명당 연 150만원의 기본공제가 적용되어 가족 수가 늘수록 소득세가 줄어듭니다. 부모님을 부양가족으로 넣으려면 나이(60세 이상)와 소득 요건을 확인해야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>8~20세 자녀 공제는 무엇인가요?</summary>
+          <div class="faq-a"><p>간이세액표는 8세 이상 20세 이하 자녀가 있으면 세액에서 자녀 수별 금액(1명 20,830원, 2명 45,830원, 3명 이상은 45,830원에 2명 초과 1명당 33,330원 추가)을 뺍니다. 7세 이하 자녀는 부양가족 수에는 들어가지만 이 차감은 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>80%·120% 원천징수는 무엇인가요?</summary>
+          <div class="faq-a"><p>근로자는 간이세액표 금액의 80% 또는 120%를 원천징수해 달라고 신청할 수 있습니다. 80%를 고르면 매달 실수령액이 늘지만 연말정산에서 환급이 줄거나 더 낼 수 있고, 120%는 반대입니다. 1년 동안 내는 세금 총액은 같고 떼는 시점만 달라집니다.</p></div>
+        </details>
+        <details>
+          <summary>연봉에 식대나 상여금이 포함된 금액인가요?</summary>
+          <div class="faq-a"><p>연봉 칸에는 식대·상여를 포함한 세전 총액을 넣는 것을 기준으로 합니다. 식대는 비과세 식대 칸에서 따로 빼고, 상여금은 1년 총액을 12로 나눈 평균값으로 계산합니다. 상여가 특정 달에 몰려 있으면 그 달의 실제 공제액은 달라집니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="다른 도구">
+      <h2>다른 도구도 써 보세요</h2>
+      <div class="related-grid">
+        <a href="calc.html">🧮 일반 계산기</a>
+        <a href="area.html">📐 평수 계산기</a>
+        <a href="date.html">📅 날짜·D-day 계산기</a>
+        <a href="text.html">🔤 글자수·바이트 세기</a>
+        <a href="image.html">🖼️ 이미지 변환·압축</a>
+        <a href="pdf.html">📄 PDF 합치기</a>
+        <a href="team.html">🎲 팀 나누기·추첨</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>생활계산기</strong> — 매일 쓰는 계산·변환 도구 8종.<br>
+      모든 계산과 파일 변환은 사용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/ui.js"></script>
+<script src="../assets/tools/salary.js"></script>
+</body>
+</html>
