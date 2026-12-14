@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="영상 편집자가 이번 달 추가 작업비를 청구서에 빠뜨렸는지 3분 안에 확인하는 무료 대조표">
+<title>수정비 — 이번 달 청구 누락 3분 점검 (무료)</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#14181f; --ink2:#5b6472; --ink3:#8b95a3;
+  --line:#e3e6eb; --accent:#e0503a; --accent-soft:#fdeeea; --blue:#245f9e; --blue-soft:#eaeff7;
+  --ok:#1f7a4d; --warn:#a8621b; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  padding-bottom:86px;
+}
+.wrap{max-width:600px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-0.02em}
+p{margin:0}
+small{font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+.hero{padding:22px 18px 18px;background:linear-gradient(180deg,#fff 0%,#fbfbfc 100%)}
+.badge{display:inline-block;font-size:11.5px;letter-spacing:0.02em;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 10px;margin-bottom:12px}
+.hero h1{font-size:23px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{margin-top:10px;color:var(--ink2);font-size:14.5px}
+.steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.step{font-size:12.5px;color:var(--ink2);background:#f2f4f7;border-radius:8px;padding:6px 9px}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 4px 10px}
+.sec-title h2{font-size:17px;font-weight:800}
+.sec-title span{font-size:12.5px;color:var(--ink3)}
+/* rows */
+.row{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;margin-bottom:10px;background:#fff}
+.row.has-miss{border-color:#f3c9c1;background:#fffdfc}
+.row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.row-name{font-weight:700;font-size:15px}
+.row-hint{font-size:12px;color:var(--ink3);margin-top:2px}
+.price-btn{flex:0 0 auto;font:inherit;font-size:12.5px;color:var(--ink2);background:#f2f4f7;border:1px solid var(--line);border-radius:8px;padding:5px 8px;cursor:pointer}
+.price-btn:active{background:#e8ebf0}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ctrl{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.ctrl .lab{font-size:11.5px;color:var(--ink2);margin-bottom:4px;display:block}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stepper button{
+  width:38px;height:38px;flex:0 0 auto;border-radius:9px;border:1px solid #d8dce3;background:#fff;
+  font-size:19px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1;padding:0
+}
+.stepper button:active{background:#eef1f5}
+.stepper .val{font-size:19px;font-weight:800;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.missed{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13px}
+.missed .n{color:var(--ink2)}
+.missed .amt{font-weight:800;color:var(--accent)}
+.missed .amt.zero{color:var(--ink3);font-weight:600}
+/* result */
+.result{background:#14181f;color:#fff;border:none}
+.result .lab{font-size:12.5px;color:#a9b2bf}
+.big{font-size:40px;font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.big small{font-size:17px;font-weight:700;margin-left:3px}
+.result .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#c7ced8}
+.result .meta b{color:#fff;font-weight:800}
+.verdict{margin-top:14px;background:rgba(255,255,255,.08);border-radius:10px;padding:11px 12px;font-size:13.5px;color:#e7ebf1}
+.lines{margin-top:12px;font-size:13px;color:#c7ced8}
+.lines div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.lines div:last-child{border-bottom:none}
+.lines b{color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+label.f{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+input[type=number],input[type=text],input[type=email],select,textarea{
+  width:100%;font:inherit;font-size:15px;padding:10px 11px;border:1px solid #d8dce3;border-radius:10px;background:#fff;color:var(--ink)
+}
+textarea{min-height:74px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9cde8;outline-offset:1px;border-color:#9dbbe2}
+.invoice{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13.5px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.6;color:#20262f;overflow-x:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:700;border-radius:11px;border:1px solid transparent;padding:13px 16px;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:active{background:#c9452f}
+.btn-ghost{background:#fff;border-color:#d8dce3;color:var(--ink)}
+.btn-block{width:100%}
+.btn-sm{font-size:13px;padding:9px 12px;font-weight:600}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.radio{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.radio label{display:flex;gap:9px;align-items:flex-start;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14.5px;cursor:pointer}
+.radio label:has(input:checked),.radio label.on{background:var(--accent-soft);border-color:#f0b8ac}
+.radio input{margin:3px 0 0;flex:0 0 auto;width:17px;height:17px;accent-color:var(--accent)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink2);margin-top:12px;line-height:1.5}
+.check input{margin:2px 0 0;width:17px;height:17px;flex:0 0 auto;accent-color:var(--accent)}
+.note{font-size:12px;color:var(--ink3);line-height:1.55}
+.alert{font-size:13px;border-radius:10px;padding:10px 12px;margin-top:10px}
+.alert.ok{background:#eaf6ef;color:var(--ok);border:1px solid #bfe3cf}
+.alert.warn{background:#fdf4e8;color:var(--warn);border:1px solid #f0dcc0}
+.alert.err{background:#fdeeea;color:#a53a26;border:1px solid #f3c9c1}
+.hidden{display:none !important}
+/* sticky */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px;z-index:20
+}
+.bar .t{flex:1 1 auto;min-width:0}
+.bar .t .l{font-size:11.5px;color:var(--ink2)}
+.bar .t .v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.bar .t .v.zero{color:var(--ink3)}
+.bar a{flex:0 0 auto;font-size:13.5px;padding:11px 14px;border-radius:10px}
+footer{margin-top:18px}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--ink2);font-weight:600}
+dl.small{margin:8px 0 0;font-size:12px;color:var(--ink3)}
+dl.small dt{font-weight:700;color:var(--ink2);margin-top:7px}
+dl.small dd{margin:2px 0 0}
+@media (max-width:360px){
+  .big{font-size:34px}
+  .wrap{padding-left:12px;padding-right:12px}
+}
+@media print{
+  .bar,button,.no-print{display:none !important}
+  body{background:#fff;padding-bottom:0}
+  .result{background:#fff;color:#000;border:1px solid #999}
+  .result .lab,.result .meta,.result .lines,.result .meta b,.result .lines b{color:#333}
+  .verdict{background:#f2f2f2;color:#000}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero card">
+    <span class="badge">무료 · 설치 없음 · 인터넷 없이 열림</span>
+    <h1>이번 달, <em>청구서에서 빠진</em> 추가 작업비<br>3분 점검</h1>
+    <p class="sub">추가 수정·화면비 추가·자막 수정·소스 교체는 5분이면 끝나서, <b>해주고 나서 청구서에 안 적히기 쉽습니다.</b> 이번 달에 몇 건 했고 몇 건 적었는지만 넣어보세요. 놓친 금액을 계산해 드립니다.</p>
+    <div class="steps">
+      <span class="step">① 이번 달 발생 건수</span>
+      <span class="step">② 청구서에 적은 건수</span>
+      <span class="step">③ 결과 확인</span>
+    </div>
+  </header>
+
+  <div class="sec-title">
+    <h2>이번 달 추가 작업</h2>
+    <span>단가는 눌러서 수정</span>
+  </div>
+
+  <div id="rows"></div>
+
+  <div class="card" style="padding:13px 14px">
+    <p class="note"><b>단가 기본값은 크몽에 공개된 영상 편집 추가금 단가</b>(추가 수정 5,000~10,000원, 화면비·소스 변경 1만~2만 원대, 롱폼 분당 8,000~20,000원)를 참고한 값입니다. 실제 받는 금액이 다르면 <b>단가</b>를 눌러 바꾸세요. 계산 결과는 입력값에 따른 단순 추정이며, 실제로 받을 수 있는 금액은 거래처 관계와 계약 조건에 따라 달라집니다.</p>
+  </div>
+
+  <div class="sec-title">
+    <h2>결과</h2>
+    <span>입력하면 바로 바뀝니다</span>
+  </div>
+
+  <div class="card result" id="resultCard">
+    <div class="lab">이번 달 청구 누락 추정액</div>
+    <div class="big" id="totalBig">0<small>원</small></div>
+    <div class="meta">
+      <span>누락 <b id="mCount">0</b>건 / 발생 <b id="mMade">0</b>건</span>
+      <span>청구서 반영률 <b id="mRate">-</b></span>
+    </div>
+    <div class="verdict" id="verdict">아직 입력 전입니다. 위에서 이번 달 숫자를 넣어보세요.</div>
+    <div class="lines hidden" id="lines"></div>
+    <div class="grid2">
+      <div>
+        <label class="f" for="prev1">지난달 누락액 (선택)</label>
+        <input type="number" id="prev1" inputmode="numeric" min="0" step="1000" placeholder="예: 48000">
+      </div>
+      <div>
+        <label class="f" for="prev2">지지난달 누락액 (선택)</label>
+        <input type="number" id="prev2" inputmode="numeric" min="0" step="1000" placeholder="예: 32000">
+      </div>
+    </div>
+    <div class="meta" id="avgWrap" style="margin-top:12px"></div>
+  </div>
+
+  <div class="sec-title">
+    <h2>청구서에 붙일 문구</h2>
+    <span>복사해서 쓰세요</span>
+  </div>
+
+  <div class="card">
+    <div class="invoice" id="invoice">(누락 항목이 생기면 여기에 청구 문구가 자동으로 만들어집니다)</div>
+    <div class="grid2 no-print">
+      <button class="btn btn-ghost btn-sm" id="copyInvoice" type="button">청구 내역 복사</button>
+      <button class="btn btn-ghost btn-sm" id="copyMessage" type="button">거래처에 보낼 문장 복사</button>
+    </div>
+    <p class="note mt8">이번 달부터 청구서 양식에 한 줄 넣는 게 가장 안전합니다. 지난달 건을 뒤늦게 청구하면 관계가 상할 수 있으니, 다음 견적이나 다음 달 청구서에 안내 문구로 쓰세요.</p>
+  </div>
+
+  <div class="sec-title">
+    <h2>월 19,000원 자동 버전, 쓰시겠습니까?</h2>
+    <span>수요 확인</span>
+  </div>
+
+  <div class="card" id="formCard">
+    <p style="font-size:14.5px;color:var(--ink2)">지금 보신 계산을 <b>매달 자동으로</b> 해주는 버전(카톡·시트에 작업 목록을 넣으면 청구 누락을 자동으로 잡아주는 형태)을 <b>월 19,000원</b>에 준비하고 있습니다. 나오면 쓰실 의향이 있으신지 솔직하게 알려주세요. <b>지금은 파는 단계가 아니고, 결제도 받지 않습니다.</b></p>
+
+    <form id="demandForm" novalidate>
+      <div style="margin-top:16px">
+        <label class="f">월 19,000원에 출시되면</label>
+        <div class="radio">
+          <label><input type="radio" name="intent" value="yes"><span><b>쓰겠다</b> — 나오면 첫 달부터 써보겠다</span></label>
+          <label><input type="radio" name="intent" value="maybe"><span><b>잘 모르겠다</b> — 기능을 더 봐야겠다</span></label>
+          <label><input type="radio" name="intent" value="no"><span><b>안 쓰겠다</b> — 지금 방식으로 충분하다</span></label>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <label class="f" for="contact">연락처 (이메일 또는 카카오톡 ID) <span style="color:var(--accent)">*</span></label>
+        <input type="text" id="contact" name="contact" autocomplete="email" placeholder="예: editor@gmail.com 또는 카톡 ID" required>
+        <p class="note" style="margin-top:5px">출시 소식과 의견 확인에만 씁니다. 다른 곳에 쓰거나 팔지 않습니다.</p>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label class="f" for="volume">한 달 납품 편수</label>
+          <select id="volume" name="volume">
+            <option value="">선택</option>
+            <option value="~5">5편 미만</option>
+            <option value="6~10">6~10편</option>
+            <option value="11~20">11~20편</option>
+            <option value="21+">21편 이상</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="clients">거래처 수</label>
+          <select id="clients" name="clients">
+            <option value="">선택</option>
+            <option value="1">1곳</option>
+            <option value="2~3">2~3곳</option>
+            <option value="4~6">4~6곳</option>
+            <option value="7+">7곳 이상</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="f" for="opinion">한 줄 의견 (선택)</label>
+        <textarea id="opinion" name="opinion" maxlength="300" placeholder="예: 매달 정산할 때 엑셀로 직접 세는데, 그게 제일 귀찮습니다."></textarea>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="consent" name="consent">
+        <span>위 연락처를 출시 안내·의견 확인 목적으로 수집·이용하는 데 동의합니다. 목적 달성 시 파기하며, 언제든 삭제를 요청할 수 있습니다.</span>
+      </label>
+
+      <button class="btn btn-primary btn-block mt12" type="submit" id="submitBtn">의향 남기기</button>
+      <div id="formMsg" class="hidden"></div>
+    </form>
+
+    <details class="no-print">
+      <summary>내가 넣은 의향 기록 보기 / 내려받기</summary>
+      <div id="savedList" class="mt8"></div>
+      <div class="grid2 mt8">
+        <button class="btn btn-ghost btn-sm" type="button" id="exportCsv">CSV로 내려받기</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="clearSaved">기록 지우기</button>
+      </div>
+      <p class="note mt8">이 브라우저에 저장되며, 접수된 의향은 운영자 구글시트(‘수정비 수요조사’)에 함께 쌓입니다. 결제는 받지 않습니다.</p>
+    </details>
+
+    <details class="no-print hidden" id="opBox">
+      <summary>수집 주소 설정 (운영자용)</summary>
+      <div class="mt8">
+        <label class="f" for="endpoint">응답을 받을 주소 (구글 설문지 /formResponse 또는 Apps Script /exec)</label>
+        <input type="text" id="endpoint" placeholder="https://docs.google.com/forms/d/e/.../formResponse">
+        <div class="grid2 mt8">
+          <button class="btn btn-ghost btn-sm" type="button" id="saveEndpoint">저장</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="testEndpoint">연결 시험</button>
+        </div>
+        <p class="note mt8" id="endpointMsg">비워두면 이 브라우저에만 저장됩니다(대표님 혼자 시험할 때).</p>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    <div class="card" style="padding:14px">
+      <p class="note" style="color:var(--ink2);font-size:12.5px">
+        <b>수정비 무료 대조표 v1</b> · 2026-12<br>
+        이 도구는 수요 확인 단계의 무료 도구이며, 유료 서비스가 아닙니다. 입력한 숫자는 서버로 보내지 않고 현재 화면(브라우저) 안에서만 계산됩니다. 의향을 남기실 때만 연락처와 계산 요약이 구글 설문지(운영자 본인 계정)로 전송됩니다.<br>
+        단가 참고: 크몽 공개 영상 편집 추가금 단가. 계산 결과는 추정치입니다.
+      </p>
+      <details>
+        <summary>계산 방식과 한계</summary>
+        <dl class="small">
+          <dt>누락 건수</dt><dd>이번 달 발생 건수 − 청구서에 적은 건수 (음수는 0으로 처리)</dd>
+          <dt>누락 금액</dt><dd>항목별 누락 건수 × 단가의 합계</dd>
+          <dt>연 환산</dt><dd>이번 달 금액 × 12 (같은 패턴이 반복된다고 단순 가정한 값)</dd>
+          <dt>3개월 평균</dt><dd>이번 달·지난달·지지난달 값을 넣었을 때만 표시</dd>
+          <dt>손익분기</dt><dd>월 19,000원 ÷ 가장 싼 항목 단가 (보수적으로 계산)</dd>
+          <dt>한계</dt><dd>관계 때문에 일부러 안 받은 건은 ‘청구 누락’이 아니라 ‘무료로 준 작업’입니다. 도구는 구분해서 보여주지만, 실제 회수 가능성은 계약·관계에 따라 다릅니다.</dd>
+        </dl>
+      </details>
+    </div>
+  </footer>
+</main>
+
+<div class="bar no-print">
+  <div class="t">
+    <div class="l">이번 달 누락 추정</div>
+    <div class="v zero" id="barVal">0원</div>
+  </div>
+  <a class="btn btn-primary" href="#formCard" id="barCta">의향 남기기</a>
+</div>
+
+<script>
+/* ================= CALC-CORE-START =================
+   DOM을 쓰지 않는 순수 계산 함수. 테스트는 이 블록만 떼어 실행한다.
+*/
+var SUB_PRICE = 19000;
+
+var ITEM_DEFS = [
+  {id:'fix',  name:'추가 수정',            hint:'1차 납품 후 수정 요청',           price:10000},
+  {id:'ratio',name:'화면비 추가 버전',      hint:'9:16 · 1:1 · 16:9 등 버전 추가',   price:15000},
+  {id:'sub',  name:'자막 수정·재타이핑',    hint:'오타·AI 자막 오인식 수정',         price:8000},
+  {id:'src',  name:'원본 소스·소재 교체',   hint:'영상 소스 교체·재편집',            price:20000},
+  {id:'len',  name:'러닝타임 연장',         hint:'1분당 추가',                    price:12000},
+  {id:'etc',  name:'기타 (직접 입력)',      hint:'급행·썸네일·재출력 등',           price:10000}
+];
+
+function toInt(v, fallback){
+  var n = parseInt(v, 10);
+  if (isNaN(n) || n < 0) return (fallback === undefined ? 0 : fallback);
+  return n;
+}
+
+/* Intl 없이도 동작하는 천 단위 구분 (구형 WebView 대비) */
+function comma(n){
+  var s = String(toInt(n, 0)), out = '', c = 0;
+  for (var i = s.length - 1; i >= 0; i--){
+    out = s.charAt(i) + out;
+    if (++c % 3 === 0 && i > 0) out = ',' + out;
+  }
+  return out;
+}
+
+function calcTotals(state){
+  var counts = (state && state.counts) || {};
+  var prices = (state && state.prices) || {};
+  var rows = ITEM_DEFS.map(function(def){
+    var c = counts[def.id] || {};
+    var made = toInt(c.made, 0);
+    var billed = toInt(c.billed, 0);
+    var price = toInt(prices[def.id], def.price);
+    if (price <= 0) price = def.price;
+    var overBilled = billed > made;
+    var missed = Math.max(0, made - billed);
+    return {
+      id:def.id, name:def.name, hint:def.hint, price:price,
+      made:made, billed:billed, missed:missed,
+      amount:missed * price, overBilled:overBilled
+    };
+  });
+
+  var total = 0, missedCount = 0, madeCount = 0, billedCount = 0, overCount = 0;
+  for (var i = 0; i < rows.length; i++){
+    total += rows[i].amount;
+    missedCount += rows[i].missed;
+    madeCount += rows[i].made;
+    billedCount += rows[i].billed;
+    if (rows[i].overBilled) overCount++;
+  }
+
+  var rate = madeCount > 0 ? missedCount / madeCount : 0;
+  var cheapest = null;
+  for (var j = 0; j < rows.length; j++){
+    if (rows[j].price > 0 && (cheapest === null || rows[j].price < cheapest)) cheapest = rows[j].price;
+  }
+  var breakEvenCount = cheapest ? Math.ceil(SUB_PRICE / cheapest) : 0;
+
+  return {
+    rows: rows,
+    total: total,
+    annual: total * 12,
+    missedCount: missedCount,
+    madeCount: madeCount,
+    billedCount: billedCount,
+    overCount: overCount,
+    rate: rate,
+    cheapest: cheapest,
+    breakEvenCount: breakEvenCount,
+    monthsWorth: SUB_PRICE > 0 ? total / SUB_PRICE : 0
+  };
+}
+
+function gradeOf(t){
+  if (t.madeCount === 0) return {code:'none', title:'입력 전', text:'이번 달에 했던 추가 작업을 위에서 세어보세요.'};
+  if (t.rate <= 0) return {code:'A', title:'누락 없음', text:'이번 달은 발생한 추가 작업을 모두 청구서에 적었습니다. 이 상태를 유지하려면 청구서 양식에 항목을 고정해 두는 게 좋습니다.'};
+  if (t.rate <= 0.2) return {code:'B', title:'가벼운 누락', text:'대부분 적었지만 ' + t.missedCount + '건이 빠졌습니다. 청구서 양식에 항목 한 줄만 추가하면 다음 달부터는 거의 사라집니다.'};
+  if (t.rate <= 0.5) return {code:'C', title:'구조적 누락', text:'추가 작업 10건 중 ' + Math.round(t.rate * 10) + '건꼴로 빠지고 있습니다. 기억에 의존해서 청구서를 쓰고 있다는 뜻입니다.'};
+  return {code:'D', title:'추가 작업의 절반 이상이 무급', text:'발생한 추가 작업의 ' + Math.round(t.rate * 100) + '%가 청구서에 없습니다. 작업 목록을 따로 남기지 않으면 매달 같은 금액이 새어 나갑니다.'};
+}
+
+function invoiceLines(t){
+  var out = [];
+  for (var i = 0; i < t.rows.length; i++){
+    var r = t.rows[i];
+    if (r.missed > 0){
+      out.push((out.length + 1) + '. ' + r.name + ' ' + r.missed + '건 × ' + comma(r.price) + '원 = ' + comma(r.amount) + '원');
+    }
+  }
+  return out;
+}
+
+function calcState_total(state){
+  return calcTotals(state).total;
+}
+/* ================= CALC-CORE-END ================= */
+
+/* ---------------- UI ---------------- */
+(function(){
+  /* 배포할 때 여기에 수집 주소를 넣으면 모든 방문자의 응답이 그 주소로 갑니다.
+     비워두면 각자 브라우저에만 저장됩니다.
+     현재 값: 구글 설문지 응답 URL(무료 · e02jd123 계정 · '수정비 수요조사' 시트에 자동 적재).
+     /formResponse 로 끝나는 주소면 ENTRY_MAP 으로 항목을 매핑해 x-www-form-urlencoded 로 보내고,
+     Apps Script 웹앱(/exec) 주소를 넣으면 JSON 그대로 보낸다. */
+  var ENDPOINT_DEFAULT = 'https://docs.google.com/forms/d/e/1FAIpQLSdQpI_WJeU_cJitiK7DR-zFxIlnCy3W3VDveVY_Z6sx89EHMw/formResponse';
+  var ENTRY_MAP = {
+    intent:'entry.544728778', contact:'entry.332437099', volume:'entry.205388435',
+    clients:'entry.331211013', opinion:'entry.45417704', total:'entry.1430329674',
+    missedCount:'entry.695720853', madeCount:'entry.412307484', rows:'entry.93939284',
+    page:'entry.755763389', version:'entry.1840427090'
+  };
+  function toFormBody(p){
+    var parts = [];
+    for (var k in ENTRY_MAP){
+      if (!Object.prototype.hasOwnProperty.call(ENTRY_MAP, k)) continue;
+      var v = p[k];
+      if (v === undefined || v === null) v = '';
+      parts.push(encodeURIComponent(ENTRY_MAP[k]) + '=' + encodeURIComponent(String(v)));
+    }
+    return parts.join('&');
+  }
+  function sendData(url, payload){
+    var isForm = url.indexOf('/formResponse') !== -1;
+    return fetch(url, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type': isForm ? 'application/x-www-form-urlencoded;charset=utf-8' : 'text/plain;charset=utf-8'},
+      body: isForm ? toFormBody(payload) : JSON.stringify(payload)
+    });
+  }
+
+  var STORE_KEY = 'sujeongbi_v1';
+  var RESP_KEY = 'sujeongbi_responses_v1';
+  var ENDPOINT_KEY = 'sujeongbi_endpoint';
+
+  var state = loadState();
+  var rowsEl = document.getElementById('rows');
+
+  function loadState(){
+    var s = {counts:{}, prices:{}};
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw){
+        var p = JSON.parse(raw);
+        if (p && p.counts) s.counts = p.counts;
+        if (p && p.prices) s.prices = p.prices;
+      }
+    }catch(e){}
+    for (var i = 0; i < ITEM_DEFS.length; i++){
+      var id = ITEM_DEFS[i].id;
+      if (!s.counts[id]) s.counts[id] = {made:0, billed:0};
+      if (!s.prices[id]) s.prices[id] = ITEM_DEFS[i].price;
+    }
+    return s;
+  }
+  function saveState(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({counts:state.counts, prices:state.prices})); }catch(e){}
+  }
+  function won(n){ return comma(n); }
+
+  function buildRows(){
+    var html = '';
+    for (var i = 0; i < ITEM_DEFS.length; i++){
+      var d = ITEM_DEFS[i];
+      html += ''
+        + '<div class="row" id="row-' + d.id + '" data-id="' + d.id + '">'
+        +   '<div class="row-top">'
+        +     '<div><div class="row-name">' + d.name + '</div><div class="row-hint">' + d.hint + '</div></div>'
+        +     '<button class="price-btn" type="button" data-price="' + d.id + '" aria-label="' + d.name + ' 단가 수정">단가 <b>' + won(d.price) + '원</b></button>'
+        +   '</div>'
+        +   '<div class="ctrls">'
+        +     '<div class="ctrl"><span class="lab">이번 달 발생</span>'
+        +       '<div class="stepper">'
+        +         '<button type="button" data-act="minus" data-id="' + d.id + '" data-k="made" aria-label="' + d.name + ' 발생 줄이기">−</button>'
+        +         '<span class="val" id="v-made-' + d.id + '">0</span>'
+        +         '<button type="button" data-act="plus" data-id="' + d.id + '" data-k="made" aria-label="' + d.name + ' 발생 늘리기">+</button>'
+        +       '</div>'
+        +     '</div>'
+        +     '<div class="ctrl"><span class="lab">청구서에 적은 건</span>'
+        +       '<div class="stepper">'
+        +         '<button type="button" data-act="minus" data-id="' + d.id + '" data-k="billed" aria-label="' + d.name + ' 청구 줄이기">−</button>'
+        +         '<span class="val" id="v-billed-' + d.id + '">0</span>'
+        +         '<button type="button" data-act="plus" data-id="' + d.id + '" data-k="billed" aria-label="' + d.name + ' 청구 늘리기">+</button>'
+        +       '</div>'
+        +     '</div>'
+        +   '</div>'
+        +   '<div class="missed"><span class="n" id="v-miss-' + d.id + '">누락 0건</span><span class="amt zero" id="v-amt-' + d.id + '">0원</span></div>'
+        + '</div>';
+    }
+    rowsEl.innerHTML = html;
+  }
+
+  function render(){
+    var t = calcTotals(state);
+
+    for (var i = 0; i < t.rows.length; i++){
+      var r = t.rows[i];
+      document.getElementById('v-made-' + r.id).textContent = r.made;
+      document.getElementById('v-billed-' + r.id).textContent = r.billed;
+      var mEl = document.getElementById('v-miss-' + r.id);
+      var aEl = document.getElementById('v-amt-' + r.id);
+      if (r.overBilled){
+        mEl.textContent = '청구가 발생보다 많음';
+        aEl.textContent = '확인 필요';
+        aEl.className = 'amt zero';
+      } else {
+        mEl.textContent = '누락 ' + r.missed + '건';
+        aEl.textContent = won(r.amount) + '원';
+        aEl.className = 'amt' + (r.amount === 0 ? ' zero' : '');
+      }
+      var rowEl = document.getElementById('row-' + r.id);
+      if (r.amount > 0) rowEl.classList.add('has-miss'); else rowEl.classList.remove('has-miss');
+      var pb = rowsEl.querySelector('[data-price="' + r.id + '"]');
+      if (pb) pb.innerHTML = '단가 <b>' + won(r.price) + '원</b>';
+    }
+
+    document.getElementById('totalBig').innerHTML = won(t.total) + '<small>원</small>';
+    document.getElementById('mCount').textContent = t.missedCount;
+    document.getElementById('mMade').textContent = t.madeCount;
+    document.getElementById('mRate').textContent = t.madeCount ? Math.round((t.billedCount / t.madeCount) * 100) + '%' : '-';
+
+    var g = gradeOf(t);
+    var vEl = document.getElementById('verdict');
+    var extra = '';
+    if (t.total > 0){
+      extra = ' 월 19,000원짜리 자동 버전과 비교하면 <b>' + (t.monthsWorth >= 10 ? Math.round(t.monthsWorth) : t.monthsWorth.toFixed(1)) + '개월치</b>이고, 가장 싼 항목(' + won(t.cheapest) + '원) 기준으로도 <b>' + t.breakEvenCount + '건</b>이면 툴 값을 넘습니다.';
+    }
+    vEl.innerHTML = '<b>' + g.title + '</b> — ' + g.text + extra;
+
+    var linesEl = document.getElementById('lines');
+    if (t.total > 0){
+      var html = '<div><span>같은 패턴 1년 단순 환산</span><b>' + won(t.annual) + '원</b></div>';
+      var missing = [];
+      for (var k = 0; k < t.rows.length; k++){ if (t.rows[k].missed > 0) missing.push(t.rows[k]); }
+      if (missing.length){
+        var top = missing.slice().sort(function(a,b){ return b.amount - a.amount; })[0];
+        html += '<div><span>가장 큰 항목</span><b>' + top.name + ' ' + won(top.amount) + '원</b></div>';
+      }
+      linesEl.innerHTML = html;
+      linesEl.classList.remove('hidden');
+    } else {
+      linesEl.innerHTML = '';
+      linesEl.classList.add('hidden');
+    }
+
+    var barVal = document.getElementById('barVal');
+    barVal.textContent = won(t.total) + '원';
+    barVal.className = 'v' + (t.total === 0 ? ' zero' : '');
+
+    renderAvg(t);
+    renderInvoice(t);
+  }
+
+  function renderAvg(t){
+    var p1 = toInt(document.getElementById('prev1').value, 0);
+    var p2 = toInt(document.getElementById('prev2').value, 0);
+    var el = document.getElementById('avgWrap');
+    var n = 1, sum = t.total;
+    if (p1 > 0){ n++; sum += p1; }
+    if (p2 > 0){ n++; sum += p2; }
+    if (n === 1){
+      el.innerHTML = '<span>3개월 평균을 보려면 지난달·지지난달 금액을 넣어보세요.</span>';
+      return;
+    }
+    var avg = Math.round(sum / n);
+    el.innerHTML = '<span>' + n + '개월 평균 <b>' + won(avg) + '원</b></span><span>평균 기준 1년 <b>' + won(avg * 12) + '원</b></span>';
+  }
+
+  function renderInvoice(t){
+    var lines = invoiceLines(t);
+    var el = document.getElementById('invoice');
+    if (!lines.length){
+      el.textContent = '(누락 항목이 생기면 여기에 청구 문구가 자동으로 만들어집니다)';
+      return;
+    }
+    var head = '[추가 작업 청구 내역]';
+    var body = lines.join('\n');
+    var tail = '합계 ' + won(t.total) + '원 (부가세 별도)';
+    el.textContent = head + '\n' + body + '\n' + tail;
+  }
+
+  function messageText(t){
+    return '안녕하세요, 보내주신 원본으로 작업한 뒤 요청 주신 추가 작업이 있어 정리해 보냅니다.\n\n'
+      + invoiceLines(t).join('\n') + '\n\n'
+      + '기본 편집 범위 외 항목이라 위와 같이 추가 청구드립니다. 다음 작업부터는 추가 작업 발생 시 먼저 금액을 안내드리고 진행하겠습니다. 확인 부탁드립니다.';
+  }
+
+  function toast(el, type, text){
+    el.className = 'alert ' + type;
+    el.innerHTML = text;
+    el.classList.remove('hidden');
+  }
+
+  function copyText(text, btn){
+    function done(ok){
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = ok ? '복사됨' : '복사 실패 — 길게 눌러 선택하세요';
+      setTimeout(function(){ btn.textContent = old; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      }catch(e){ done(false); }
+    }
+  }
+
+  /* events */
+  rowsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+
+    if (btn.dataset.price){
+      var pid = btn.dataset.price;
+      var cur = state.prices[pid];
+      var input = window.prompt('이 항목의 1건 단가(원)를 입력하세요', String(cur));
+      if (input === null) return;
+      var n = toInt(String(input).replace(/[^0-9]/g, ''), 0);
+      if (n <= 0){ alert('1원 이상 숫자를 입력해 주세요.'); return; }
+      state.prices[pid] = n;
+      saveState(); render();
+      return;
+    }
+
+    if (btn.dataset.act){
+      var id = btn.dataset.id, k = btn.dataset.k;
+      var delta = btn.dataset.act === 'plus' ? 1 : -1;
+      var c = state.counts[id];
+      c[k] = Math.max(0, toInt(c[k], 0) + delta);
+      saveState(); render();
+    }
+  });
+
+  document.getElementById('prev1').addEventListener('input', function(){ render(); });
+  document.getElementById('prev2').addEventListener('input', function(){ render(); });
+
+  document.getElementById('copyInvoice').addEventListener('click', function(){
+    copyText(document.getElementById('invoice').textContent, this);
+  });
+  document.getElementById('copyMessage').addEventListener('click', function(){
+    copyText(messageText(calcTotals(state)), this);
+  });
+
+  /* demand form */
+  var endpointInput = document.getElementById('endpoint');
+  endpointInput.value = (function(){
+    try{ return localStorage.getItem(ENDPOINT_KEY) || ENDPOINT_DEFAULT; }catch(e){ return ENDPOINT_DEFAULT; }
+  })();
+  if (ENDPOINT_DEFAULT){
+    var opBox = endpointInput.closest('details');
+    if (opBox) opBox.classList.add('hidden');
+  }
+  /* 주소 확인·시험은 ?setup=1 으로 열 때만 보인다(방문자에게는 숨김) */
+  if (/[?&]setup=1/.test(location.search)){
+    var box = document.getElementById('opBox');
+    if (box) box.classList.remove('hidden');
+  }
+
+  document.getElementById('saveEndpoint').addEventListener('click', function(){
+    try{ localStorage.setItem(ENDPOINT_KEY, endpointInput.value.trim()); }catch(e){}
+    document.getElementById('endpointMsg').textContent = endpointInput.value.trim()
+      ? '저장했습니다. 이 브라우저에서 보내는 응답이 이 주소로 전송됩니다.'
+      : '비워두면 이 브라우저에만 저장됩니다.';
+  });
+
+  document.getElementById('testEndpoint').addEventListener('click', function(){
+    var url = endpointInput.value.trim();
+    var msg = document.getElementById('endpointMsg');
+    if (!url){ msg.textContent = '주소가 비어 있습니다.'; return; }
+    msg.textContent = '시험 전송 중...';
+    var payload = {intent:'', contact:'TEST(설정확인)-삭제대상', volume:'', clients:'', opinion:'setup 연결 시험',
+                   total:0, missedCount:0, madeCount:0, rows:'', page:'setup', version:'v1'};
+    sendData(url, payload).then(function(){
+      msg.textContent = '전송을 보냈습니다(no-cors). 구글시트에 행이 생겼는지 확인하세요.';
+    }).catch(function(){
+      msg.textContent = '전송 실패. 주소와 배포 권한(모든 사용자)을 확인하세요.';
+    });
+  });
+
+  /* 저장이 막힌 환경(file://·인앱 브라우저)에서도 이번 화면 안에서는 남도록 메모리 백업 */
+  var memSaved = null;
+  function readSaved(){
+    try{
+      var raw = localStorage.getItem(RESP_KEY);
+      if (raw !== null) return JSON.parse(raw || '[]');
+    }catch(e){}
+    return memSaved || [];
+  }
+  function writeSaved(arr){
+    memSaved = arr.slice(-200);
+    try{ localStorage.setItem(RESP_KEY, JSON.stringify(memSaved)); }catch(e){}
+  }
+  function storageOk(){
+    try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; }
+  }
+
+  function renderSaved(){
+    var arr = readSaved();
+    var el = document.getElementById('savedList');
+    if (!arr.length){ el.innerHTML = '<p class="note">아직 저장된 의향이 없습니다.</p>'; return; }
+    var html = '';
+    for (var i = arr.length - 1; i >= 0; i--){
+      var r = arr[i];
+      html += '<div class="note" style="border-bottom:1px solid var(--line);padding:6px 0">'
+        + (r.at || '').replace('T',' ').slice(0,16) + ' · <b>' + (r.intentLabel || r.intent) + '</b> · '
+        + (r.contact || '(연락처 없음)') + (r.total ? ' · 누락 ' + won(r.total) + '원' : '') + '</div>';
+    }
+    el.innerHTML = html;
+  }
+
+  document.getElementById('exportCsv').addEventListener('click', function(){
+    var arr = readSaved();
+    if (!arr.length){ alert('내려받을 기록이 없습니다.'); return; }
+    var cols = ['at','intent','intentLabel','contact','volume','clients','opinion','total','missedCount','madeCount','version'];
+    var lines = [cols.join(',')];
+    for (var i = 0; i < arr.length; i++){
+      lines.push(cols.map(function(c){
+        var v = arr[i][c] === undefined || arr[i][c] === null ? '' : String(arr[i][c]);
+        return '"' + v.replace(/"/g, '""') + '"';
+      }).join(','));
+    }
+    var blob = new Blob(['\ufeff' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sujeongbi_의향_' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  document.getElementById('clearSaved').addEventListener('click', function(){
+    if (!confirm('이 브라우저에 저장된 의향 기록을 모두 지울까요?')) return;
+    try{ localStorage.removeItem(RESP_KEY); }catch(e){}
+    renderSaved();
+  });
+
+  document.getElementById('demandForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = document.getElementById('formMsg');
+    var f = e.target;
+    var intentEl = f.querySelector('input[name="intent"]:checked');
+    var contact = document.getElementById('contact').value.trim();
+    var consent = document.getElementById('consent').checked;
+
+    if (!intentEl){ toast(msg, 'err', '위에 <b>쓰겠다 / 잘 모르겠다 / 안 쓰겠다</b> 중 하나를 골라주세요.'); return; }
+    if (contact.length < 3){ toast(msg, 'err', '연락처를 남겨주세요. (이메일 또는 카카오톡 ID)'); return; }
+    if (!consent){ toast(msg, 'err', '개인정보 수집·이용 동의에 체크해 주세요.'); return; }
+
+    var t = calcTotals(state);
+    var labels = {yes:'쓰겠다', maybe:'잘 모르겠다', no:'안 쓰겠다'};
+    var payload = {
+      at:new Date().toISOString(),
+      tool:'sujeongbi',
+      version:'v1',
+      intent:intentEl.value,
+      intentLabel:labels[intentEl.value],
+      contact:contact,
+      volume:document.getElementById('volume').value,
+      clients:document.getElementById('clients').value,
+      opinion:document.getElementById('opinion').value.trim(),
+      total:t.total,
+      missedCount:t.missedCount,
+      madeCount:t.madeCount,
+      rows:t.rows.map(function(r){ return r.id + ':' + r.made + '/' + r.billed; }).join(','),
+      page:(location.href || '').slice(0, 300)
+    };
+
+    var arr = readSaved(); arr.push(payload); writeSaved(arr); renderSaved();
+
+    var url = (document.getElementById('endpoint').value || '').trim();
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = '보내는 중...';
+
+    function ok(){
+      toast(msg, 'ok', '<b>남겨주셨습니다. 고맙습니다.</b><br>출시 전에 한 번만 더 여쭙겠습니다. 결제는 받지 않았습니다.');
+      btn.disabled = false; btn.textContent = '의향 남기기';
+      f.reset();
+    }
+    function localOnly(){
+      toast(msg, 'warn', '<b>이 브라우저에만 저장했습니다.</b> (수집 주소가 설정되지 않았습니다)<br>아래 ‘내가 넣은 의향 기록 보기’에서 확인·내려받기 할 수 있습니다.');
+      btn.disabled = false; btn.textContent = '의향 남기기';
+    }
+
+    if (!url){ localOnly(); return; }
+    if (!storageOk()){ /* 저장이 막혀도 전송은 계속 진행한다 */ }
+
+    sendData(url, payload).then(ok).catch(function(){
+      toast(msg, 'warn', '전송이 확인되지 않았습니다. 이 브라우저에는 저장해 두었습니다.<br>' + (payload.contact ? '연락처: ' + payload.contact : ''));
+      btn.disabled = false; btn.textContent = '의향 남기기';
+    });
+  });
+
+  /* radio 선택 표시(구형 WebView에서 :has 미지원 대비) */
+  var formEl = document.getElementById('demandForm');
+  formEl.addEventListener('change', function(e){
+    if (e.target && e.target.name === 'intent'){
+      var labs = formEl.querySelectorAll('.radio label');
+      for (var i = 0; i < labs.length; i++) labs[i].classList.remove('on');
+      var p = e.target.closest('label');
+      if (p) p.classList.add('on');
+    }
+  });
+
+  /* init */
+  buildRows();
+  render();
+  renderSaved();
+
+  /* 간단한 자체 점검: ?selftest=1 로 열면 결과가 화면에 찍힌다 */
+  if (/[?&]selftest=1/.test(location.search)){
+    var cases = [
+      {counts:{fix:{made:2,billed:0}}, prices:{}, expect:20000},
+      {counts:{ratio:{made:2,billed:2}}, prices:{}, expect:0},
+      {counts:{src:{made:1,billed:1}, sub:{made:3,billed:1}}, prices:{}, expect:16000}
+    ];
+    var out = [];
+    for (var ci = 0; ci < cases.length; ci++){
+      var got = calcTotals(cases[ci]).total;
+      out.push((got === cases[ci].expect ? 'OK ' : 'FAIL ') + 'expect ' + cases[ci].expect + ' got ' + got);
+    }
+    alert(out.join('\n'));
+  }
+})();
+</script>
+</body>
+</html>
