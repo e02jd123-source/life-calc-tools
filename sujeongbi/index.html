@@ -799,6 +799,8 @@ function calcState_total(state){
       toast(msg, 'ok', '<b>남겨주셨습니다. 고맙습니다.</b><br>출시 전에 한 번만 더 여쭙겠습니다. 결제는 받지 않았습니다.');
       btn.disabled = false; btn.textContent = '의향 남기기';
       f.reset();
+      var labsReset = f.querySelectorAll('.radio label');
+      for (var lr = 0; lr < labsReset.length; lr++) labsReset[lr].classList.remove('on');
     }
     function localOnly(){
       toast(msg, 'warn', '<b>이 브라우저에만 저장했습니다.</b> (수집 주소가 설정되지 않았습니다)<br>아래 ‘내가 넣은 의향 기록 보기’에서 확인·내려받기 할 수 있습니다.');
