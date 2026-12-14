@@ -419,12 +419,14 @@ function calcState_total(state){
      Apps Script 웹앱(/exec) 주소를 넣으면 JSON 그대로 보낸다. */
   var ENDPOINT_DEFAULT = 'https://docs.google.com/forms/d/e/1FAIpQLSdQpI_WJeU_cJitiK7DR-zFxIlnCy3W3VDveVY_Z6sx89EHMw/formResponse';
   var ENTRY_MAP = {
-    intent:'entry.544728778', contact:'entry.332437099', volume:'entry.205388435',
+    intentLabel:'entry.544728778', contact:'entry.332437099', volume:'entry.205388435',
     clients:'entry.331211013', opinion:'entry.45417704', total:'entry.1430329674',
     missedCount:'entry.695720853', madeCount:'entry.412307484', rows:'entry.93939284',
     page:'entry.755763389', version:'entry.1840427090'
   };
+  var INTENT_KO = {yes:'쓰겠다', maybe:'잘 모르겠다', no:'안 쓰겠다'};
   function toFormBody(p){
+    if (!p.intentLabel && INTENT_KO[p.intent]) p.intentLabel = INTENT_KO[p.intent];
     var parts = [];
     for (var k in ENTRY_MAP){
       if (!Object.prototype.hasOwnProperty.call(ENTRY_MAP, k)) continue;
@@ -692,7 +694,7 @@ function calcState_total(state){
     var msg = document.getElementById('endpointMsg');
     if (!url){ msg.textContent = '주소가 비어 있습니다.'; return; }
     msg.textContent = '시험 전송 중...';
-    var payload = {intent:'', contact:'TEST(설정확인)-삭제대상', volume:'', clients:'', opinion:'setup 연결 시험',
+    var payload = {intentLabel:'', contact:'TEST(설정확인)-삭제대상', volume:'', clients:'', opinion:'setup 연결 시험',
                    total:0, missedCount:0, madeCount:0, rows:'', page:'setup', version:'v1'};
     sendData(url, payload).then(function(){
       msg.textContent = '전송을 보냈습니다(no-cors). 구글시트에 행이 생겼는지 확인하세요.';
