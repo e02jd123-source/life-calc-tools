@@ -1,0 +1,203 @@
+/**
+ * 잠깐(jamak) 접수 영속 저장 — Google Apps Script 웹 앱
+ * 대상: siheomgak.onrender.com 의 POST /api/jamak-inquiry 가 접수 1건마다 이 웹 앱을 호출한다.
+ * 시트: 첫 호출 때 '잠깐(jamak) 접수 원장' 스프레드시트를 만들어 Script Properties 에 ID 보관.
+ * 배포: 웹 앱 / 실행 계정=나 / 액세스=모든 사용자. URL 자체가 열쇠 (별도 API 키 없음).
+ * 지원 action: add(기본), mark_test, backfill(테스트 이력), stats(doGet 기본)
+ */
+var NOTIFY_TO = Session.getEffectiveUser().getEmail(); // 스크립트 소유자(e02jd123@gmail.com)에게 알림
+var SHEET_NAME = '접수';
+var HEADERS = ['received_at', 'receipt_id', 'is_test', 'service', 'price_krw',
+  'contact', 'contact_kind', 'detail', 'link', 'deadline', 'source', 'client', 'ts'];
+var TEST_MARK = /\[자체\s*점검|\[검수|\[테스트/i;
+
+function props_() { return PropertiesService.getScriptProperties(); }
+
+function ss_() {
+  var id = props_().getProperty('SHEET_ID');
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (err) { /* 지워졌으면 새로 만든다 */ }
+  }
+  var ss = SpreadsheetApp.create('잠깐(jamak) 접수 원장');
+  props_().setProperty('SHEET_ID', ss.getId());
+  var sh = ss.getSheets()[0];
+  sh.setName(SHEET_NAME);
+  sh.appendRow(HEADERS);
+  sh.setFrozenRows(1);
+  return ss;
+}
+
+function sheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function parse_(e) {
+  var body = (e && e.postData && e.postData.contents) || '{}';
+  var ct = (e && e.postData && e.postData.type) || '';
+  var trimmed = String(body).replace(/^\s+/, '');
+  if (ct.indexOf('json') >= 0 || trimmed.charAt(0) === '{') {
+    try { return JSON.parse(body); } catch (err) { /* 아래 form 파서로 */ }
+  }
+  var o = {};
+  String(body).split('&').forEach(function (kv) {
+    var i = kv.indexOf('=');
+    if (i < 0) return;
+    var k = decodeURIComponent(kv.slice(0, i).replace(/\+/g, ' '));
+    var v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    o[k] = v;
+  });
+  return o;
+}
+
+function isTest_(rec) {
+  var flag = rec.is_test;
+  if (flag === true) return true;
+  if (String(flag).toLowerCase() === 'true' || String(flag) === '1') return true;
+  var hay = String(rec.detail || '') + ' ' + String(rec.source || '') + ' ' + String(rec.contact_kind || '');
+  return TEST_MARK.test(hay);
+}
+
+function add_(data) {
+  var rec = data.record || data;
+  var sh = sheet_();
+  var test = isTest_(rec);
+  var row = [
+    new Date(),
+    String(rec.receipt_id || ''),
+    test ? 'TRUE' : 'FALSE',
+    String(rec.service || ''),
+    rec.price_krw || '',
+    String(rec.contact || ''),
+    String(rec.contact_kind || ''),
+    String(rec.detail || ''),
+    String(rec.link || ''),
+    String(rec.deadline || ''),
+    String(rec.source || ''),
+    String(rec.client || ''),
+    String(rec.ts || new Date().toISOString())
+  ];
+  sh.appendRow(row);
+  var rowNo = sh.getLastRow();
+  var mailed = false;
+  if (!test) {
+    try {
+      MailApp.sendEmail({
+        to: NOTIFY_TO,
+        subject: '[잠깐 접수] ' + String(rec.receipt_id || '') + ' · ' + String(rec.service_label || rec.service || ''),
+        body: [
+          '새 접수 1건이 들어왔습니다.',
+          '',
+          '접수번호: ' + String(rec.receipt_id || ''),
+          '서비스: ' + String(rec.service_label || rec.service || ''),
+          '금액: ' + String(rec.price_krw || '') + '원',
+          '연락처: ' + String(rec.contact || '') + ' (' + String(rec.contact_kind || '') + ')',
+          '납기: ' + String(rec.deadline || '-'),
+          '자료 링크: ' + String(rec.link || '-'),
+          '',
+          '요청 내용:',
+          String(rec.detail || ''),
+          '',
+          '접수 시각: ' + String(rec.ts || ''),
+          '원장: ' + sh.getParent().getUrl()
+        ].join('\n')
+      });
+      mailed = true;
+    } catch (err) {
+      mailed = false;
+    }
+  }
+  return { ok: true, saved: true, is_test: test, row: rowNo,
+    sheet_url: sh.getParent().getUrl(), mailed: mailed };
+}
+
+function markTest_(data) {
+  var sh = sheet_();
+  var rid = String(data.receipt_id || '');
+  var last = sh.getLastRow();
+  if (!rid || last < 2) return { ok: false, error: 'not_found' };
+  var ids = sh.getRange(2, 2, last - 1, 1).getValues();
+  for (var i = 0; i < ids.length; i++) {
+    if (String(ids[i][0]) === rid) {
+      sh.getRange(i + 2, 3).setValue('TRUE');
+      return { ok: true, receipt_id: rid, is_test: true, row: i + 2 };
+    }
+  }
+  return { ok: false, error: 'not_found', receipt_id: rid };
+}
+
+function backfill_(data) {
+  var recs = data.records || [];
+  var sh = sheet_();
+  var names = [];
+  recs.forEach(function (rec) {
+    sh.appendRow([new Date(), String(rec.receipt_id || ''), 'TRUE', String(rec.service || ''),
+      rec.price_krw || '', String(rec.contact || ''), String(rec.contact_kind || ''),
+      String(rec.detail || ''), String(rec.link || ''), String(rec.deadline || ''),
+      String(rec.source || ''), String(rec.client || ''), String(rec.ts || '')]);
+  });
+  return { ok: true, added: recs.length, sheet_url: sh.getParent().getUrl() };
+}
+
+function stats_() {
+  var sh = sheet_();
+  var last = sh.getLastRow();
+  var res = { ok: true, real_count: 0, test_count: 0, total: 0, today: 0,
+    by_service: {}, last_ts: null, sheet_url: sh.getParent().getUrl() };
+  if (last < 2) return res;
+  var rows = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
+  var today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (!String(r[1] || '')) continue;
+    var flag = r[2];
+    var test = (flag === true || String(flag).toUpperCase() === 'TRUE');
+    res.total++;
+    if (test) {
+      res.test_count++;
+    } else {
+      res.real_count++;
+      var k = String(r[3] || 'unknown');
+      res.by_service[k] = (res.by_service[k] || 0) + 1;
+      var ts = String(r[12] || '');
+      if (String(ts).slice(0, 10) === today) res.today++;
+      if (ts && (!res.last_ts || ts > res.last_ts)) res.last_ts = ts;
+    }
+  }
+  return res;
+}
+
+function doPost(e) {
+  try {
+    var data = parse_(e);
+    var action = String(data.action || 'add');
+    if (action === 'add') return out_(add_(data));
+    if (action === 'mark_test') return out_(markTest_(data));
+    if (action === 'backfill') return out_(backfill_(data));
+    return out_({ ok: false, error: 'unknown_action', action: action });
+  } catch (err) {
+    return out_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
+
+function doGet(e) {
+  try {
+    var p = (e && e.parameter) || {};
+    if (String(p.action || '') === 'ping') {
+      return out_({ ok: true, ping: true, time: new Date().toISOString() });
+    }
+    return out_(stats_());
+  } catch (err) {
+    return out_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
