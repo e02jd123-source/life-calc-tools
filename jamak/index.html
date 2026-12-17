@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>납품 직전 자막 오타 교정 — 60초 15,000원</title>
+<title>잠깐 — 자막 오타 교정 15,000원 · 엑셀 정리 19,000원</title>
+<meta name="description" content="로그인 없이 바로 접수. 60초 이내 한국어 영상의 기존 SRT 오타 교정 15,000원, 주문·매출 엑셀 정리(300행×6열) 19,000원. 연락처와 요청 내용만 남기면 접수번호로 회신합니다.">
 <style>
   :root{
     --ink:#111417; --sub:#5b6470; --line:#e6e9ee; --bg:#ffffff;
@@ -22,7 +23,8 @@
   .lead{font-size:17px;color:var(--sub);margin:0 0 22px}
   .cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:12px;
-    padding:15px 22px;font-size:16px;text-align:center}
+    padding:15px 22px;font-size:16px;text-align:center;cursor:pointer;
+    border:0;font-family:inherit}
   .btn.primary{background:var(--accent);color:#fff;flex:1;min-width:220px}
   .btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
   .pricebar{display:flex;gap:10px;margin:26px 0 0;flex-wrap:wrap}
@@ -55,29 +57,154 @@
   details p{margin:10px 0 0;color:var(--sub);font-size:14px}
   .note{font-size:12.5px;color:var(--sub);margin-top:18px}
   footer{padding:30px 0 60px;font-size:12.5px;color:var(--sub)}
-  @media (max-width:520px){h1{font-size:27px}.two{grid-template-columns:1fr}}
+
+  /* 접수 폼 */
+  .formcard{border:1.5px solid #d9e4ff;background:#fbfcff;border-radius:18px;padding:20px}
+  .formcard h2{margin-bottom:6px}
+  .formcard .sub{font-size:14px;color:var(--sub);margin:0 0 18px}
+  fieldset{border:0;margin:0 0 18px;padding:0}
+  legend{font-size:14px;font-weight:800;margin-bottom:8px;padding:0}
+  .pick{display:grid;gap:10px}
+  .pick label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);
+    background:#fff;border-radius:14px;padding:14px;cursor:pointer}
+  .pick label:has(input:checked){border-color:var(--accent);background:#f4f8ff;
+    box-shadow:0 0 0 3px rgba(11,98,255,.08)}
+  .pick input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+  .pick .t{font-weight:800;font-size:15px}
+  .pick .d{font-size:13px;color:var(--sub);margin-top:2px}
+  .pick .p{font-weight:800;color:var(--accent);white-space:nowrap;margin-left:auto;font-size:16px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+  .field .hint{font-weight:400;color:var(--sub);font-size:12.5px;margin-top:5px}
+  input[type=text],input[type=email],input[type=tel],textarea,select{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;
+    font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,98,255,.12)}
+  textarea{min-height:110px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--sub)}
+  .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{width:100%;margin-top:18px;padding:17px;font-size:17px}
+  .submit[disabled]{opacity:.6;cursor:progress}
+  .msg{margin-top:14px;border-radius:12px;padding:13px 15px;font-size:14px;display:none}
+  .msg.err{display:block;background:#fff2f2;border:1px solid #f3c9c9;color:#8d1717}
+  .msg.ok{display:block;background:#f0fbf4;border:1px solid #bfe8ce;color:#0b5c33}
+  .msg.ok b{font-size:17px}
+  .msg .small{font-size:12.5px;margin-top:6px;color:#2c6b4a}
+  .msg.err a{color:#8d1717}
+  @media (max-width:520px){h1{font-size:27px}.two,.row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="eyebrow">한국어 자막 최종 검수 · 기존 SRT</span>
-    <h1>납품 직전 발견한 <em>이름·숫자 오타</em>,<br>기존 자막에서 마지막으로 잡아드립니다</h1>
-    <p class="lead">새로 만드는 자막이 아니라, 이미 있는 자막의 고유명사·숫자·맞춤법만 봅니다.
-      편집기에 바로 들어가는 SRT로 돌려드립니다. 납기는 자료를 확인한 뒤 확정합니다.</p>
+    <span class="eyebrow">로그인 없이 바로 접수 · 자막 교정 · 엑셀 정리</span>
+    <h1>납품 직전 <em>이름·숫자 오타</em>와<br>뒤엉킨 주문·매출 표, 마지막에 잡아드립니다</h1>
+    <p class="lead">계정도, 앱 설치도 필요 없습니다. 아래에서 작업을 고르고 <b>연락받을 곳</b>과
+      <b>요청 내용</b>만 남기면 접수번호로 회신합니다. 범위·금액·납기는 접수 내용을 보고 문자로 확정합니다.</p>
     <div class="cta">
-      <a class="btn primary" href="https://www.threads.com/@user_k7q3">Threads 프로필에서 메시지 보내기</a>
+      <a class="btn primary" href="#jeopsu">로그인 없이 접수하기</a>
       <a class="btn ghost" href="#scope">범위 보기</a>
     </div>
     <div class="pricebar">
-      <div class="chip"><div class="k">영상</div><div class="v">60초 이내</div></div>
-      <div class="chip"><div class="k">가격</div><div class="v">15,000원</div></div>
-      <div class="chip"><div class="k">수정</div><div class="v">같은 SRT 수정 1회</div></div>
+      <div class="chip"><div class="k">자막 오타 교정</div><div class="v">15,000원</div></div>
+      <div class="chip"><div class="k">엑셀 정리</div><div class="v">19,000원</div></div>
+      <div class="chip"><div class="k">수정</div><div class="v">각 1회 포함</div></div>
     </div>
   </header>
 
+  <section id="jeopsu">
+    <div class="formcard">
+      <h2>접수하기</h2>
+      <p class="sub">작업을 하나 고르고, 연락받을 곳과 요청 내용을 적어 주세요. 접수 즉시 접수번호가 나옵니다.</p>
+      <form id="jamak-form" novalidate>
+        <fieldset>
+          <legend>① 작업 선택</legend>
+          <div class="pick">
+            <label>
+              <input type="radio" name="service" value="subtitle" checked>
+              <span>
+                <span class="t">자막 오타 교정 · 60초 SRT</span>
+                <span class="d">이미 있는 한국어 SRT의 고유명사·숫자·맞춤법·자막 규격 교정 (60초 이내 1편, 수정 1회)</span>
+              </span>
+              <span class="p">15,000원</span>
+            </label>
+            <label>
+              <input type="radio" name="service" value="excel">
+              <span>
+                <span class="t">주문·매출 엑셀 정리 · 300행×6열</span>
+                <span class="d">주문·매출 내역 표 정리(열 통일, 중복·빈칸·합계 정리, 읽기 쉬운 표) (300행×6열까지, 수정 1회)</span>
+              </span>
+              <span class="p">19,000원</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>② 연락받을 곳</legend>
+          <div class="row2">
+            <div class="field">
+              <label for="contact_kind">연락 수단</label>
+              <select id="contact_kind" name="contact_kind">
+                <option value="email">이메일</option>
+                <option value="kakao">카카오톡 ID</option>
+                <option value="phone">전화번호</option>
+                <option value="threads">Threads 아이디</option>
+                <option value="other">그 밖(아래에 적어 주세요)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact">연락처</label>
+              <input type="text" id="contact" name="contact" autocomplete="email"
+                     placeholder="reply@example.com 또는 카카오톡 ID·전화번호" required>
+            </div>
+          </div>
+          <div class="hint">접수 확인·범위 협의·납품에만 사용하고, 작업이 끝나면 삭제합니다.</div>
+        </fieldset>
+
+        <fieldset>
+          <legend>③ 요청 내용</legend>
+          <div class="field">
+            <label for="detail">무엇을 해야 하는지</label>
+            <textarea id="detail" name="detail" required
+              placeholder="예) 58초 유튜브 영상 SRT입니다. 브랜드명 '오브젝트'가 '오브제'로, '2025년'이 '2023년'으로 잘못 들어갔습니다. 희망 납기 12월 19일(금) 저녁."></textarea>
+            <div class="hint">영상·파일은 여기에 링크를 적거나, 회신에서 물을 때 보내 주세요. 길이·줄 수·희망 납기를 함께 적으면 바로 확정됩니다.</div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="link">자료 링크 (선택)</label>
+              <input type="text" id="link" name="link" placeholder="드라이브·유튜브·위클리 등 링크">
+            </div>
+            <div class="field">
+              <label for="deadline">희망 납기 (선택)</label>
+              <input type="text" id="deadline" name="deadline" placeholder="예) 12/19 저녁">
+            </div>
+          </div>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span>연락처를 접수 회신 목적으로 수집·이용하는 데 동의합니다. 회신 목적 외 사용하지 않고, 작업 종료 후 삭제합니다.</span>
+        </label>
+
+        <div class="hp" aria-hidden="true">
+          <label for="company">회사명(입력하지 마세요)</label>
+          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn primary submit" type="submit" id="submit-btn">접수하기</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <p class="note">접수는 서버에 저장되고 접수번호가 발급됩니다. 회신은 영업일 기준 1일 안에 적어 주신 연락처로 드립니다.
+      급하면 Threads <a href="https://www.threads.com/@user_k7q3" target="_blank" rel="noopener">@user_k7q3</a>로
+      로그인 후 메시지를 보내셔도 됩니다(보조 수단).</p>
+  </section>
+
   <section>
-    <h2>무엇이 달라지나</h2>
+    <h2>자막 — 무엇이 달라지나</h2>
     <div class="demo">
       <div class="row bad">
         <div class="tag">교정 전 · 자동 자막</div>
@@ -99,7 +226,7 @@
     <h2>하는 것 / 안 하는 것</h2>
     <div class="two">
       <div class="box yes">
-        <h3>합니다</h3>
+        <h3>자막 교정 — 합니다</h3>
         <ul>
           <li>기존 SRT의 고유명사·브랜드명 표기 통일</li>
           <li>숫자·단위·날짜 오인 교정</li>
@@ -108,12 +235,32 @@
         </ul>
       </div>
       <div class="box no">
-        <h3>하지 않습니다</h3>
+        <h3>자막 교정 — 하지 않습니다</h3>
         <ul>
           <li>자막 새로 만들기(자동 전사부터)</li>
           <li>번역·외국어 자막</li>
           <li>전면 싱크 재작업</li>
-          <li>60초 초과 영상</li>
+          <li>60초 초과 영상(분량 협의 후 별도 견적)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div class="box yes">
+        <h3>엑셀 정리 — 합니다</h3>
+        <ul>
+          <li>300행×6열까지 표 정리</li>
+          <li>열 이름·형식 통일(날짜·금액·수량)</li>
+          <li>중복 행·빈칸·오타 정리</li>
+          <li>합계·소계 행과 읽기 쉬운 서식</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>엑셀 정리 — 하지 않습니다</h3>
+        <ul>
+          <li>원본에 없는 데이터 만들기·추정 채우기</li>
+          <li>회계·세무 신고용 검산·감사</li>
+          <li>매크로·자동화 프로그램 제작</li>
+          <li>300행×6열 초과(협의 후 별도 견적)</li>
         </ul>
       </div>
     </div>
@@ -123,10 +270,10 @@
     <h2>진행 순서</h2>
     <div class="box">
       <ul style="font-size:15px;color:var(--ink)">
-        <li>DM으로 <b>영상 길이·줄 수·희망 납기</b>만 먼저 보내주세요.</li>
-        <li>원본 SRT와 <b>고유명사·숫자 기준표</b>를 받습니다(비공개).</li>
-        <li>교정본 SRT + 바뀐 항목 목록을 드립니다. 수정 1회 포함.</li>
-        <li>작업 후 원본 파일은 삭제합니다. 삭제 시점은 문자로 남깁니다.</li>
+        <li>위 접수 폼에 <b>작업·연락처·요청 내용</b>을 남깁니다. 접수번호가 바로 나옵니다.</li>
+        <li>회신으로 범위·금액·납기를 확정하고, 원본 SRT·엑셀 파일을 비공개로 받습니다.</li>
+        <li>교정본(또는 정리된 표) + 바뀐 항목 목록을 드립니다. 수정 1회 포함.</li>
+        <li>작업 후 원본 파일은 삭제하고, 삭제 시점을 남깁니다.</li>
       </ul>
     </div>
   </section>
@@ -134,17 +281,103 @@
   <section>
     <h2>자주 묻는 것</h2>
     <details><summary>SRT가 없고 영상만 있어도 되나요?</summary>
-      <p>이 작업은 기존 자막을 고치는 서비스입니다. SRT가 없으면 자막을 새로 만드는 작업이 되어 범위 밖입니다.</p></details>
+      <p>자막 교정은 기존 자막을 고치는 서비스입니다. SRT가 없으면 자막을 새로 만드는 작업이 되어 범위 밖입니다.</p></details>
     <details><summary>60초가 넘으면 어떻게 하나요?</summary>
-      <p>기본은 60초 이내 1편입니다. 그보다 길면 DM에서 분량을 확인한 뒤 가격과 납기를 먼저 정하고 시작합니다.</p></details>
+      <p>기본은 60초 이내 1편입니다. 그보다 길면 접수 내용을 보고 분량을 확인한 뒤 가격과 납기를 먼저 정하고 시작합니다.</p></details>
+    <details><summary>엑셀은 어떤 파일까지 되나요?</summary>
+      <p>.xlsx/.csv 기준 300행×6열까지입니다. 시트가 여러 개거나 수식이 복잡하면 접수 내용을 보고 범위를 먼저 확정합니다.</p></details>
     <details><summary>수정은 몇 번까지 되나요?</summary>
-      <p>같은 영상·같은 SRT 범위에서 1회입니다. 범위가 바뀌면 새 작업으로 봅니다. 금액·납기·수정 범위는 결제 전에 문자로 남깁니다.</p></details>
+      <p>같은 작업 범위에서 1회입니다. 범위가 바뀌면 새 작업으로 봅니다. 금액·납기·수정 범위는 결제 전에 문자로 남깁니다.</p></details>
+    <details><summary>결제는 언제 하나요?</summary>
+      <p>범위와 납기를 확정한 뒤 안내드리고, 작업물을 받기 전에 진행합니다. 접수만으로 결제되지 않습니다.</p></details>
   </section>
 
-  <p class="note">고객 영상과 SRT는 문의 단계에서 받지 않습니다. 범위·금액·납기를 먼저 정하고,
-    원본은 비공개로만 받으며 작업 후 삭제 시점을 문자로 남깁니다.</p>
+  <p class="note">고객 영상·파일은 접수 단계에서 받지 않습니다. 범위·금액·납기를 먼저 정하고,
+    원본은 비공개로만 받으며 작업 후 삭제 시점을 남깁니다.</p>
 
-  <footer>문의: Threads <a href="https://www.threads.com/@user_k7q3">@user_k7q3</a> DM</footer>
+  <footer>접수: 위 폼 · 보조 문의: Threads <a href="https://www.threads.com/@user_k7q3" target="_blank" rel="noopener">@user_k7q3</a> (로그인 후 메시지)</footer>
 </div>
+
+<script>
+(function () {
+  var API = "https://siheomgak.onrender.com/api/jamak-inquiry";
+  var form = document.getElementById("jamak-form");
+  var btn = document.getElementById("submit-btn");
+  var msg = document.getElementById("msg");
+
+  function show(kind, html) {
+    msg.className = "msg " + kind;
+    msg.innerHTML = html;
+  }
+
+  function fail(text) {
+    show("err", text + '<div class="small" style="color:#8d1717;margin-top:6px">' +
+      '계속 안 되면 Threads <a href="https://www.threads.com/@user_k7q3" target="_blank" rel="noopener">@user_k7q3</a>로 ' +
+      '로그인 후 메시지를 보내 주세요.</div>');
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var service = (form.querySelector('input[name="service"]:checked') || {}).value || "";
+    var contact = form.contact.value.trim();
+    var detail = form.detail.value.trim();
+    if (!contact) { fail("연락받으실 곳을 적어 주세요."); form.contact.focus(); return; }
+    if (detail.length < 10) { fail("요청 내용을 10자 이상 적어 주세요."); form.detail.focus(); return; }
+    if (!form.consent.checked) { fail("연락처 수집·이용 동의에 체크해 주세요."); form.consent.focus(); return; }
+
+    var payload = {
+      service: service,
+      contact: contact,
+      contact_kind: form.contact_kind.value,
+      detail: detail,
+      link: form.link.value.trim(),
+      deadline: form.deadline.value.trim(),
+      consent: "true",
+      company: form.company.value,
+      source: "jamak-ojsubtitle"
+    };
+
+    btn.disabled = true;
+    btn.textContent = "접수 중…";
+    show("ok", "접수 중입니다. 서버가 잠들어 있었으면 30초쯤 걸릴 수 있습니다. 창을 닫지 마세요.");
+
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 90000);
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.json().then(function (data) { return { status: res.status, data: data }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (r.status === 200 && r.data && r.data.ok) {
+        var id = r.data.receipt_id;
+        var label = r.data.service_label || "접수";
+        var price = (r.data.price_krw || 0).toLocaleString("ko-KR");
+        show("ok", "접수 완료 — <b>" + id + "</b>" +
+          '<div class="small">' + label + ' · ' + price + '원 · ' +
+          '회신은 적어 주신 연락처로 영업일 1일 안에 드립니다. 접수번호를 남겨 두세요.</div>');
+        form.reset();
+        document.querySelector('input[name="service"][value="subtitle"]').checked = true;
+        btn.disabled = false;
+        btn.textContent = "한 건 더 접수하기";
+        msg.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      fail((r.data && r.data.error) ? r.data.error : "접수가 되지 않았습니다. 잠시 뒤 다시 시도해 주세요.");
+      btn.disabled = false;
+      btn.textContent = "접수하기";
+    }).catch(function () {
+      clearTimeout(timer);
+      fail("서버 응답이 늦습니다(무료 서버가 잠에서 깨는 중일 수 있습니다). 30초 뒤 다시 눌러 주세요.");
+      btn.disabled = false;
+      btn.textContent = "다시 접수하기";
+    });
+  });
+})();
+</script>
 </body>
 </html>
